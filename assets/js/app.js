@@ -31,68 +31,131 @@
       ]
     },
     {
-      title: "Blinding Lights",
-      artist: "The Weeknd",
-      duration: 200,
-      startTime: 82,
-      art: "assets/images/art-blinding-lights.jpg",
-      artPos: "50% 22%",
-      glowA: "rgba(220, 38, 38, 0.11)",
-      glowB: "rgba(234, 88, 12, 0.07)",
+      title: "luther",
+      artist: "Kendrick Lamar",
+      duration: 178,
+      startTime: 54,
+      art: "assets/images/art-gnx.jpg",
+      artPos: "50% 40%",
+      glowA: "rgba(15, 23, 42, 0.08)",
+      glowB: "rgba(59, 91, 219, 0.06)",
       lyrics: [
-        { t: 28, text: "I've been tryna call" },
-        { t: 33, text: "I've been on my own for long enough" },
-        { t: 40, text: "Maybe you can show me how to love, maybe" },
-        { t: 54, text: "I'm going through withdrawals" },
-        { t: 69, text: "You don't even have to do too much" },
-        { t: 84, text: "You can turn me on with just a touch, baby" },
-        { t: 96, text: "I look around and Sin City's cold and empty" },
-        { t: 104, text: "No one's around to judge me" },
-        { t: 112, text: "I can't see clearly when you're gone" },
-        { t: 120, text: "I said, ooh, I'm blinded by the lights" },
-        { t: 128, text: "No, I can't sleep until I feel your touch" },
-        { t: 138, text: "I said, ooh, I'm drowning in the night" },
-        { t: 147, text: "Oh, when I'm like this, you're the one I trust" }
+        { t: 12.4, text: "Hey, Roman numeral seven, bae, drop it like it's hot" },
+        { t: 16.0, text: "If this world was mine, I'd take your dreams and make 'em multiply" },
+        { t: 19.3, text: "If this world was mine, I'd take your enemies in front of God" },
+        { t: 22.7, text: "Introduce 'em to that light, hit them strictly with that fire" },
+        { t: 47.2, text: "It's a vibe, do your dance, let 'em watch" },
+        { t: 49.8, text: "She a fan, he a flop, they just wanna kumbaya, nah" },
+        { t: 53.7, text: "In this world, concrete flowers grow" },
+        { t: 57.2, text: "Heartache, she only doin' what she know" },
+        { t: 60.6, text: "Weekends, get it poppin' on the low" },
+        { t: 64.0, text: "Better days comin' for sure" },
+        { t: 69.3, text: "If it was up to me" },
+        { t: 74.8, text: "I'd take away the pain, I'd give you everything" },
+        { t: 79.5, text: "I just wanna see you win, wanna see" }
       ]
     },
     {
-      title: "National Treasures",
-      artist: "Drake",
-      duration: 201,
-      startTime: 32,
-      art: "assets/images/art-iceman.jpg",
-      artPos: "50% 22%",
-      glowA: "rgba(37, 99, 235, 0.11)",
-      glowB: "rgba(71, 85, 105, 0.07)",
+      title: "RATHER LIE",
+      artist: "Playboi Carti",
+      duration: 210,
+      startTime: 28,
+      art: "assets/images/art-music.jpg",
+      artPos: "50% 50%",
+      glowA: "rgba(45, 78, 199, 0.09)",
+      glowB: "rgba(100, 116, 139, 0.06)",
       lyrics: [
-        { t: 14, text: "They gotta light the tower up for this" },
-        { t: 21, text: "Out in the six, I'm a national treasure" },
-        { t: 26, text: "Late night skyline glowing through the glass" },
-        { t: 31, text: "Every transition landing right on time" },
-        { t: 38, text: "Menu bar floating without breaking your flow" },
-        { t: 45, text: "Stay in the pocket while the city slows down" },
-        { t: 54, text: "Cold blue reflection on a midnight drive" },
-        { t: 66, text: "Keep the music close while the workspace breathes" },
-        { t: 80, text: "Three glass layouts ready at a single keystroke" }
+        { t: 5.9, text: "I'd rather lie than to lose you, girl" },
+        { t: 8.9, text: "I'd rather lie than confuse you, girl" },
+        { t: 12.6, text: "Truth is, we lapped them, they want us gone" },
+        { t: 16.0, text: "Truth is, they can't handle me at the top" },
+        { t: 19.7, text: "I'd rather spare you the details, my love" },
+        { t: 26.7, text: "I'd rather lie than lose you, I'd rather lie" },
+        { t: 33.8, text: "I'd rather lie than lose you, I'd rather lie" },
+        { t: 45.7, text: "House in the hills, we'll lay up" },
+        { t: 47.6, text: "Bae, you could stay, we could play fun" },
+        { t: 51.1, text: "Anything she want, I can get it done" }
       ]
     }
   ];
 
   var LYRICS_SHOTS = {
     standard: {
-      src: "assets/images/screenshot-standard-lyrics.png",
-      alt: "Standard player magnetically docked with live lyrics window",
-      caption: "280pt Lyrics Panel docked with 8pt magnetic gap next to Standard"
+      caption: "280pt Lyrics Panel docked with 8pt magnetic gap next to Standard",
+      render: function () {
+        return (
+          '<div class="lyrics-pair-wrap is-std-pair">' +
+            '<div class="mini-card-frame is-std" style="width:234px;height:368px;border-radius:20px;">' +
+              '<img src="assets/images/art-nitrous.jpg" alt="NITROUS cover" style="object-position:50% 54%;">' +
+              '<div class="mini-card-top-scrim"></div>' +
+              '<div class="mini-card-btm-scrim" style="height:220px;"></div>' +
+              '<span class="mini-card-dots"><i style="height:8px"></i><i style="height:12px"></i><i style="height:6px"></i></span>' +
+              '<div class="mini-card-content" style="padding:0 18px 16px;">' +
+                '<div class="mini-card-title" style="font-size:14px;">Party With The Boys</div>' +
+                '<div class="mini-card-artist" style="font-size:11px;margin-bottom:10px;">Don Toliver</div>' +
+                '<div class="mini-card-bar"><span style="width:26%"></span></div>' +
+                '<div class="mini-card-times" style="font-size:9.5px;margin-bottom:12px;"><span>0:39</span><span>2:35</span></div>' +
+                '<div class="mini-card-pill" style="font-size:10.5px;padding:7px 12px;"><span>Play Playlist</span><span>⌄</span></div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="lyrics-pair-card h-std">' +
+              '<div class="lyrics-pair-line">She keep on twistin\' fingers</div>' +
+              '<div class="lyrics-pair-line">I keep on kickin\' bangers</div>' +
+              '<div class="lyrics-pair-line">I never talk to strangers</div>' +
+              '<div class="lyrics-pair-line is-active">She just wanna party, wanna party with the boys</div>' +
+              '<div class="lyrics-pair-line">I just wanna hit the hangar</div>' +
+              '<div class="lyrics-pair-line">She just wanna shop Topanga</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }
     },
     mini: {
-      src: "assets/images/screenshot-mini-lyrics.png",
-      alt: "Mini player magnetically docked with live lyrics window",
-      caption: "Compact vertical lyrics layout aligned cleanly beside Mini (500 × 140pt)"
+      caption: "Lyrics panel adapted vertically beside Mini (500 × 140pt)",
+      render: function () {
+        return (
+          '<div class="lyrics-pair-wrap is-mini-pair">' +
+            '<div class="mini-card-frame is-mini" style="width:316px;height:94px;border-radius:16px;">' +
+              '<img src="assets/images/art-gnx.jpg" alt="GNX cover" style="object-position:50% 42%;">' +
+              '<div class="mini-card-btm-scrim is-full"></div>' +
+              '<div class="mini-card-content is-mini-pad" style="padding:12px 16px;">' +
+                '<div class="mini-card-title" style="text-align:left;font-size:13.5px;">luther</div>' +
+                '<div class="mini-card-artist" style="text-align:left;font-size:10.5px;margin-bottom:10px;">Kendrick Lamar</div>' +
+                '<div class="mini-card-bar"><span style="width:34%"></span></div>' +
+                '<div class="mini-card-times" style="margin-bottom:0;font-size:9px;"><span>1:01</span><span>2:58</span></div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="lyrics-pair-card h-mini">' +
+              '<div class="lyrics-pair-line">It\'s a vibe, do your dance, let \'em watch</div>' +
+              '<div class="lyrics-pair-line is-active">In this world, concrete flowers grow</div>' +
+              '<div class="lyrics-pair-line">Heartache, she only doin\' what she know</div>' +
+              '<div class="lyrics-pair-line">Better days comin\' for sure</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }
     },
     compact: {
-      src: "assets/images/screenshot-compact-lyrics.png",
-      alt: "Compact player magnetically docked with live lyrics window",
-      caption: "Square 260pt lyrics card paired edge-to-edge with Compact"
+      caption: "Square lyrics panel paired edge-to-edge with Compact",
+      render: function () {
+        return (
+          '<div class="lyrics-pair-wrap is-compact-pair">' +
+            '<div class="mini-card-frame is-compact" style="width:212px;height:212px;border-radius:18px;">' +
+              '<img src="assets/images/art-music.jpg" alt="MUSIC cover" style="object-position:50% 50%;">' +
+              '<div class="mini-card-btm-scrim is-compact-scrim"></div>' +
+              '<div class="mini-card-content is-compact-pad" style="padding:0 16px 14px;">' +
+                '<div class="mini-card-bar"><span style="width:28%"></span></div>' +
+                '<div class="mini-card-times" style="margin-bottom:0;font-size:9.5px;"><span>0:58</span><span>3:30</span></div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="lyrics-pair-card h-compact">' +
+              '<div class="lyrics-pair-line">I\'d rather lie than confuse you, girl</div>' +
+              '<div class="lyrics-pair-line is-active">I\'d rather lie than to lose you, girl</div>' +
+              '<div class="lyrics-pair-line">Truth is, they can\'t handle me at the top</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }
     }
   };
 
@@ -512,19 +575,21 @@
   }
 
   function setupLyricsGallery() {
-    var img = document.getElementById("lyrics-gallery-img");
+    var stage = document.getElementById("lyrics-gallery-stage");
     var caption = document.getElementById("lyrics-gallery-caption");
+    function setShot(key) {
+      var shot = LYRICS_SHOTS[key];
+      if (!shot || !stage) return;
+      document.querySelectorAll("[data-lyrics-shot]").forEach(function (b) {
+        b.classList.toggle("is-active", b.dataset.lyricsShot === key);
+      });
+      stage.innerHTML = shot.render();
+      if (caption) caption.textContent = shot.caption;
+    }
+    setShot("standard");
     document.querySelectorAll("[data-lyrics-shot]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        var key = btn.dataset.lyricsShot;
-        var shot = LYRICS_SHOTS[key];
-        if (!shot || !img) return;
-        document.querySelectorAll("[data-lyrics-shot]").forEach(function (b) {
-          b.classList.toggle("is-active", b.dataset.lyricsShot === key);
-        });
-        img.src = shot.src;
-        img.alt = shot.alt;
-        if (caption) caption.textContent = shot.caption;
+        setShot(btn.dataset.lyricsShot);
       });
     });
   }

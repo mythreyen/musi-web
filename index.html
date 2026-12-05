@@ -89,12 +89,12 @@
                   <span>Party With The Boys · Don Toliver</span>
                 </button>
                 <button class="track-chip" type="button" data-track-index="1">
-                  <img src="assets/images/art-blinding-lights.jpg" alt="" width="24" height="24">
-                  <span>Blinding Lights · The Weeknd</span>
+                  <img src="assets/images/art-gnx.jpg" alt="" width="24" height="24">
+                  <span>luther · Kendrick Lamar</span>
                 </button>
                 <button class="track-chip" type="button" data-track-index="2">
-                  <img src="assets/images/art-iceman.jpg" alt="" width="24" height="24">
-                  <span>National Treasures · Drake</span>
+                  <img src="assets/images/art-music.jpg" alt="" width="24" height="24">
+                  <span>RATHER LIE · Playboi Carti</span>
                 </button>
               </div>
             </div>
@@ -229,12 +229,12 @@
                           <span>NITROUS Rotation</span>
                           <span style="opacity:0.55;font-size:11px;">Play</span>
                         </button>
-                        <button class="playlist-item" type="button" data-playlist="After Hours Essentials" data-track-index="1">
-                          <span>After Hours Essentials</span>
+                        <button class="playlist-item" type="button" data-playlist="GNX West Coast" data-track-index="1">
+                          <span>GNX West Coast</span>
                           <span style="opacity:0.55;font-size:11px;">Play</span>
                         </button>
-                        <button class="playlist-item" type="button" data-playlist="Late Night Drive" data-track-index="2">
-                          <span>Late Night Drive</span>
+                        <button class="playlist-item" type="button" data-playlist="I AM MUSIC" data-track-index="2">
+                          <span>I AM MUSIC</span>
                           <span style="opacity:0.55;font-size:11px;">Play</span>
                         </button>
                       </div>
@@ -351,21 +351,33 @@
       </div>
     </section>
 
-    <!-- Section 2: Three Form Factors (Native macOS Captures) -->
+    <!-- Section 2: Three Form Factors -->
     <section class="section" id="layouts">
       <div class="container">
         <div class="section-header">
           <span class="section-kicker">Three Native Form Factors</span>
           <h2 class="section-title">One player that fits wherever you work.</h2>
           <p class="section-desc">
-            Switch layouts seamlessly from the menu bar, Settings, or context menu — each captured directly from the native SwiftUI build on macOS 15.
+            Switch layouts seamlessly from the menu bar, Settings, or context menu — each scaled faithfully to Musi's native SwiftUI dimensions.
           </p>
         </div>
 
         <div class="layouts-grid">
           <article class="layout-card">
             <div class="layout-preview-well">
-              <img src="assets/images/screenshot-standard.png" alt="Musi Standard player layout macOS screenshot" loading="lazy">
+              <div class="mini-card-frame is-std" aria-label="Standard player layout preview">
+                <img src="assets/images/art-nitrous.jpg" alt="NITROUS album cover" style="object-position: 50% 54%;">
+                <div class="mini-card-top-scrim"></div>
+                <div class="mini-card-btm-scrim"></div>
+                <span class="mini-card-dots" aria-hidden="true"><i style="height:8px"></i><i style="height:12px"></i><i style="height:6px"></i></span>
+                <div class="mini-card-content">
+                  <div class="mini-card-title">Party With The Boys</div>
+                  <div class="mini-card-artist">Don Toliver</div>
+                  <div class="mini-card-bar"><span style="width:26%"></span></div>
+                  <div class="mini-card-times"><span>0:39</span><span>2:35</span></div>
+                  <div class="mini-card-pill"><span>Play Playlist</span><span>⌄</span></div>
+                </div>
+              </div>
             </div>
             <div class="layout-card-body">
               <div class="layout-card-top">
@@ -384,7 +396,16 @@
 
           <article class="layout-card">
             <div class="layout-preview-well">
-              <img src="assets/images/screenshot-mini.png" alt="Musi Mini player layout macOS screenshot" loading="lazy">
+              <div class="mini-card-frame is-mini" aria-label="Mini player layout preview">
+                <img src="assets/images/art-gnx.jpg" alt="GNX album cover" style="object-position: 50% 42%;">
+                <div class="mini-card-btm-scrim is-full"></div>
+                <div class="mini-card-content is-mini-pad">
+                  <div class="mini-card-title" style="text-align:left;font-size:12.5px;">luther</div>
+                  <div class="mini-card-artist" style="text-align:left;font-size:10px;margin-bottom:8px;">Kendrick Lamar</div>
+                  <div class="mini-card-bar"><span style="width:34%"></span></div>
+                  <div class="mini-card-times"><span>1:01</span><span>2:58</span></div>
+                </div>
+              </div>
             </div>
             <div class="layout-card-body">
               <div class="layout-card-top">
@@ -403,7 +424,14 @@
 
           <article class="layout-card">
             <div class="layout-preview-well">
-              <img src="assets/images/screenshot-compact.png" alt="Musi Compact player layout macOS screenshot" loading="lazy">
+              <div class="mini-card-frame is-compact" aria-label="Compact player layout preview">
+                <img src="assets/images/art-music.jpg" alt="MUSIC album cover" style="object-position: 50% 50%;">
+                <div class="mini-card-btm-scrim is-compact-scrim"></div>
+                <div class="mini-card-content is-compact-pad">
+                  <div class="mini-card-bar"><span style="width:28%"></span></div>
+                  <div class="mini-card-times" style="margin-bottom:0;"><span>0:58</span><span>3:30</span></div>
+                </div>
+              </div>
             </div>
             <div class="layout-card-body">
               <div class="layout-card-top">
@@ -431,7 +459,7 @@
             <span class="section-kicker">Live LRC Sync via LRCLIB</span>
             <h2 class="section-title">Lyrics that snap right alongside your player.</h2>
             <p class="section-desc">
-              Toggle the borderless lyrics window with <kbd>⌘</kbd><kbd>L</kbd> or the quote icon. Musi pulls timestamped LRC lyrics from open-source LRCLIB and tracks playback in lockstep.
+              Toggle the borderless lyrics window with <span class="key-group"><kbd>⌘</kbd><kbd>L</kbd></span> or the quote icon. Musi pulls timestamped LRC lyrics from open-source LRCLIB and tracks playback in lockstep.
             </p>
 
             <div class="feature-bullets">
@@ -473,12 +501,10 @@
               <button class="seg-btn" type="button" data-lyrics-shot="mini">Mini + Lyrics</button>
               <button class="seg-btn" type="button" data-lyrics-shot="compact">Compact + Lyrics</button>
             </div>
-            <div class="lyrics-gallery-stage">
-              <img id="lyrics-gallery-img" src="assets/images/screenshot-standard-lyrics.png" alt="Standard player magnetically docked with live lyrics window" loading="lazy">
-            </div>
+            <div class="lyrics-gallery-stage" id="lyrics-gallery-stage"></div>
             <div class="lyrics-gallery-caption">
               <span id="lyrics-gallery-caption">280pt Lyrics Panel docked with 8pt magnetic gap next to Standard</span>
-              <span class="spec-pill" id="lyrics-gallery-spec">macOS Capture</span>
+              <span class="spec-pill" id="lyrics-gallery-spec">8pt Magnetic Dock</span>
             </div>
           </div>
         </div>
