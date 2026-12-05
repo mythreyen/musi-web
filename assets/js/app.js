@@ -99,12 +99,12 @@
               '</div>' +
             '</div>' +
             '<div class="lyrics-pair-card h-std">' +
-              '<div class="lyrics-pair-line">She keep on twistin\' fingers</div>' +
-              '<div class="lyrics-pair-line">I keep on kickin\' bangers</div>' +
-              '<div class="lyrics-pair-line">I never talk to strangers</div>' +
-              '<div class="lyrics-pair-line is-active">She just wanna party, wanna party with the boys</div>' +
-              '<div class="lyrics-pair-line">I just wanna hit the hangar</div>' +
-              '<div class="lyrics-pair-line">She just wanna shop Topanga</div>' +
+              '<button type="button" class="lyrics-pair-line">She keep on twistin\' fingers</button>' +
+              '<button type="button" class="lyrics-pair-line">I keep on kickin\' bangers</button>' +
+              '<button type="button" class="lyrics-pair-line">I never talk to strangers</button>' +
+              '<button type="button" class="lyrics-pair-line is-active">She just wanna party, wanna party with the boys</button>' +
+              '<button type="button" class="lyrics-pair-line">I just wanna hit the hangar</button>' +
+              '<button type="button" class="lyrics-pair-line">She just wanna shop Topanga</button>' +
             '</div>' +
           '</div>'
         );
@@ -126,10 +126,10 @@
               '</div>' +
             '</div>' +
             '<div class="lyrics-pair-card h-mini">' +
-              '<div class="lyrics-pair-line">It\'s a vibe, do your dance, let \'em watch</div>' +
-              '<div class="lyrics-pair-line is-active">In this world, concrete flowers grow</div>' +
-              '<div class="lyrics-pair-line">Heartache, she only doin\' what she know</div>' +
-              '<div class="lyrics-pair-line">Better days comin\' for sure</div>' +
+              '<button type="button" class="lyrics-pair-line">It\'s a vibe, do your dance, let \'em watch</button>' +
+              '<button type="button" class="lyrics-pair-line is-active">In this world, concrete flowers grow</button>' +
+              '<button type="button" class="lyrics-pair-line">Heartache, she only doin\' what she know</button>' +
+              '<button type="button" class="lyrics-pair-line">Better days comin\' for sure</button>' +
             '</div>' +
           '</div>'
         );
@@ -149,9 +149,9 @@
               '</div>' +
             '</div>' +
             '<div class="lyrics-pair-card h-compact">' +
-              '<div class="lyrics-pair-line">I\'d rather lie than confuse you, girl</div>' +
-              '<div class="lyrics-pair-line is-active">I\'d rather lie than to lose you, girl</div>' +
-              '<div class="lyrics-pair-line">Truth is, they can\'t handle me at the top</div>' +
+              '<button type="button" class="lyrics-pair-line">I\'d rather lie than confuse you, girl</button>' +
+              '<button type="button" class="lyrics-pair-line is-active">I\'d rather lie than to lose you, girl</button>' +
+              '<button type="button" class="lyrics-pair-line">Truth is, they can\'t handle me at the top</button>' +
             '</div>' +
           '</div>'
         );
@@ -211,8 +211,10 @@
     var hud = document.getElementById("hero-vol-hud");
     var fill = document.getElementById("hero-vol-fill");
     var toolbarVal = document.getElementById("toolbar-vol-val");
+    var trackpadPill = document.getElementById("trackpad-gesture-pill");
     if (fill) fill.style.width = state.volume + "%";
     if (toolbarVal) toolbarVal.textContent = state.volume + "%";
+    if (trackpadPill) trackpadPill.textContent = "Vol " + state.volume + "%";
     if (!hud) return;
     hud.classList.add("is-visible");
     clearTimeout(volHudTimer);
@@ -584,6 +586,14 @@
         b.classList.toggle("is-active", b.dataset.lyricsShot === key);
       });
       stage.innerHTML = shot.render();
+      var lines = stage.querySelectorAll(".lyrics-pair-line");
+      lines.forEach(function (lineBtn) {
+        lineBtn.addEventListener("click", function () {
+          lines.forEach(function (other) {
+            other.classList.toggle("is-active", other === lineBtn);
+          });
+        });
+      });
       if (caption) caption.textContent = shot.caption;
     }
     setShot("standard");
@@ -592,6 +602,99 @@
         setShot(btn.dataset.lyricsShot);
       });
     });
+  }
+
+  function setupScrollReveals() {
+    var els = document.querySelectorAll(".reveal");
+    if (!els.length) return;
+    if (!("IntersectionObserver" in window)) {
+      els.forEach(function (el) { el.classList.add("is-visible"); });
+      return;
+    }
+
+    function revealVisibleOrPassed() {
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      els.forEach(function (el) {
+        if (el.classList.contains("is-visible")) return;
+        var rect = el.getBoundingClientRect();
+        if (rect.top < vh * 0.96) {
+          el.classList.add("is-visible");
+        }
+      });
+    }
+
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05, rootMargin: "0px 0px -24px 0px" });
+
+    els.forEach(function (el) {
+      observer.observe(el);
+    });
+
+    revealVisibleOrPassed();
+    window.addEventListener("scroll", revealVisibleOrPassed, { passive: true });
+    window.addEventListener("hashchange", function () {
+      setTimeout(revealVisibleOrPassed, 60);
+    });
+  }
+
+  function setupTrackpadDemo() {
+    var pad = document.getElementById("interactive-trackpad");
+    var msg = document.getElementById("trackpad-gesture-msg");
+    if (!pad) return;
+
+    var dragging = false;
+    var startX = 0;
+    var startY = 0;
+    var startVol = state.volume;
+    var swipeHandled = false;
+
+    pad.addEventListener("pointerdown", function (e) {
+      dragging = true;
+      swipeHandled = false;
+      startX = e.clientX;
+      startY = e.clientY;
+      startVol = state.volume;
+      pad.setPointerCapture(e.pointerId);
+    });
+
+    pad.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - startX;
+      var dy = e.clientY - startY;
+
+      if (!swipeHandled && Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+        swipeHandled = true;
+        var next = dx < 0;
+        selectTrack(state.trackIdx + (next ? 1 : -1), false);
+        var activeTrack = TRACKS[state.trackIdx];
+        if (msg) msg.textContent = (next ? "Next Track → " : "← Previous Track: ") + activeTrack.title;
+        showToast(next ? "Next Track" : "Previous Track");
+      } else if (Math.abs(dy) > 12 && Math.abs(dy) >= Math.abs(dx)) {
+        var deltaVol = Math.round(-dy * 0.45);
+        var nextVol = Math.max(0, Math.min(100, startVol + deltaVol));
+        if (nextVol !== state.volume) {
+          state.volume = nextVol;
+          showVolumeHud();
+          if (msg) {
+            msg.textContent = nextVol === 0 || nextVol === 100
+              ? "Volume: " + nextVol + "% (Haptic Click)"
+              : "Volume adjusted to " + nextVol + "%";
+          }
+        }
+      }
+    });
+
+    function endDrag() {
+      dragging = false;
+    }
+    pad.addEventListener("pointerup", endDrag);
+    pad.addEventListener("pointercancel", endDrag);
   }
 
   function setupBindings() {
@@ -782,6 +885,9 @@
         else if (action === "lyrics") {
           state.showLyrics = !state.showLyrics;
           updatePlayerUI(true);
+        } else if (action === "settings") {
+          var sEl = document.getElementById("settings");
+          if (sEl) sEl.scrollIntoView({ behavior: "smooth" });
         }
       });
     });
@@ -825,6 +931,8 @@
     setupClock();
     setupPreferencesWindow();
     setupLyricsGallery();
+    setupScrollReveals();
+    setupTrackpadDemo();
     setupBindings();
     updatePlayerUI(true);
     startTicker();
