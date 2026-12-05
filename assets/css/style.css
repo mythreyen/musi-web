@@ -132,28 +132,37 @@ img {
 }
 
 /* ==========================================================================
-   Apple LocalNav Sticky Translucent Header
+   Floating Frosted Glass Navigation Bar
    ========================================================================== */
 
 .site-header {
   position: sticky;
   top: 0;
   z-index: 90;
-  background: rgba(255, 255, 255, 0.78);
-  backdrop-filter: saturate(180%) blur(20px);
-  -webkit-backdrop-filter: saturate(180%) blur(20px);
-  border-bottom: 1px solid var(--border-hairline);
+  padding: 14px 20px 10px;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0.5) 60%, rgba(255, 255, 255, 0) 100%);
 }
 
-.nav-inner {
-  max-width: var(--max-width);
+.nav-pill {
+  pointer-events: auto;
+  max-width: 940px;
   margin: 0 auto;
-  height: 54px;
-  padding: 0 24px;
+  height: 50px;
+  padding: 6px 8px 6px 14px;
+  border-radius: 999px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 16px;
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: saturate(180%) blur(24px);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  border: 1px solid rgba(0, 0, 0, 0.085);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 12px 30px rgba(0, 0, 0, 0.07),
+    0 2px 6px rgba(0, 0, 0, 0.03);
 }
 
 .brand-link {
@@ -295,7 +304,7 @@ img {
 
 .hero-band {
   position: relative;
-  padding: 40px 0 84px;
+  padding: 28px 0 80px;
   background:
     radial-gradient(ellipse 980px 540px at 50% 0%, var(--hero-glow-a), transparent 65%),
     linear-gradient(180deg, #ffffff 0%, #fbfbfd 65%, #f5f5f7 100%);
@@ -305,7 +314,7 @@ img {
 .hero-editorial {
   text-align: center;
   max-width: 880px;
-  margin: 0 auto 30px;
+  margin: 0 auto 28px;
 }
 
 .hero-eyebrow {
@@ -989,9 +998,9 @@ img {
    ========================================================================== */
 
 .band {
-  padding: 112px 0;
+  padding: 92px 0;
   position: relative;
-  scroll-margin-top: 54px;
+  scroll-margin-top: 74px;
 }
 
 .band-surface {
@@ -1003,8 +1012,8 @@ img {
 }
 
 .band-header {
-  max-width: 700px;
-  margin-bottom: 52px;
+  max-width: 660px;
+  margin-bottom: 40px;
 }
 
 .band-header.is-centered {
@@ -1605,7 +1614,9 @@ img {
 }
 
 @media (max-width: 520px) {
-  .container, .nav-inner { padding: 0 16px; }
+  .container { padding: 0 16px; }
+  .site-header { padding: 10px 12px 6px; }
+  .nav-pill { height: 46px; padding: 5px 6px 5px 12px; }
   .nav-text-link { display: none; }
   .macos-stage { min-height: 550px; border-radius: 22px; }
   .menubar-left .menubar-dim { display: none; }
