@@ -9,8 +9,8 @@
       startTime: 37,
       art: "assets/images/art-nitrous.jpg",
       artPos: "50% 54%",
-      glowA: "rgba(99, 102, 241, 0.14)",
-      glowB: "rgba(168, 85, 247, 0.12)",
+      glowA: "rgba(59, 91, 219, 0.09)",
+      glowB: "rgba(15, 23, 42, 0.05)",
       lyrics: [
         { t: 13.5, text: "I just wanna hit the hangar" },
         { t: 15.3, text: "She just wanna shop Topanga" },
@@ -37,8 +37,8 @@
       startTime: 82,
       art: "assets/images/art-blinding-lights.jpg",
       artPos: "50% 22%",
-      glowA: "rgba(220, 38, 38, 0.15)",
-      glowB: "rgba(249, 115, 22, 0.1)",
+      glowA: "rgba(220, 38, 38, 0.11)",
+      glowB: "rgba(234, 88, 12, 0.07)",
       lyrics: [
         { t: 28, text: "I've been tryna call" },
         { t: 33, text: "I've been on my own for long enough" },
@@ -62,8 +62,8 @@
       startTime: 32,
       art: "assets/images/art-iceman.jpg",
       artPos: "50% 22%",
-      glowA: "rgba(59, 130, 246, 0.15)",
-      glowB: "rgba(168, 85, 247, 0.12)",
+      glowA: "rgba(37, 99, 235, 0.11)",
+      glowB: "rgba(71, 85, 105, 0.07)",
       lyrics: [
         { t: 14, text: "They gotta light the tower up for this" },
         { t: 21, text: "Out in the six, I'm a national treasure" },
