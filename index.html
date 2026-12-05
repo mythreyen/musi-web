@@ -518,28 +518,51 @@
       <div class="container">
         <div class="settings-showcase">
           <div class="prefs-stage is-light-stage reveal" id="prefs-stage">
+            <div class="prefs-reopen-card" id="prefs-reopen-card">
+              <img src="assets/images/musi-appicon.png" alt="Musi icon" width="48" height="48" style="border-radius:12px;">
+              <div style="font-size:14px;font-weight:600;">Musi Settings closed</div>
+              <button class="btn btn-sm btn-primary" type="button" id="prefs-reopen-btn">Open Settings (⌘,)</button>
+            </div>
+
             <div class="prefs-window is-light" id="prefs-window">
               <div class="prefs-header">
                 <div class="prefs-top">
                   <div class="prefs-title-group">
                     <div class="prefs-badge-icon" aria-hidden="true">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 17.5a2.6 2.6 0 1 1-1.6-2.4V5.8l10.2-2.2v11.2a2.6 2.6 0 1 1-1.6-2.4V7.2L9 8.7v8.8z"/></svg>
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M9 17.5a2.6 2.6 0 1 1-1.6-2.4V5.8l10.2-2.2v11.2a2.6 2.6 0 1 1-1.6-2.4V7.2L9 8.7v8.8z"/></svg>
                     </div>
                     <div>
                       <div class="prefs-h-title">Settings</div>
                       <div class="prefs-h-sub">Customize your Musi experience</div>
                     </div>
                   </div>
-                  <button class="prefs-theme-toggle" type="button" id="prefs-theme-btn" title="Toggle Obsidian Dark / Luminous Light" aria-label="Switch Settings theme">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" id="prefs-theme-icon"><path d="M20.4 13.8A8.3 8.3 0 0 1 10.2 3.6a8.5 8.5 0 1 0 10.2 10.2z" fill="currentColor" stroke="none"/></svg>
-                  </button>
+                  <div class="prefs-header-actions">
+                    <button class="prefs-theme-toggle" type="button" id="prefs-theme-btn" title="Switch to Dark Mode" aria-label="Switch Settings theme">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" id="prefs-theme-icon"><path d="M20.4 13.8A8.3 8.3 0 0 1 10.2 3.6a8.5 8.5 0 1 0 10.2 10.2z" fill="currentColor" stroke="none"/></svg>
+                    </button>
+                    <button class="prefs-theme-toggle" type="button" id="prefs-close-btn" title="Close Settings" aria-label="Close Settings">
+                      <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+                    </button>
+                  </div>
                 </div>
 
                 <div class="prefs-tabs" role="tablist" aria-label="Settings tabs">
-                  <button class="prefs-tab is-active" type="button" data-prefs-tab="general">General</button>
-                  <button class="prefs-tab" type="button" data-prefs-tab="appearance">Appearance</button>
-                  <button class="prefs-tab" type="button" data-prefs-tab="shortcuts">Shortcuts</button>
-                  <button class="prefs-tab" type="button" data-prefs-tab="about">About</button>
+                  <button class="prefs-tab is-active" type="button" data-prefs-tab="general">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2" fill="currentColor"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2" fill="currentColor"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="10" cy="18" r="2" fill="currentColor"/></svg>
+                    <span>General</span>
+                  </button>
+                  <button class="prefs-tab" type="button" data-prefs-tab="appearance">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8a9.2 9.2 0 1 0 0 18.4c1.2 0 2-.9 2-2 0-.5-.2-.9-.5-1.3-.3-.3-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3c2.5 0 4.2-1.8 4.2-4.2C21.5 6.8 17.2 2.8 12 2.8zM7.5 11.2a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6zm3-3.2a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6zm4.2 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6zm2.8 3.2a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6z"/></svg>
+                    <span>Appearance</span>
+                  </button>
+                  <button class="prefs-tab" type="button" data-prefs-tab="shortcuts">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 6a2.5 2.5 0 0 0-2.5 2.5v7A2.5 2.5 0 0 0 4 18h16a2.5 2.5 0 0 0 2.5-2.5v-7A2.5 2.5 0 0 0 20 6H4zm2 3.5h2v2H6v-2zm3.5 0h2v2h-2v-2zm3.5 0h2v2h-2v-2zm3.5 0h1.5v2h-1.5v-2zM7 13h10v2H7v-2z"/></svg>
+                    <span>Shortcuts</span>
+                  </button>
+                  <button class="prefs-tab" type="button" data-prefs-tab="about">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 5.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4zm-1.1 4h2.2V17h-2.2v-5.8z"/></svg>
+                    <span>About</span>
+                  </button>
                 </div>
               </div>
 
@@ -547,48 +570,108 @@
                 <!-- General Tab -->
                 <div class="prefs-pane is-active" data-prefs-pane="general">
                   <div>
-                    <div class="prefs-sec-label">Music Service</div>
+                    <div class="prefs-sec-head">
+                      <div class="prefs-sec-label">Music Service</div>
+                      <div class="prefs-sec-sub">Select your active music streaming provider</div>
+                    </div>
                     <div class="prefs-box">
                       <div class="prefs-3grid">
-                        <button class="prefs-opt" type="button" data-pref-source="Auto">Auto Detect</button>
-                        <button class="prefs-opt is-selected" type="button" data-pref-source="Music">Apple Music</button>
-                        <button class="prefs-opt" type="button" data-pref-source="Spotify">Spotify</button>
+                        <button class="prefs-opt is-selected" type="button" data-pref-source="Auto">
+                          <svg class="prefs-opt-check" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.1 14.2L6.8 12l1.4-1.4 2.7 2.7 5.2-5.2 1.4 1.4-6.6 6.7z"/></svg>
+                          <span class="prefs-opt-circle" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8z"/></svg>
+                          </span>
+                          <span>Auto Detect</span>
+                          <small data-provider-status="Auto">Active Provider</small>
+                        </button>
+                        <button class="prefs-opt" type="button" data-pref-source="Music">
+                          <svg class="prefs-opt-check" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.1 14.2L6.8 12l1.4-1.4 2.7 2.7 5.2-5.2 1.4 1.4-6.6 6.7z"/></svg>
+                          <span class="prefs-opt-circle" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 17.5a2.6 2.6 0 1 1-1.6-2.4V5.8l10.2-2.2v11.2a2.6 2.6 0 1 1-1.6-2.4V7.2L9 8.7v8.8z"/></svg>
+                          </span>
+                          <span>Apple Music</span>
+                          <small data-provider-status="Music">Available</small>
+                        </button>
+                        <button class="prefs-opt" type="button" data-pref-source="Spotify">
+                          <svg class="prefs-opt-check" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.1 14.2L6.8 12l1.4-1.4 2.7 2.7 5.2-5.2 1.4 1.4-6.6 6.7z"/></svg>
+                          <span class="prefs-opt-circle" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M6 10.5c3.5-1 8.5-.8 12 .8"/><path d="M7.2 14c2.8-.8 6.8-.6 9.5.6"/><circle cx="12" cy="12" r="9"/></svg>
+                          </span>
+                          <span>Spotify</span>
+                          <small data-provider-status="Spotify">Available</small>
+                        </button>
                       </div>
                     </div>
                   </div>
                   <div>
-                    <div class="prefs-sec-label">Window Behavior</div>
+                    <div class="prefs-sec-head">
+                      <div class="prefs-sec-label">Window Behavior</div>
+                    </div>
                     <div class="prefs-box">
                       <div class="prefs-row">
-                        <div>
-                          <div class="prefs-row-title">Close Button Hides Musi</div>
-                          <div class="prefs-row-sub">Keeps Musi running smoothly in the menu bar</div>
+                        <div class="prefs-row-left">
+                          <span class="prefs-row-icon" aria-hidden="true">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M17.94 17.94A10.1 10.1 0 0 1 12 19C7 19 2.7 15.9 1 12c.7-1.6 1.8-3 3.2-4.2M9.9 4.2A9.9 9.9 0 0 1 12 4c5 0 9.3 3.1 11 8-1 2.2-2.5 4.1-4.5 5.4M1 1l22 22"/></svg>
+                          </span>
+                          <div>
+                            <div class="prefs-row-title">Close Button Hides Musi</div>
+                            <div class="prefs-row-sub">Keeps Musi running smoothly in the menu bar</div>
+                          </div>
                         </div>
                         <button class="ios-switch is-on" type="button" data-toggle-switch aria-pressed="true" aria-label="Close Button Hides Musi"></button>
                       </div>
                       <div class="prefs-row">
-                        <div>
-                          <div class="prefs-row-title">Magnetic Lyrics Docking</div>
-                          <div class="prefs-row-sub">Auto-snap lyrics window alongside the main player</div>
+                        <div class="prefs-row-left">
+                          <span class="prefs-row-icon is-cobalt" aria-hidden="true">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+                          </span>
+                          <div>
+                            <div class="prefs-row-title">Magnetic Lyrics Docking</div>
+                            <div class="prefs-row-sub">Auto-snap lyrics window alongside the main player</div>
+                          </div>
                         </div>
                         <button class="ios-switch is-on" type="button" id="pref-toggle-magnetic" aria-pressed="true" aria-label="Magnetic Lyrics Docking"></button>
                       </div>
                       <div class="prefs-row">
-                        <div>
-                          <div class="prefs-row-title">Lock Player Window Position</div>
-                          <div class="prefs-row-sub">Prevent dragging or accidental relocation</div>
+                        <div class="prefs-row-left">
+                          <span class="prefs-row-icon is-amber" aria-hidden="true">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M7 11V7a5 5 0 0 1 10 0v4h1.5A1.5 1.5 0 0 1 20 12.5v7A2.5 2.5 0 0 1 17.5 22h-11A2.5 2.5 0 0 1 4 19.5v-7A1.5 1.5 0 0 1 5.5 11H7zm2.2 0h5.6V7a2.8 2.8 0 1 0-5.6 0v4z"/></svg>
+                          </span>
+                          <div>
+                            <div class="prefs-row-title">Lock Player Window Position</div>
+                            <div class="prefs-row-sub">Prevent dragging or accidental relocation</div>
+                          </div>
                         </div>
                         <button class="ios-switch" type="button" data-toggle-switch aria-pressed="false" aria-label="Lock Player Window Position"></button>
+                      </div>
+                      <div class="prefs-row">
+                        <div class="prefs-row-left">
+                          <span class="prefs-row-icon is-amber" aria-hidden="true">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l8 3.5v6c0 5.3-3.4 9.9-8 11.5-4.6-1.6-8-6.2-8-11.5v-6L12 2zm0 6.5a2 2 0 0 0-2 2v1h4v-1a2 2 0 0 0-2-2zm-3 4.5v3.5h6V13H9z"/></svg>
+                          </span>
+                          <div>
+                            <div class="prefs-row-title">Lock Lyrics Window Position</div>
+                            <div class="prefs-row-sub">Keep lyrics anchored to its desktop coordinates</div>
+                          </div>
+                        </div>
+                        <button class="ios-switch" type="button" data-toggle-switch aria-pressed="false" aria-label="Lock Lyrics Window Position"></button>
                       </div>
                     </div>
                   </div>
                   <div>
-                    <div class="prefs-sec-label">Playback Interaction</div>
+                    <div class="prefs-sec-head">
+                      <div class="prefs-sec-label">Playback Interaction</div>
+                    </div>
                     <div class="prefs-box">
                       <div class="prefs-row">
-                        <div>
-                          <div class="prefs-row-title">Show Playback Controls</div>
-                          <div class="prefs-row-sub">Synced live with the hero player preview above</div>
+                        <div class="prefs-row-left">
+                          <span class="prefs-row-icon is-teal" aria-hidden="true">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6l8 6-8 6V6zm10 0h2.5v12H14V6zm4.5 0H21v12h-2.5V6z"/></svg>
+                          </span>
+                          <div>
+                            <div class="prefs-row-title">Show Playback Controls</div>
+                            <div class="prefs-row-sub">Display rewind, play/pause, and skip transport buttons</div>
+                          </div>
                         </div>
                         <button class="ios-switch is-on" type="button" id="pref-toggle-transport" aria-pressed="true" aria-label="Show Playback Controls"></button>
                       </div>
@@ -599,41 +682,98 @@
                 <!-- Appearance Tab -->
                 <div class="prefs-pane" data-prefs-pane="appearance">
                   <div>
-                    <div class="prefs-sec-label">Settings Appearance</div>
+                    <div class="prefs-sec-head">
+                      <div class="prefs-sec-label">Settings Appearance</div>
+                      <div class="prefs-sec-sub">Choose your preferred appearance mode for settings</div>
+                    </div>
                     <div class="prefs-box">
                       <div class="prefs-3grid">
-                        <button class="prefs-opt" type="button" data-pref-theme="dark">Dark<small>Obsidian Dark</small></button>
-                        <button class="prefs-opt is-selected" type="button" data-pref-theme="light">Light<small>Luminous Light</small></button>
-                        <button class="prefs-opt" type="button" data-pref-theme="system">System<small>Match macOS</small></button>
+                        <button class="prefs-opt" type="button" data-pref-theme="dark">
+                          <svg class="prefs-opt-check" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.1 14.2L6.8 12l1.4-1.4 2.7 2.7 5.2-5.2 1.4 1.4-6.6 6.7z"/></svg>
+                          <span class="prefs-opt-circle" aria-hidden="true">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 13.8A8.3 8.3 0 0 1 10.2 3.6a8.5 8.5 0 1 0 10.2 10.2z"/></svg>
+                          </span>
+                          <span>Dark</span>
+                          <small>Obsidian Dark</small>
+                        </button>
+                        <button class="prefs-opt is-selected" type="button" data-pref-theme="light">
+                          <svg class="prefs-opt-check" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.1 14.2L6.8 12l1.4-1.4 2.7 2.7 5.2-5.2 1.4 1.4-6.6 6.7z"/></svg>
+                          <span class="prefs-opt-circle" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><line x1="12" y1="2.2" x2="12" y2="4.4"/><line x1="12" y1="19.6" x2="12" y2="21.8"/><line x1="5.1" y1="5.1" x2="6.6" y2="6.6"/><line x1="17.4" y1="17.4" x2="18.9" y2="18.9"/><line x1="2.2" y1="12" x2="4.4" y2="12"/><line x1="19.6" y1="12" x2="21.8" y2="12"/><line x1="5.1" y1="18.9" x2="6.6" y2="17.4"/><line x1="17.4" y1="6.6" x2="18.9" y2="5.1"/></svg>
+                          </span>
+                          <span>Light</span>
+                          <small>Luminous Light</small>
+                        </button>
+                        <button class="prefs-opt" type="button" data-pref-theme="system">
+                          <svg class="prefs-opt-check" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.1 14.2L6.8 12l1.4-1.4 2.7 2.7 5.2-5.2 1.4 1.4-6.6 6.7z"/></svg>
+                          <span class="prefs-opt-circle" aria-hidden="true">
+                            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+                          </span>
+                          <span>System</span>
+                          <small>Match macOS</small>
+                        </button>
                       </div>
                     </div>
                   </div>
                   <div>
-                    <div class="prefs-sec-label">Default Player Form Factor</div>
+                    <div class="prefs-sec-head">
+                      <div class="prefs-sec-label">Default Player Form Factor</div>
+                      <div class="prefs-sec-sub">Choose your primary player layout</div>
+                    </div>
                     <div class="prefs-box">
                       <div class="prefs-3grid">
-                        <button class="prefs-opt is-selected" type="button" data-pref-layout="standard">Standard<small>360 × 570</small></button>
-                        <button class="prefs-opt" type="button" data-pref-layout="mini">Mini<small>500 × 140</small></button>
-                        <button class="prefs-opt" type="button" data-pref-layout="compact">Compact<small>260 × 260</small></button>
+                        <button class="prefs-opt is-selected" type="button" data-pref-layout="standard">
+                          <span class="prefs-opt-square" aria-hidden="true">
+                            <svg width="16" height="18" viewBox="0 0 16 20" fill="currentColor"><rect x="2" y="1" width="12" height="18" rx="3"/></svg>
+                          </span>
+                          <span>Standard</span>
+                        </button>
+                        <button class="prefs-opt" type="button" data-pref-layout="mini">
+                          <span class="prefs-opt-square" aria-hidden="true">
+                            <svg width="18" height="12" viewBox="0 0 20 12" fill="currentColor"><rect x="1" y="2" width="18" height="8" rx="2.5"/></svg>
+                          </span>
+                          <span>Mini</span>
+                        </button>
+                        <button class="prefs-opt" type="button" data-pref-layout="compact">
+                          <span class="prefs-opt-square" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 18 18" fill="currentColor"><rect x="2" y="2" width="14" height="14" rx="3"/></svg>
+                          </span>
+                          <span>Compact</span>
+                        </button>
                       </div>
                     </div>
                   </div>
                   <div>
-                    <div class="prefs-sec-label">Liquid Glass Aesthetics</div>
+                    <div class="prefs-sec-head">
+                      <div class="prefs-sec-label">Liquid Glass Aesthetics</div>
+                    </div>
                     <div class="prefs-box">
                       <div class="prefs-row">
-                        <div>
-                          <div class="prefs-row-title">Dynamic Album Colors</div>
-                          <div class="prefs-row-sub">Extract vibrant ambient tinting from active album art</div>
+                        <div class="prefs-row-left">
+                          <span class="prefs-row-icon is-cobalt" aria-hidden="true">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8a9.2 9.2 0 1 0 0 18.4c1.2 0 2-.9 2-2 0-.5-.2-.9-.5-1.3-.3-.3-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3c2.5 0 4.2-1.8 4.2-4.2C21.5 6.8 17.2 2.8 12 2.8z"/></svg>
+                          </span>
+                          <div>
+                            <div class="prefs-row-title">Dynamic Album Colors</div>
+                            <div class="prefs-row-sub">Extract vibrant ambient tinting from active album art</div>
+                          </div>
                         </div>
                         <button class="ios-switch is-on" type="button" data-toggle-switch aria-pressed="true" aria-label="Dynamic Album Colors"></button>
                       </div>
-                      <div class="prefs-row" style="flex-direction: column; align-items: stretch;">
-                        <div style="display:flex;justify-content:space-between;align-items:center;">
-                          <div class="prefs-row-title">Desktop Pinned Opacity</div>
+                      <div class="prefs-row">
+                        <div class="prefs-row-left">
+                          <span class="prefs-row-icon is-teal" aria-hidden="true">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2.5"><rect x="4" y="4" width="16" height="16" rx="3.5"/></svg>
+                          </span>
+                          <div>
+                            <div class="prefs-row-title">Desktop Pinned Opacity</div>
+                            <div class="prefs-row-sub">Transparency level when player is pinned to wallpaper</div>
+                          </div>
+                        </div>
+                        <div class="prefs-slider-inline">
+                          <input class="prefs-range" type="range" min="20" max="100" value="100" id="pref-opacity-range" aria-label="Desktop Pinned Opacity">
                           <span class="spec-pill" id="pref-opacity-val">100%</span>
                         </div>
-                        <input class="prefs-range" type="range" min="20" max="100" value="100" id="pref-opacity-range" aria-label="Desktop Pinned Opacity">
                       </div>
                     </div>
                   </div>
@@ -642,53 +782,97 @@
                 <!-- Shortcuts Tab -->
                 <div class="prefs-pane" data-prefs-pane="shortcuts">
                   <div>
-                    <div class="prefs-sec-label">Global Shortcut</div>
+                    <div class="prefs-sec-head">
+                      <div class="prefs-sec-label">Global Shortcut</div>
+                      <div class="prefs-sec-sub">Summon Musi instantly from any desktop or app</div>
+                    </div>
                     <div class="prefs-box">
                       <div class="prefs-row">
-                        <div>
-                          <div class="prefs-row-title">Summon Player Window</div>
-                          <div class="prefs-row-sub">Default: ⌘ + Shift + M (Customizable via Carbon API)</div>
+                        <div class="prefs-row-left">
+                          <span class="prefs-row-icon is-cobalt" aria-hidden="true">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6a2.5 2.5 0 0 0-2.5 2.5v7A2.5 2.5 0 0 0 4 18h16a2.5 2.5 0 0 0 2.5-2.5v-7A2.5 2.5 0 0 0 20 6H4z"/></svg>
+                          </span>
+                          <div>
+                            <div class="prefs-row-title">Summon Player Window</div>
+                            <div class="prefs-row-sub">Default: ⌘ + Shift + M</div>
+                          </div>
                         </div>
-                        <kbd>⌘⇧M</kbd>
+                        <button class="prefs-hotkey-btn" type="button" id="pref-hotkey-btn" title="Click to customize shortcut">⌘⇧M</button>
                       </div>
                     </div>
                   </div>
                   <div>
-                    <div class="prefs-sec-label">Media Hotkeys Reference</div>
+                    <div class="prefs-sec-head">
+                      <div class="prefs-sec-label">Player Trackpad Gestures</div>
+                    </div>
+                    <div class="prefs-box">
+                      <div class="prefs-row">
+                        <div class="prefs-row-left">
+                          <span class="prefs-row-icon is-amber" aria-hidden="true">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><polyline points="8 9 5 12 8 15"/><polyline points="16 9 19 12 16 15"/></svg>
+                          </span>
+                          <div>
+                            <div class="prefs-row-title">Swipe on Player Artwork</div>
+                            <div class="prefs-row-sub">Swipe left or right across the album art to skip or replay tracks.</div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="prefs-row">
+                        <div class="prefs-row-left">
+                          <span class="prefs-row-icon is-amber" aria-hidden="true">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5.3L6.2 9H3a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h3.2L11 18.7V5.3z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>
+                          </span>
+                          <div>
+                            <div class="prefs-row-title">Vertical Scroll on Player</div>
+                            <div class="prefs-row-sub">Scroll two fingers up or down anywhere on the player to adjust volume.</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="prefs-sec-head">
+                      <div class="prefs-sec-label">Media Hotkeys Reference</div>
+                    </div>
                     <div class="prefs-box">
                       <div class="prefs-row"><span class="prefs-row-title">Play / Pause Toggle</span><span><kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>Space</kbd></span></div>
                       <div class="prefs-row"><span class="prefs-row-title">Next Track</span><span><kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>→</kbd></span></div>
                       <div class="prefs-row"><span class="prefs-row-title">Previous Track</span><span><kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>←</kbd></span></div>
-                      <div class="prefs-row"><span class="prefs-row-title">Toggle Lyrics Panel</span><span><kbd>⌘</kbd> <kbd>L</kbd></span></div>
                       <div class="prefs-row"><span class="prefs-row-title">Open Settings</span><span><kbd>⌘</kbd> <kbd>,</kbd></span></div>
+                      <div class="prefs-row"><span class="prefs-row-title">Toggle Lyrics Panel</span><span><kbd>⌘</kbd> <kbd>L</kbd></span></div>
                     </div>
                   </div>
                 </div>
 
                 <!-- About Tab -->
                 <div class="prefs-pane" data-prefs-pane="about">
-                  <div class="prefs-box" style="text-align:center; padding: 24px 18px;">
-                    <img src="assets/images/musi-appicon.png" alt="Musi icon" width="56" height="56" style="margin: 0 auto 10px; border-radius: 14px;">
-                    <div style="font-size: 20px; font-weight: 700;">Musi</div>
-                    <div style="font-size: 12px; font-weight: 500; opacity: 0.65; margin: 4px 0 10px; font-variant-numeric: tabular-nums;">Version 1.4.0 · macOS 15.5+</div>
-                    <div style="font-size: 12.5px; opacity: 0.78; max-width: 340px; margin: 0 auto;">Native macOS Liquid Glass Menu Bar Companion for Apple Music &amp; Spotify.</div>
+                  <div style="text-align:center; padding: 14px 12px 6px;">
+                    <img src="assets/images/musi-appicon.png" alt="Musi icon" width="72" height="72" style="margin: 0 auto 10px; border-radius: 16px; box-shadow: 0 12px 28px rgba(45, 78, 199, 0.25);">
+                    <div style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em;">Musi</div>
+                    <div style="font-size: 12px; font-weight: 500; opacity: 0.65; margin: 4px 0 8px; font-variant-numeric: tabular-nums;">Version 1.0 (Build 1)</div>
+                    <div style="font-size: 12.5px; opacity: 0.72; max-width: 360px; margin: 0 auto;">Native macOS Liquid Glass Menu Bar Companion for Apple Music &amp; Spotify.</div>
                   </div>
-                  <div class="prefs-box">
-                    <div class="prefs-row">
-                      <div><div class="prefs-row-title">Created by</div><div class="prefs-row-sub">Mythreyen Sakthivel</div></div>
-                      <a class="spec-pill" href="https://github.com/mythreyen" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                  <div>
+                    <div class="prefs-sec-head">
+                      <div class="prefs-sec-label">Credits &amp; Repository</div>
                     </div>
-                    <div class="prefs-row">
-                      <div><div class="prefs-row-title">Open Source License</div><div class="prefs-row-sub">GNU GPLv3 · mythreyen/musi</div></div>
-                      <a class="spec-pill" href="https://github.com/mythreyen/musi" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+                    <div class="prefs-box">
+                      <div class="prefs-row">
+                        <div><div class="prefs-row-sub">Created by</div><div class="prefs-row-title">Mythreyen Sakthivel</div></div>
+                        <a class="spec-pill" href="https://github.com/mythreyen" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+                      </div>
+                      <div class="prefs-row">
+                        <div><div class="prefs-row-sub">Open Source</div><div class="prefs-row-title">mythreyen/musi</div></div>
+                        <a class="spec-pill" href="https://github.com/mythreyen/musi" target="_blank" rel="noopener noreferrer">View Repo ↗</a>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
 
               <div class="prefs-footer">
-                <span style="display:inline-flex;align-items:center;gap:6px;"><i style="width:7px;height:7px;border-radius:50%;background:#16a34a;display:inline-block;"></i><span id="prefs-status-text">Playing on Apple Music</span></span>
-                <span>Musi v1.4.0</span>
+                <span style="display:inline-flex;align-items:center;gap:6px;"><i id="prefs-status-dot" style="width:7px;height:7px;border-radius:50%;background:#16a34a;display:inline-block;"></i><span id="prefs-status-text">Playing on Apple Music</span></span>
+                <span>Musi v1.0</span>
               </div>
             </div>
           </div>

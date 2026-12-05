@@ -168,7 +168,7 @@
     lyricsMagnetic: true,
     isPanelVisible: true,
     playlistOpen: false,
-    source: "Music",
+    source: "Auto",
     shuffle: false,
     repeat: "off",
     sleepMinutes: 0,
@@ -382,17 +382,27 @@
     });
 
     // Source pills sync (toolbar + Settings)
+    var effectiveToolbarSource = state.source === "Auto" ? "Music" : state.source;
     document.querySelectorAll("[data-set-source]").forEach(function (btn) {
-      btn.classList.toggle("is-active", btn.dataset.setSource === state.source);
+      btn.classList.toggle("is-active", btn.dataset.setSource === effectiveToolbarSource);
     });
     document.querySelectorAll("[data-pref-source]").forEach(function (btn) {
-      btn.classList.toggle("is-selected", btn.dataset.prefSource === state.source);
+      var selected = btn.dataset.prefSource === state.source;
+      btn.classList.toggle("is-selected", selected);
+      var statusEl = btn.querySelector("[data-provider-status]");
+      if (statusEl) {
+        statusEl.textContent = selected ? "Active Provider" : "Available";
+      }
     });
 
     var prefsStatus = document.getElementById("prefs-status-text");
+    var prefsStatusDot = document.getElementById("prefs-status-dot");
     if (prefsStatus) {
       var providerName = state.source === "Spotify" ? "Spotify" : "Apple Music";
       prefsStatus.textContent = (state.isPlaying ? "Playing on " : "Ready • ") + providerName;
+    }
+    if (prefsStatusDot) {
+      prefsStatusDot.style.background = state.isPlaying ? "#16a34a" : "rgba(128, 128, 128, 0.45)";
     }
 
     syncActiveLyric(Boolean(forceLyricScroll));
@@ -473,6 +483,19 @@
     var prefsStage = document.getElementById("prefs-stage");
     var themeBtn = document.getElementById("prefs-theme-btn");
     var themeIcon = document.getElementById("prefs-theme-icon");
+    var closeBtn = document.getElementById("prefs-close-btn");
+    var reopenBtn = document.getElementById("prefs-reopen-btn");
+
+    if (closeBtn && prefsStage) {
+      closeBtn.addEventListener("click", function () {
+        prefsStage.classList.add("is-closed");
+      });
+    }
+    if (reopenBtn && prefsStage) {
+      reopenBtn.addEventListener("click", function () {
+        prefsStage.classList.remove("is-closed");
+      });
+    }
 
     function applyPrefsTheme(mode) {
       state.prefsLight = mode === "light";
@@ -482,6 +505,9 @@
       }
       if (prefsStage) {
         prefsStage.classList.toggle("is-light-stage", state.prefsLight);
+      }
+      if (themeBtn) {
+        themeBtn.title = state.prefsLight ? "Switch to Dark Mode" : "Switch to Light Mode";
       }
       if (themeIcon) {
         themeIcon.innerHTML = state.prefsLight
@@ -572,6 +598,29 @@
         state.pinnedOpacity = Number(opacityRange.value);
         if (opacityVal) opacityVal.textContent = state.pinnedOpacity + "%";
         updatePlayerUI(false);
+      });
+    }
+
+    var hotkeyBtn = document.getElementById("pref-hotkey-btn");
+    if (hotkeyBtn) {
+      var recordingHotkey = false;
+      var savedHotkeyLabel = "⌘⇧M";
+      hotkeyBtn.addEventListener("click", function () {
+        recordingHotkey = !recordingHotkey;
+        hotkeyBtn.classList.toggle("is-recording", recordingHotkey);
+        hotkeyBtn.textContent = recordingHotkey ? "Press Shortcut..." : savedHotkeyLabel;
+      });
+      document.addEventListener("keydown", function (e) {
+        if (!recordingHotkey) return;
+        if (["Meta", "Shift", "Alt", "Control"].indexOf(e.key) !== -1) return;
+        if (!(e.metaKey || e.ctrlKey || e.altKey || e.shiftKey)) return;
+        e.preventDefault();
+        var mods = (e.ctrlKey ? "⌃" : "") + (e.altKey ? "⌥" : "") + (e.shiftKey ? "⇧" : "") + (e.metaKey ? "⌘" : "");
+        var keyName = e.key.length === 1 ? e.key.toUpperCase() : e.key;
+        savedHotkeyLabel = mods + keyName;
+        recordingHotkey = false;
+        hotkeyBtn.classList.remove("is-recording");
+        hotkeyBtn.textContent = savedHotkeyLabel;
       });
     }
   }
@@ -814,6 +863,8 @@
     var settingsToolBtn = document.getElementById("btn-tool-settings");
     if (settingsToolBtn) {
       settingsToolBtn.addEventListener("click", function () {
+        var stageEl = document.getElementById("prefs-stage");
+        if (stageEl) stageEl.classList.remove("is-closed");
         var el = document.getElementById("settings");
         if (el) el.scrollIntoView({ behavior: "smooth" });
       });
@@ -886,6 +937,8 @@
           state.showLyrics = !state.showLyrics;
           updatePlayerUI(true);
         } else if (action === "settings") {
+          var stEl = document.getElementById("prefs-stage");
+          if (stEl) stEl.classList.remove("is-closed");
           var sEl = document.getElementById("settings");
           if (sEl) sEl.scrollIntoView({ behavior: "smooth" });
         }
