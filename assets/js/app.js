@@ -8,8 +8,8 @@
       duration: 200,
       startTime: 82,
       art: "assets/images/art-blinding-lights.jpg",
-      glowA: "rgba(220, 38, 38, 0.34)",
-      glowB: "rgba(249, 115, 22, 0.16)",
+      glowA: "rgba(220, 38, 38, 0.15)",
+      glowB: "rgba(249, 115, 22, 0.1)",
       lyrics: [
         { t: 28, text: "I've been tryna call" },
         { t: 33, text: "I've been on my own for long enough" },
@@ -32,8 +32,8 @@
       duration: 201,
       startTime: 32,
       art: "assets/images/art-iceman.jpg",
-      glowA: "rgba(59, 130, 246, 0.34)",
-      glowB: "rgba(168, 85, 247, 0.22)",
+      glowA: "rgba(59, 130, 246, 0.15)",
+      glowB: "rgba(168, 85, 247, 0.12)",
       lyrics: [
         { t: 14, text: "They gotta light the tower up for this" },
         { t: 21, text: "Out in the six, I'm a national treasure" },
@@ -52,8 +52,8 @@
       duration: 194,
       startTime: 44,
       art: "assets/images/art-what-did-i-miss.jpg",
-      glowA: "rgba(168, 85, 247, 0.36)",
-      glowB: "rgba(236, 72, 153, 0.2)",
+      glowA: "rgba(168, 85, 247, 0.16)",
+      glowB: "rgba(236, 72, 153, 0.12)",
       lyrics: [
         { t: 12, text: "Stepped back in the room when the lights went low" },
         { t: 22, text: "Whole room quiet when the bass drops in" },
@@ -102,7 +102,7 @@
     pinnedOpacity: 100,
     volume: 72,
     showTransport: true,
-    prefsLight: false
+    prefsLight: true
   };
 
   var toastTimer = null;
