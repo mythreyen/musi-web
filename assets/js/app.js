@@ -3,11 +3,40 @@
 
   var TRACKS = [
     {
+      title: "Party With The Boys",
+      artist: "Don Toliver",
+      duration: 155,
+      startTime: 37,
+      art: "assets/images/art-nitrous.jpg",
+      artPos: "50% 54%",
+      glowA: "rgba(99, 102, 241, 0.14)",
+      glowB: "rgba(168, 85, 247, 0.12)",
+      lyrics: [
+        { t: 13.5, text: "I just wanna hit the hangar" },
+        { t: 15.3, text: "She just wanna shop Topanga" },
+        { t: 17.1, text: "She keep on twistin' fingers" },
+        { t: 18.9, text: "I keep on kickin' bangers" },
+        { t: 20.2, text: "I never talk to strangers" },
+        { t: 26.8, text: "She just wanna party, wanna party with the boys" },
+        { t: 30.3, text: "She just wanna party, wanna party with the boys" },
+        { t: 33.8, text: "She just wanna party, wanna party with the boys" },
+        { t: 36.9, text: "She just wanna party, wanna party with the boys" },
+        { t: 40.7, text: "I just wanna hit the hangar" },
+        { t: 42.4, text: "She just wanna shop Topanga" },
+        { t: 43.9, text: "Ease up wit' it, freeze up wit' it" },
+        { t: 47.3, text: "She hopin' that I'ma save her" },
+        { t: 49.1, text: "K. Dot, I'm not a savior" },
+        { t: 64.3, text: "You wanna have fun with the guys?" },
+        { t: 66.2, text: "Oh, you wanna have fun with us?" }
+      ]
+    },
+    {
       title: "Blinding Lights",
       artist: "The Weeknd",
       duration: 200,
       startTime: 82,
       art: "assets/images/art-blinding-lights.jpg",
+      artPos: "50% 22%",
       glowA: "rgba(220, 38, 38, 0.15)",
       glowB: "rgba(249, 115, 22, 0.1)",
       lyrics: [
@@ -32,6 +61,7 @@
       duration: 201,
       startTime: 32,
       art: "assets/images/art-iceman.jpg",
+      artPos: "50% 22%",
       glowA: "rgba(59, 130, 246, 0.15)",
       glowB: "rgba(168, 85, 247, 0.12)",
       lyrics: [
@@ -44,25 +74,6 @@
         { t: 54, text: "Cold blue reflection on a midnight drive" },
         { t: 66, text: "Keep the music close while the workspace breathes" },
         { t: 80, text: "Three glass layouts ready at a single keystroke" }
-      ]
-    },
-    {
-      title: "What Did I Miss?",
-      artist: "Drake",
-      duration: 194,
-      startTime: 44,
-      art: "assets/images/art-what-did-i-miss.jpg",
-      glowA: "rgba(168, 85, 247, 0.16)",
-      glowB: "rgba(236, 72, 153, 0.12)",
-      lyrics: [
-        { t: 12, text: "Stepped back in the room when the lights went low" },
-        { t: 22, text: "Whole room quiet when the bass drops in" },
-        { t: 32, text: "Asking everybody what I missed while gone" },
-        { t: 42, text: "Every track synced with the frame on screen" },
-        { t: 53, text: "Tap a lyric line and jump straight to the hook" },
-        { t: 65, text: "Hover up top when you want the controls" },
-        { t: 78, text: "Fade back clean when you just want the art" },
-        { t: 92, text: "Zero telemetry, nothing leaving your Mac" }
       ]
     }
   ];
@@ -203,9 +214,12 @@
     var lyricsCard = document.getElementById("hero-lyrics-card");
     var artImg = document.getElementById("hero-art-img");
 
-    if (artImg && artImg.getAttribute("src") !== track.art) {
-      artImg.setAttribute("src", track.art);
-      artImg.setAttribute("alt", track.title + " cover artwork");
+    if (artImg) {
+      if (artImg.getAttribute("src") !== track.art) {
+        artImg.setAttribute("src", track.art);
+        artImg.setAttribute("alt", track.title + " cover artwork");
+      }
+      artImg.style.objectPosition = track.artPos || "50% 22%";
     }
 
     document.querySelectorAll('[data-bind="title"]').forEach(function (el) {
