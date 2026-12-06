@@ -181,8 +181,11 @@
     prefsLight: true
   };
 
-  var toastTimer = null;
-  var volHudTimer = null;
+  var toastTimers = {};
+  var volHudHideTimer = null;
+  var volHudUnmountTimer = null;
+  var isVolHudHovered = false;
+  var isVolDragging = false;
 
   function formatTime(sec) {
     var whole = Math.max(0, Math.floor(sec));
@@ -191,38 +194,164 @@
     return m + ":" + (s < 10 ? "0" : "") + s;
   }
 
-  function getPlayIconSvg(size) {
+  function getPlayIconSvg() {
     if (state.isPlaying) {
       return '<rect x="5.5" y="4.5" width="4.6" height="15" rx="1.6"/><rect x="13.9" y="4.5" width="4.6" height="15" rx="1.6"/>';
     }
     return '<polygon points="7 4.5 19.5 12 7 19.5 7 4.5"/>';
   }
 
-  function showToast(msg) {
-    var el = document.getElementById("hero-toast");
+  var TOAST_ICONS = {
+    play: '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>',
+    pause: '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4.5" height="16" rx="1.4"/><rect x="13.5" y="4" width="4.5" height="16" rx="1.4"/></svg>',
+    forward: '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12.5 12L4 6v12l8.5-6zM20.5 12L12 6v12l8.5-6z"/></svg>',
+    backward: '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M11.5 12L20 18V6l-8.5 6zM3.5 12L12 18V6L3.5 12z"/></svg>',
+    moonFill: '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18.5 14.2A7.5 7.5 0 0 1 9.8 5.5a7.5 7.5 0 1 0 8.7 8.7z"/><path d="M14.5 5h3.5l-3.5 4h3.5" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    moon: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.5 14.2A7.5 7.5 0 0 1 9.8 5.5a7.5 7.5 0 1 0 8.7 8.7z"/><path d="M14.5 5h3.5l-3.5 4h3.5"/></svg>',
+    note: '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>',
+    playlistPlay: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16.5 12 10 16 10 8" fill="#090b10"/></svg>',
+    info: '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><circle cx="12" cy="16" r="1" fill="currentColor" stroke="none"/></svg>'
+  };
+
+  function showPillToast(id, msg, iconKey, durationMs) {
+    var el = document.getElementById(id);
     if (!el) return;
-    el.textContent = msg;
+    var iconEl = document.getElementById(id + "-icon");
+    var msgEl = document.getElementById(id + "-msg");
+    if (iconEl) iconEl.innerHTML = TOAST_ICONS[iconKey] || TOAST_ICONS.info;
+    if (msgEl) msgEl.textContent = msg;
+
+    clearTimeout(toastTimers[id + "_hide"]);
+    clearTimeout(toastTimers[id + "_unmount"]);
+    el.classList.add("is-mounted");
+    void el.offsetWidth;
     el.classList.add("is-visible");
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(function () {
+
+    toastTimers[id + "_hide"] = setTimeout(function () {
       el.classList.remove("is-visible");
-    }, 1800);
+      toastTimers[id + "_unmount"] = setTimeout(function () {
+        el.classList.remove("is-mounted");
+      }, 260);
+    }, durationMs || 1800);
+  }
+
+  function showToast(msg, iconKey) {
+    showPillToast("hero-toast", msg, iconKey || "info", 1800);
+  }
+
+  function showTrackToast(trackTitle) {
+    showPillToast("hero-track-toast", trackTitle, "note", 2500);
+  }
+
+  function showPlaylistToast(playlistName) {
+    showPillToast("hero-playlist-toast", "Playing " + playlistName, "playlistPlay", 2500);
+  }
+
+  function updateVolumeReadouts() {
+    var fill = document.getElementById("hero-vol-fill");
+    var slider = document.getElementById("hero-vol-slider");
+    var toolbarVal = document.getElementById("toolbar-vol-val");
+    var trackpadPill = document.getElementById("trackpad-gesture-pill");
+    if (fill) fill.style.width = state.volume + "%";
+    if (slider) slider.setAttribute("aria-valuenow", String(state.volume));
+    if (toolbarVal) toolbarVal.textContent = state.volume + "%";
+    if (trackpadPill) trackpadPill.textContent = "Vol " + state.volume + "%";
+  }
+
+  function scheduleVolHudHide() {
+    var hud = document.getElementById("hero-vol-hud");
+    if (!hud) return;
+    clearTimeout(volHudHideTimer);
+    clearTimeout(volHudUnmountTimer);
+    if (isVolDragging || isVolHudHovered) return;
+    volHudHideTimer = setTimeout(function () {
+      if (isVolDragging || isVolHudHovered) return;
+      hud.classList.remove("is-visible");
+      hud.setAttribute("aria-hidden", "true");
+      volHudUnmountTimer = setTimeout(function () {
+        hud.classList.remove("is-mounted");
+      }, 260);
+    }, 2000);
   }
 
   function showVolumeHud() {
     var hud = document.getElementById("hero-vol-hud");
-    var fill = document.getElementById("hero-vol-fill");
-    var toolbarVal = document.getElementById("toolbar-vol-val");
-    var trackpadPill = document.getElementById("trackpad-gesture-pill");
-    if (fill) fill.style.width = state.volume + "%";
-    if (toolbarVal) toolbarVal.textContent = state.volume + "%";
-    if (trackpadPill) trackpadPill.textContent = "Vol " + state.volume + "%";
+    updateVolumeReadouts();
     if (!hud) return;
+    clearTimeout(volHudHideTimer);
+    clearTimeout(volHudUnmountTimer);
+    hud.classList.add("is-mounted");
+    void hud.offsetWidth;
     hud.classList.add("is-visible");
-    clearTimeout(volHudTimer);
-    volHudTimer = setTimeout(function () {
-      hud.classList.remove("is-visible");
-    }, 1500);
+    hud.setAttribute("aria-hidden", "false");
+    scheduleVolHudHide();
+  }
+
+  function setupVolumeSlider() {
+    var hud = document.getElementById("hero-vol-hud");
+    var hit = document.getElementById("hero-vol-slider");
+    var downBtn = document.getElementById("vol-down-btn");
+    var upBtn = document.getElementById("vol-up-btn");
+    if (!hit) return;
+
+    function setVolumeFromEvent(e) {
+      var rect = hit.getBoundingClientRect();
+      var ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+      state.volume = Math.round(ratio * 100);
+      showVolumeHud();
+    }
+
+    hit.addEventListener("pointerdown", function (e) {
+      isVolDragging = true;
+      hit.classList.add("is-dragging");
+      hit.setPointerCapture(e.pointerId);
+      setVolumeFromEvent(e);
+    });
+    hit.addEventListener("pointermove", function (e) {
+      if (isVolDragging) setVolumeFromEvent(e);
+    });
+    function finishVolDrag() {
+      if (!isVolDragging) return;
+      isVolDragging = false;
+      hit.classList.remove("is-dragging");
+      scheduleVolHudHide();
+    }
+    hit.addEventListener("pointerup", finishVolDrag);
+    hit.addEventListener("pointercancel", finishVolDrag);
+    hit.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+        e.preventDefault();
+        state.volume = Math.min(100, state.volume + 5);
+        showVolumeHud();
+      } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+        e.preventDefault();
+        state.volume = Math.max(0, state.volume - 5);
+        showVolumeHud();
+      }
+    });
+
+    if (hud) {
+      hud.addEventListener("pointerenter", function () {
+        isVolHudHovered = true;
+        clearTimeout(volHudHideTimer);
+      });
+      hud.addEventListener("pointerleave", function () {
+        isVolHudHovered = false;
+        scheduleVolHudHide();
+      });
+    }
+    if (downBtn) {
+      downBtn.addEventListener("click", function () {
+        state.volume = Math.max(0, state.volume - 12);
+        showVolumeHud();
+      });
+    }
+    if (upBtn) {
+      upBtn.addEventListener("click", function () {
+        state.volume = Math.min(100, state.volume + 12);
+        showVolumeHud();
+      });
+    }
   }
 
   function renderLyricsLines() {
@@ -432,13 +561,16 @@
     syncActiveLyric(Boolean(forceLyricScroll));
   }
 
-  function selectTrack(index, resetToZero) {
+  function selectTrack(index, resetToZero, announceCompact) {
     state.trackIdx = (index + TRACKS.length) % TRACKS.length;
     state.elapsed = resetToZero ? 0 : TRACKS[state.trackIdx].startTime;
     state.isPlaying = true;
     updateAmbientTheme();
     renderLyricsLines();
     updatePlayerUI(true);
+    if (announceCompact !== false && state.layout === "compact") {
+      showTrackToast(TRACKS[state.trackIdx].title);
+    }
   }
 
   function setLayout(nextLayout) {
@@ -788,10 +920,10 @@
       if (!swipeHandled && Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.25) {
         swipeHandled = true;
         var next = dx < 0;
-        selectTrack(state.trackIdx + (next ? 1 : -1), false);
+        selectTrack(state.trackIdx + (next ? 1 : -1), false, true);
         var activeTrack = TRACKS[state.trackIdx];
         if (msg) msg.textContent = (next ? "NEXT TRACK → " : "← PREV TRACK: ") + activeTrack.title.toUpperCase();
-        showToast(next ? "Next Track" : "Previous Track");
+        showToast(next ? "Skipped" : "Previous", next ? "forward" : "backward");
       } else if (Math.abs(dy) > 12 && Math.abs(dy) >= Math.abs(dx)) {
         var deltaVol = Math.round(-dy * 0.45);
         var nextVol = Math.max(0, Math.min(100, startVol + deltaVol));
@@ -825,30 +957,31 @@
       btn.addEventListener("click", function () {
         state.isPlaying = !state.isPlaying;
         updatePlayerUI(false);
+        showToast(state.isPlaying ? "Playing" : "Paused", state.isPlaying ? "play" : "pause");
       });
     });
     document.querySelectorAll('[data-action="next"]').forEach(function (btn) {
       btn.addEventListener("click", function () {
-        selectTrack(state.trackIdx + 1, false);
+        selectTrack(state.trackIdx + 1, false, true);
+        showToast("Skipped", "forward");
       });
     });
     document.querySelectorAll('[data-action="prev"]').forEach(function (btn) {
       btn.addEventListener("click", function () {
-        selectTrack(state.trackIdx - 1, false);
+        selectTrack(state.trackIdx - 1, false, true);
+        showToast("Previous", "backward");
       });
     });
     document.querySelectorAll('[data-action="shuffle"]').forEach(function (btn) {
       btn.addEventListener("click", function () {
         state.shuffle = !state.shuffle;
         updatePlayerUI(false);
-        showToast(state.shuffle ? "Shuffle On" : "Shuffle Off");
       });
     });
     document.querySelectorAll('[data-action="repeat"]').forEach(function (btn) {
       btn.addEventListener("click", function () {
         state.repeat = state.repeat === "off" ? "all" : state.repeat === "all" ? "one" : "off";
         updatePlayerUI(false);
-        showToast("Repeat: " + state.repeat.charAt(0).toUpperCase() + state.repeat.slice(1));
       });
     });
 
@@ -863,10 +996,10 @@
     document.querySelectorAll(".playlist-item").forEach(function (item) {
       item.addEventListener("click", function () {
         var idx = Number(item.dataset.trackIndex);
-        selectTrack(idx, false);
+        selectTrack(idx, false, false);
         state.playlistOpen = false;
         updatePlayerUI(true);
-        showToast("Playing " + item.dataset.playlist);
+        showPlaylistToast(item.dataset.playlist);
       });
     });
 
@@ -945,7 +1078,7 @@
         var next = state.sleepMinutes === 0 ? 15 : state.sleepMinutes === 15 ? 30 : state.sleepMinutes === 30 ? 60 : 0;
         state.sleepMinutes = next;
         updatePlayerUI(false);
-        showToast(next > 0 ? "Sleep Timer: " + next + "m" : "Timer Cancelled");
+        showToast(next > 0 ? "Sleep Timer: " + next + "m" : "Timer Cancelled", next > 0 ? "moonFill" : "moon");
       });
     }
 
@@ -1021,8 +1154,11 @@
         else if (action === "play") {
           state.isPlaying = !state.isPlaying;
           updatePlayerUI(false);
-        } else if (action === "next") selectTrack(state.trackIdx + 1, false);
-        else if (action === "lyrics") {
+          showToast(state.isPlaying ? "Playing" : "Paused", state.isPlaying ? "play" : "pause");
+        } else if (action === "next") {
+          selectTrack(state.trackIdx + 1, false, true);
+          showToast("Skipped", "forward");
+        } else if (action === "lyrics") {
           state.showLyrics = !state.showLyrics;
           updatePlayerUI(true);
         } else if (action === "settings") {
@@ -1070,6 +1206,7 @@
     updateAmbientTheme();
     renderLyricsLines();
     setupScrubbers();
+    setupVolumeSlider();
     setupClock();
     setupPreferencesWindow();
     setupLyricsGallery();

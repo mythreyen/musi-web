@@ -999,54 +999,174 @@ img {
 
 .player-status-stack {
   position: absolute;
-  top: 48px; left: 16px; right: 16px;
-  z-index: 20;
+  top: 14px; left: 12px; right: 12px;
+  z-index: 25;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
+  pointer-events: none;
+  transition: top 0.28s var(--ease-spring), padding-right 0.28s var(--ease-spring);
+}
+
+.layout-standard:hover .player-status-stack,
+.layout-standard:focus-within .player-status-stack {
+  top: 50px;
+}
+
+.layout-mini .player-status-stack {
+  top: 8px;
+}
+
+.layout-mini:hover .player-status-stack,
+.layout-mini:focus-within .player-status-stack {
+  top: 36px;
+  padding-right: 118px;
+}
+
+.layout-compact .player-status-stack {
+  top: 12px;
+}
+
+.layout-compact:hover .player-status-stack,
+.layout-compact:focus-within .player-status-stack {
+  top: 42px;
+}
+
+.player-toast-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
   pointer-events: none;
 }
 
 .player-vol-hud,
 .player-toast {
-  display: inline-flex;
+  position: relative;
+  overflow: hidden;
+  display: none;
   align-items: center;
-  gap: 8px;
-  padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(16, 16, 22, 0.85);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
-  font-size: 11px;
-  font-weight: 600;
-  color: #ffffff;
+  color: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow:
+    inset 0 2px 5px rgba(255, 255, 255, 0.22),
+    inset 0 -1.5px 4px rgba(255, 255, 255, 0.08),
+    0 6px 14px rgba(0, 0, 0, 0.32);
   opacity: 0;
-  transform: translateY(-6px);
-  transition: opacity 0.2s ease, transform 0.2s var(--ease-spring);
+  transform: translateY(-8px) scale(0.95);
+  transition: opacity 0.24s ease, transform 0.28s var(--ease-spring);
 }
 
-.player-vol-hud.is-visible,
+.player-vol-hud {
+  width: 196px;
+  gap: 10px;
+  padding: 9px 15px;
+  background: rgba(28, 28, 36, 0.72);
+  border: 0.75px solid rgba(255, 255, 255, 0.18);
+}
+
+.player-toast {
+  max-width: 92%;
+  gap: 7px;
+  padding: 8px 14px;
+  font-size: 12px;
+  font-weight: 500;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.14) 0%, rgba(22, 22, 30, 0.62) 100%);
+  border: 0.85px solid rgba(255, 255, 255, 0.32);
+}
+
+.player-toast::before {
+  content: "";
+  position: absolute;
+  inset: 1px 6px auto 6px;
+  height: 46%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.03) 100%);
+  pointer-events: none;
+}
+
+.player-vol-hud.is-mounted,
+.player-toast.is-mounted {
+  display: inline-flex;
+}
+
+.player-vol-hud.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
 .player-toast.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
+}
+
+.toast-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: #ffffff;
+}
+
+.toast-icon.is-green {
+  color: #22c55e;
+}
+
+.toast-msg {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.vol-step-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255, 255, 255, 0.82);
+  flex-shrink: 0;
+  transition: color 0.14s ease, transform 0.14s ease;
+}
+
+.vol-step-btn:hover {
+  color: #ffffff;
+  transform: scale(1.1);
+}
+
+.vol-slider-hit {
+  flex: 1;
+  padding: 5px 0;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
 }
 
 .vol-track {
-  width: 72px;
-  height: 4px;
+  width: 100%;
+  height: 10px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
   overflow: hidden;
 }
 
 .vol-fill {
   height: 100%;
   border-radius: 999px;
-  background: #ffffff;
-  transition: width 0.14s ease;
+  background: rgba(255, 255, 255, 0.95);
+  transition: width 0.12s ease;
+}
+
+.vol-slider-hit.is-dragging .vol-fill {
+  transition: none;
 }
 
 .player-header {

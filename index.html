@@ -140,13 +140,32 @@
                     <div class="player-scrim-top"></div>
                     <div class="player-scrim-bottom"></div>
 
-                    <div class="player-status-stack">
+                    <div class="player-status-stack" id="hero-status-stack">
                       <div class="player-vol-hud" id="hero-vol-hud" aria-hidden="true">
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M11 5.3L6.2 9H3a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h3.2L11 18.7a.8.8 0 0 0 1.3-.6V5.9a.8.8 0 0 0-1.3-.6z"/></svg>
-                        <div class="vol-track"><div class="vol-fill" id="hero-vol-fill" style="width: 72%;"></div></div>
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M10.5 5.4L6 9H3a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h3l4.5 3.6a.7.7 0 0 0 1.2-.5V5.9a.7.7 0 0 0-1.2-.5z" fill="currentColor" stroke="none"/><path d="M15 8.8a4.6 4.6 0 0 1 0 6.4"/><path d="M18.2 5.6a9.2 9.2 0 0 1 0 12.8"/></svg>
+                        <button class="vol-step-btn" type="button" id="vol-down-btn" aria-label="Decrease volume">
+                          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M11 5.3L6.2 9H3a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h3.2L11 18.7a.8.8 0 0 0 1.3-.6V5.9a.8.8 0 0 0-1.3-.6z"/></svg>
+                        </button>
+                        <div class="vol-slider-hit" id="hero-vol-slider" role="slider" aria-label="Player Volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72" tabindex="0">
+                          <div class="vol-track"><div class="vol-fill" id="hero-vol-fill" style="width: 72%;"></div></div>
+                        </div>
+                        <button class="vol-step-btn" type="button" id="vol-up-btn" aria-label="Increase volume">
+                          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M10.5 5.4L6 9H3a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h3l4.5 3.6a.7.7 0 0 0 1.2-.5V5.9a.7.7 0 0 0-1.2-.5z" fill="currentColor" stroke="none"/><path d="M15 8.8a4.6 4.6 0 0 1 0 6.4"/><path d="M18.2 5.6a9.2 9.2 0 0 1 0 12.8"/></svg>
+                        </button>
                       </div>
-                      <div class="player-toast" id="hero-toast" role="status" aria-live="polite"></div>
+                      <div class="player-toast-group">
+                        <div class="player-toast" id="hero-toast" role="status" aria-live="polite">
+                          <span class="toast-icon" id="hero-toast-icon" aria-hidden="true"></span>
+                          <span class="toast-msg" id="hero-toast-msg"></span>
+                        </div>
+                        <div class="player-toast" id="hero-track-toast" role="status" aria-live="polite">
+                          <span class="toast-icon" id="hero-track-toast-icon" aria-hidden="true"></span>
+                          <span class="toast-msg" id="hero-track-toast-msg"></span>
+                        </div>
+                        <div class="player-toast" id="hero-playlist-toast" role="status" aria-live="polite">
+                          <span class="toast-icon is-green" id="hero-playlist-toast-icon" aria-hidden="true"></span>
+                          <span class="toast-msg" id="hero-playlist-toast-msg"></span>
+                        </div>
+                      </div>
                     </div>
 
                     <div class="player-header">
