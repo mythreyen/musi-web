@@ -853,13 +853,30 @@
   function setupNavSectionToggle() {
     var headerEl = document.querySelector(".cb-bar");
     var link = document.getElementById("nav-section-link");
-    var layoutsEl = document.getElementById("layouts");
     var brandLink = document.querySelector('.cb-bar__brand[href="#top"]');
-    if (!link || !layoutsEl) return;
+    if (!link) return;
+
+    var stages = [
+      { key: "layouts",  el: document.getElementById("layouts"),  href: "#layouts",  num: "01",   lbl: "LAYOUTS",  aria: "Jump to Layouts section",  isLanding: false },
+      { key: "lyrics",   el: document.getElementById("lyrics"),   href: "#lyrics",   num: "02",   lbl: "LYRICS",   aria: "Jump to Lyrics section",   isLanding: false },
+      { key: "settings", el: document.getElementById("settings"), href: "#settings", num: "03",   lbl: "SETTINGS", aria: "Jump to Settings section", isLanding: false },
+      { key: "controls", el: document.getElementById("controls"), href: "#controls", num: "04",   lbl: "CONTROLS", aria: "Jump to Controls section", isLanding: false }
+    ];
+    if (stages.some(function (s) { return !s.el; })) return;
+
+    var landingStage = {
+      key: "landing",
+      el: null,
+      href: "#top",
+      num: "00 ↑",
+      lbl: "LANDING",
+      aria: "Back to landing section",
+      isLanding: true
+    };
 
     var numEl = link.querySelector(".cb-bar__num");
     var lblEl = link.querySelector(".cb-bar__lbl");
-    var isLandingMode = null;
+    var currentStage = null;
 
     function scrollBehaviorMode() {
       return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -867,40 +884,43 @@
         : "smooth";
     }
 
-    function syncSectionLink() {
+    function resolveNextStage() {
       var barH = headerEl ? headerEl.getBoundingClientRect().height : 64;
-      var triggerOffset = Math.min(180, Math.round(window.innerHeight * 0.22));
-      var landed = layoutsEl.getBoundingClientRect().top <= barH + triggerOffset;
-      if (landed === isLandingMode) return;
-      isLandingMode = landed;
+      var triggerY = barH + Math.min(180, Math.round(window.innerHeight * 0.22));
+      var atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 24;
+      if (atBottom) return landingStage;
 
-      link.classList.toggle("is-landing", landed);
-      if (landed) {
-        link.setAttribute("href", "#top");
-        link.setAttribute("aria-label", "Back to landing section");
-        if (numEl) numEl.textContent = "00 ↑";
-        if (lblEl) lblEl.textContent = "LANDING";
-      } else {
-        link.setAttribute("href", "#layouts");
-        link.setAttribute("aria-label", "Jump to Layouts section");
-        if (numEl) numEl.textContent = "01";
-        if (lblEl) lblEl.textContent = "LAYOUTS";
+      for (var i = 0; i < stages.length; i++) {
+        if (stages[i].el.getBoundingClientRect().top > triggerY) {
+          return stages[i];
+        }
       }
+      return landingStage;
+    }
+
+    function syncSectionLink() {
+      var next = resolveNextStage();
+      if (currentStage && currentStage.key === next.key) return;
+      currentStage = next;
+
+      link.classList.toggle("is-landing", next.isLanding);
+      link.setAttribute("href", next.href);
+      link.setAttribute("aria-label", next.aria);
+      if (numEl) numEl.textContent = next.num;
+      if (lblEl) lblEl.textContent = next.lbl;
     }
 
     link.addEventListener("click", function (e) {
       e.preventDefault();
+      var target = currentStage || resolveNextStage();
       var behavior = scrollBehaviorMode();
-      if (isLandingMode) {
-        window.scrollTo({ top: 0, behavior: behavior });
-        if (window.history && window.history.replaceState) {
-          window.history.replaceState(null, "", "#top");
-        }
+      if (target.el) {
+        target.el.scrollIntoView({ behavior: behavior, block: "start" });
       } else {
-        layoutsEl.scrollIntoView({ behavior: behavior, block: "start" });
-        if (window.history && window.history.replaceState) {
-          window.history.replaceState(null, "", "#layouts");
-        }
+        window.scrollTo({ top: 0, behavior: behavior });
+      }
+      if (window.history && window.history.replaceState) {
+        window.history.replaceState(null, "", target.href);
       }
     });
 
