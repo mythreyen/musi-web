@@ -200,34 +200,38 @@
                             <div class="track-artist" data-bind="artist">Don Toliver</div>
                           </div>
 
-                          <div class="scrubber-wrap">
-                            <div class="scrubber-hit" data-scrubber>
-                              <div class="scrubber-track">
-                                <div class="scrubber-fill" data-bind="progress" style="width: 24%;"></div>
+                          <div class="std-playback-collapse">
+                            <div class="std-playback-collapse__inner">
+                              <div class="scrubber-wrap">
+                                <div class="scrubber-hit" data-scrubber>
+                                  <div class="scrubber-track">
+                                    <div class="scrubber-fill" data-bind="progress" style="width: 24%;"></div>
+                                  </div>
+                                </div>
+                                <div class="time-row">
+                                  <span data-bind="elapsed">0:37</span>
+                                  <span data-bind="duration">2:35</span>
+                                </div>
+                              </div>
+
+                              <div class="transport-row">
+                                <button class="lg-circle tc-sub" type="button" data-action="shuffle" title="Shuffle" aria-label="Toggle Shuffle">
+                                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+                                </button>
+                                <button class="lg-circle tc-step" type="button" data-action="prev" title="Previous Track (⌘⇧←)" aria-label="Previous Track">
+                                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M11.5 12L20 18V6l-8.5 6zM3.5 12L12 18V6L3.5 12z"/></svg>
+                                </button>
+                                <button class="lg-circle tc-main is-main" type="button" data-action="play" title="Play / Pause (⌘⇧Space)" aria-label="Play or Pause">
+                                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" data-play-icon><rect x="5.5" y="4.5" width="4.6" height="15" rx="1.6"/><rect x="13.9" y="4.5" width="4.6" height="15" rx="1.6"/></svg>
+                                </button>
+                                <button class="lg-circle tc-step" type="button" data-action="next" title="Next Track (⌘⇧→)" aria-label="Next Track">
+                                  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12.5 12L4 6v12l8.5-6zM20.5 12L12 6v12l8.5-6z"/></svg>
+                                </button>
+                                <button class="lg-circle tc-sub" type="button" data-action="repeat" title="Repeat" aria-label="Cycle Repeat">
+                                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 2 21 6 17 10"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 22 3 18 7 14"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
+                                </button>
                               </div>
                             </div>
-                            <div class="time-row">
-                              <span data-bind="elapsed">0:37</span>
-                              <span data-bind="duration">2:35</span>
-                            </div>
-                          </div>
-
-                          <div class="transport-row">
-                            <button class="lg-circle tc-sub" type="button" data-action="shuffle" title="Shuffle" aria-label="Toggle Shuffle">
-                              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
-                            </button>
-                            <button class="lg-circle tc-step" type="button" data-action="prev" title="Previous Track (⌘⇧←)" aria-label="Previous Track">
-                              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M11.5 12L20 18V6l-8.5 6zM3.5 12L12 18V6L3.5 12z"/></svg>
-                            </button>
-                            <button class="lg-circle tc-main is-main" type="button" data-action="play" title="Play / Pause (⌘⇧Space)" aria-label="Play or Pause">
-                              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" data-play-icon><rect x="5.5" y="4.5" width="4.6" height="15" rx="1.6"/><rect x="13.9" y="4.5" width="4.6" height="15" rx="1.6"/></svg>
-                            </button>
-                            <button class="lg-circle tc-step" type="button" data-action="next" title="Next Track (⌘⇧→)" aria-label="Next Track">
-                              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12.5 12L4 6v12l8.5-6zM20.5 12L12 6v12l8.5-6z"/></svg>
-                            </button>
-                            <button class="lg-circle tc-sub" type="button" data-action="repeat" title="Repeat" aria-label="Cycle Repeat">
-                              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 2 21 6 17 10"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 22 3 18 7 14"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
-                            </button>
                           </div>
 
                           <button class="playlist-btn" type="button" id="btn-playlist-toggle">

@@ -599,6 +599,7 @@
   }
 
   function setupScrubbers() {
+    var heroCard = document.getElementById("hero-player-card");
     document.querySelectorAll("[data-scrubber]").forEach(function (hit) {
       var dragging = false;
 
@@ -611,19 +612,28 @@
 
       hit.addEventListener("pointerdown", function (e) {
         dragging = true;
+        if (heroCard) heroCard.classList.add("is-scrubbing");
         hit.setPointerCapture(e.pointerId);
         seekFromEvent(e);
       });
       hit.addEventListener("pointermove", function (e) {
         if (dragging) seekFromEvent(e);
       });
-      hit.addEventListener("pointerup", function () {
+      function stopScrub() {
         dragging = false;
-      });
-      hit.addEventListener("pointercancel", function () {
-        dragging = false;
-      });
+        if (heroCard) heroCard.classList.remove("is-scrubbing");
+      }
+      hit.addEventListener("pointerup", stopScrub);
+      hit.addEventListener("pointercancel", stopScrub);
     });
+
+    if (heroCard) {
+      heroCard.addEventListener("click", function (e) {
+        if (window.matchMedia && !window.matchMedia("(hover: none)").matches) return;
+        if (e.target.closest("button, [data-scrubber], #hero-vol-hud")) return;
+        heroCard.classList.toggle("is-touch-open");
+      });
+    }
   }
 
   function setupClock() {
