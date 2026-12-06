@@ -850,6 +850,77 @@
     window.addEventListener("resize", syncProgress, { passive: true });
   }
 
+  function setupNavSectionToggle() {
+    var headerEl = document.querySelector(".cb-bar");
+    var link = document.getElementById("nav-section-link");
+    var layoutsEl = document.getElementById("layouts");
+    var brandLink = document.querySelector('.cb-bar__brand[href="#top"]');
+    if (!link || !layoutsEl) return;
+
+    var numEl = link.querySelector(".cb-bar__num");
+    var lblEl = link.querySelector(".cb-bar__lbl");
+    var isLandingMode = null;
+
+    function scrollBehaviorMode() {
+      return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "auto"
+        : "smooth";
+    }
+
+    function syncSectionLink() {
+      var barH = headerEl ? headerEl.getBoundingClientRect().height : 64;
+      var triggerOffset = Math.min(180, Math.round(window.innerHeight * 0.22));
+      var landed = layoutsEl.getBoundingClientRect().top <= barH + triggerOffset;
+      if (landed === isLandingMode) return;
+      isLandingMode = landed;
+
+      link.classList.toggle("is-landing", landed);
+      if (landed) {
+        link.setAttribute("href", "#top");
+        link.setAttribute("aria-label", "Back to landing section");
+        if (numEl) numEl.textContent = "00 ↑";
+        if (lblEl) lblEl.textContent = "LANDING";
+      } else {
+        link.setAttribute("href", "#layouts");
+        link.setAttribute("aria-label", "Jump to Layouts section");
+        if (numEl) numEl.textContent = "01";
+        if (lblEl) lblEl.textContent = "LAYOUTS";
+      }
+    }
+
+    link.addEventListener("click", function (e) {
+      e.preventDefault();
+      var behavior = scrollBehaviorMode();
+      if (isLandingMode) {
+        window.scrollTo({ top: 0, behavior: behavior });
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", "#top");
+        }
+      } else {
+        layoutsEl.scrollIntoView({ behavior: behavior, block: "start" });
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", "#layouts");
+        }
+      }
+    });
+
+    if (brandLink) {
+      brandLink.addEventListener("click", function (e) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: scrollBehaviorMode() });
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", "#top");
+        }
+      });
+    }
+
+    syncSectionLink();
+    window.addEventListener("scroll", syncSectionLink, { passive: true });
+    window.addEventListener("resize", syncSectionLink, { passive: true });
+    window.addEventListener("hashchange", syncSectionLink);
+    window.addEventListener("load", syncSectionLink);
+  }
+
   function setupGridDrawer() {
     var btn = document.getElementById("menu-toggle-btn");
     var drawer = document.getElementById("cb-drawer");
@@ -1221,6 +1292,7 @@
     setupPreferencesWindow();
     setupLyricsGallery();
     setupScrollProgress();
+    setupNavSectionToggle();
     setupGridDrawer();
     setupScrollReveals();
     setupTrackpadDemo();
