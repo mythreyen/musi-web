@@ -405,6 +405,9 @@ img {
 }
 
 .cb-pill-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   gap: 12px;
@@ -418,31 +421,45 @@ img {
   border: 1px solid var(--ink);
   color: var(--ink);
   background-color: var(--ivory);
-  background-image: linear-gradient(var(--ink), var(--ink));
-  background-repeat: no-repeat;
-  background-position: left center;
-  background-size: 0% 100%;
-  transition: background-size 0.42s var(--ease-snap), color 0.25s ease, transform 0.2s var(--ease-spring);
+  transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease, text-shadow 0.22s ease, transform 0.2s var(--ease-spring);
   white-space: nowrap;
+}
+
+.cb-pill-btn > span {
+  position: relative;
+  z-index: 2;
+}
+
+.cb-pill-btn__tiles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
+  display: block;
 }
 
 .cb-pill-btn--cobalt {
   background-color: var(--cobalt-bright);
   border-color: var(--cobalt-bright);
   color: #ffffff;
-  background-image: linear-gradient(var(--black), var(--black));
 }
 
 .cb-pill-btn--ivory-dark {
   background-color: var(--ivory);
   border-color: var(--ivory);
   color: var(--black);
-  background-image: linear-gradient(var(--cobalt-bright), var(--cobalt-bright));
 }
 
-.cb-pill-btn:hover {
-  background-size: 100% 100%;
+.cb-pill-btn:hover,
+.cb-pill-btn:focus-visible,
+.cb-pill-btn.is-pixel-active {
+  background-color: #090d16;
+  border-color: rgba(147, 174, 232, 0.55);
   color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65);
 }
 
 .cb-pill-btn:active {
@@ -463,8 +480,10 @@ img {
   background: rgba(255, 255, 255, 0.2);
 }
 
-.cb-pill-btn:hover .cb-pill-btn__dotbox {
-  background: rgba(255, 255, 255, 0.2);
+.cb-pill-btn:hover .cb-pill-btn__dotbox,
+.cb-pill-btn:focus-visible .cb-pill-btn__dotbox,
+.cb-pill-btn.is-pixel-active .cb-pill-btn__dotbox {
+  background: rgba(255, 255, 255, 0.22);
   transform: translateX(2px) translateY(-1px);
 }
 

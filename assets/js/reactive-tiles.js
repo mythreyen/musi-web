@@ -585,14 +585,239 @@
     });
   }
 
+  /* --------------------------------------------------------------------------
+     Pixel-Tile Pill Hover Renderer (.cb-pill-btn)
+     Quantizes pill CTA backgrounds into cursor-reactive 9px studded tiles
+     -------------------------------------------------------------------------- */
+  const pillStates = new Set();
+  const PILL_STOPS = [
+    [10, 16, 32],
+    [24, 44, 110],
+    [45, 78, 199],
+    [100, 133, 246],
+  ];
+
+  function pillHash(col, row) {
+    const x = Math.sin(col * 127.1 + row * 311.7) * 43758.5453;
+    return x - Math.floor(x);
+  }
+
+  function pillRamp(t) {
+    const s = Math.max(0, Math.min(1, t)) * 3;
+    const idx = Math.min(2, Math.floor(s));
+    const f = s - idx;
+    const a = PILL_STOPS[idx];
+    const b = PILL_STOPS[idx + 1];
+    return [
+      a[0] + (b[0] - a[0]) * f,
+      a[1] + (b[1] - a[1]) * f,
+      a[2] + (b[2] - a[2]) * f,
+    ];
+  }
+
+  function roundedRectPath(ctx, x, y, w, h, r) {
+    const rr = Math.min(r, w * 0.5, h * 0.5);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.lineTo(x + w - rr, y);
+    ctx.quadraticCurveTo(x + w, y, x + w, y + rr);
+    ctx.lineTo(x + w, y + h - rr);
+    ctx.quadraticCurveTo(x + w, y + h, x + w - rr, y + h);
+    ctx.lineTo(x + rr, y + h);
+    ctx.quadraticCurveTo(x, y + h, x, y + h - rr);
+    ctx.lineTo(x, y + rr);
+    ctx.quadraticCurveTo(x, y, x + rr, y);
+    ctx.closePath();
+  }
+
+  function drawPillCanvas(ps, now) {
+    const rect = ps.el.getBoundingClientRect();
+    const cssW = Math.max(1, rect.width);
+    const cssH = Math.max(1, rect.height);
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const pw = Math.round(cssW * dpr);
+    const ph = Math.round(cssH * dpr);
+    if (ps.canvas.width !== pw || ps.canvas.height !== ph) {
+      ps.canvas.width = pw;
+      ps.canvas.height = ph;
+    }
+
+    const ctx = ps.ctx;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, cssW, cssH);
+    if (ps.reveal <= 0.005) return;
+
+    const cellPx = 9;
+    const cols = Math.ceil(cssW / cellPx);
+    const rows = Math.ceil(cssH / cellPx);
+    const mx = ps.mouse.x * cssW;
+    const my = ps.mouse.y * cssH;
+    const ox = ps.origin.x * cssW;
+    const oy = ps.origin.y * cssH;
+    const timePhase = ((now / 1000) / 5.5) % 1;
+
+    ctx.fillStyle = "rgba(9, 13, 22, " + Math.min(1, ps.reveal * 1.15).toFixed(3) + ")";
+    ctx.fillRect(0, 0, cssW, cssH);
+
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const cx = (c + 0.5) * cellPx;
+        const cy = (r + 0.5) * cellPx;
+        const distOrig = Math.hypot((cx - ox) / cssW, (cy - oy) / cssH);
+        const seed = pillHash(c, r);
+        const threshold = distOrig * 0.52 + seed * 0.48;
+        const appear = Math.max(0, Math.min(1, (ps.reveal * 1.24 - threshold) / 0.28));
+        if (appear <= 0.02) continue;
+
+        const dCells = Math.hypot(cx - mx, cy - my) / cellPx;
+        const hoverRad = 3.8;
+        let infl = 0;
+        if (ps.mouseOn > 0.01 && dCells < hoverRad) {
+          const s = 1 - (dCells / hoverRad);
+          infl = s * s * (3 - 2 * s) * ps.mouseOn;
+        }
+
+        const dirX = dCells > 0.01 ? (cx - mx) / (dCells * cellPx) : 0;
+        const dirY = dCells > 0.01 ? (cy - my) / (dCells * cellPx) : 0;
+        const colIdx = Math.floor((c / cols) * 5);
+        const waveShift = 0.22 * Math.sin((timePhase + colIdx * 0.14) * Math.PI * 2);
+        const rampPos = (r / Math.max(1, rows) * 0.55 + (c / Math.max(1, cols)) * 0.28 + waveShift + seed * 0.12 + 1) % 1;
+        const rgb = pillRamp(rampPos);
+        const boost = 1 + infl * 0.34;
+        const rr = Math.min(255, Math.round(rgb[0] * boost));
+        const gg = Math.min(255, Math.round(rgb[1] * boost));
+        const bb = Math.min(255, Math.round(rgb[2] * boost));
+
+        const size = (cellPx - 1.1) * appear * (1 - 0.36 * infl);
+        const drawX = cx - size * 0.5 + dirX * 2.1 * infl;
+        const drawY = cy - size * 0.5 + dirY * 2.1 * infl;
+
+        ctx.globalAlpha = appear;
+        ctx.fillStyle = "rgb(" + rr + "," + gg + "," + bb + ")";
+        roundedRectPath(ctx, drawX, drawY, size, size, size * 0.22);
+        ctx.fill();
+
+        if (size > 4) {
+          const studR = size * 0.24;
+          const grad = ctx.createLinearGradient(drawX, drawY, drawX + size, drawY + size);
+          grad.addColorStop(0, "rgba(255,255,255," + (0.28 * (1 - 0.5 * infl)).toFixed(2) + ")");
+          grad.addColorStop(0.55, "rgba(255,255,255,0)");
+          grad.addColorStop(1, "rgba(0,0,0," + (0.28 * (1 - 0.5 * infl)).toFixed(2) + ")");
+          ctx.fillStyle = grad;
+          ctx.fill();
+
+          ctx.beginPath();
+          ctx.arc(drawX + size * 0.5, drawY + size * 0.5, studR, 0, Math.PI * 2);
+          ctx.fillStyle = "rgba(220,230,255," + (0.14 + infl * 0.18).toFixed(2) + ")";
+          ctx.fill();
+        }
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function tickPills(now) {
+    let anyActive = false;
+    pillStates.forEach((ps) => {
+      const targetReveal = ps.hovered ? 1 : 0;
+      const targetMouse = ps.hovered ? 1 : 0;
+      ps.reveal += (targetReveal - ps.reveal) * (ps.hovered ? 0.24 : 0.2);
+      ps.mouseOn += (targetMouse - ps.mouseOn) * 0.22;
+      ps.el.classList.toggle("is-pixel-active", ps.reveal > 0.08);
+      if (ps.reveal > 0.005 || ps.hovered) {
+        drawPillCanvas(ps, now);
+        anyActive = true;
+      } else if (ps.wasDrawn) {
+        ps.ctx.clearRect(0, 0, ps.canvas.width, ps.canvas.height);
+        ps.wasDrawn = false;
+      }
+      if (ps.reveal > 0.005) ps.wasDrawn = true;
+    });
+    if (anyActive && !reducedMotion.matches) {
+      pillRafId = requestAnimationFrame(tickPills);
+    } else {
+      pillRafId = 0;
+    }
+  }
+
+  let pillRafId = 0;
+  function kickPills() {
+    if (!pillRafId) pillRafId = requestAnimationFrame(tickPills);
+  }
+
+  function mountPixelPills() {
+    if (reducedMotion.matches) return;
+    document.querySelectorAll(".cb-pill-btn").forEach((btn) => {
+      if (btn.__pixelPill) return;
+      const canvas = document.createElement("canvas");
+      canvas.className = "cb-pill-btn__tiles";
+      canvas.setAttribute("aria-hidden", "true");
+      btn.prepend(canvas);
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      const ps = {
+        el: btn,
+        canvas,
+        ctx,
+        hovered: false,
+        reveal: 0,
+        mouseOn: 0,
+        wasDrawn: false,
+        origin: { x: 0.2, y: 0.5 },
+        mouse: { x: 0.5, y: 0.5 },
+      };
+      btn.__pixelPill = ps;
+      pillStates.add(ps);
+
+      function updateCoord(e, isEntry) {
+        const r = btn.getBoundingClientRect();
+        if (r.width < 1 || r.height < 1) return;
+        const u = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+        const v = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+        ps.mouse = { x: u, y: v };
+        if (isEntry) ps.origin = { x: u, y: v };
+      }
+
+      btn.addEventListener("pointerenter", (e) => {
+        ps.hovered = true;
+        updateCoord(e, true);
+        kickPills();
+      });
+      btn.addEventListener("pointermove", (e) => {
+        if (!ps.hovered) ps.hovered = true;
+        updateCoord(e, false);
+        kickPills();
+      }, { passive: true });
+      btn.addEventListener("pointerleave", () => {
+        ps.hovered = false;
+        kickPills();
+      });
+      btn.addEventListener("focusin", () => {
+        ps.hovered = true;
+        ps.origin = { x: 0.15, y: 0.5 };
+        ps.mouse = { x: 0.5, y: 0.5 };
+        kickPills();
+      });
+      btn.addEventListener("focusout", () => {
+        ps.hovered = false;
+        kickPills();
+      });
+    });
+  }
+
   document.addEventListener("visibilitychange", () => {
     prevStamp = 0;
   });
 
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", mount);
+    document.addEventListener("DOMContentLoaded", () => {
+      mount();
+      mountPixelPills();
+    });
   } else {
     mount();
+    mountPixelPills();
   }
 
   window.MUSI_TILES = {
@@ -606,6 +831,15 @@
         canvasH: g.canvas.height,
         regionCount: g.regions.length,
         activeHoverRegions: g.regions.filter((r) => Boolean(r.mouse && r.mouse.on > 0.05)).length,
+      }));
+    },
+    getPillStats() {
+      return [...pillStates].map((ps) => ({
+        text: ps.el.textContent.trim(),
+        hovered: ps.hovered,
+        reveal: Number(ps.reveal.toFixed(2)),
+        canvasW: ps.canvas.width,
+        canvasH: ps.canvas.height,
       }));
     },
     triggerHoverAt(clientX, clientY, pulse) {
