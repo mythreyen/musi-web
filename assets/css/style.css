@@ -494,19 +494,47 @@ img {
   overflow: hidden;
 }
 
-/* Pure CSS Tiled Matrix Accent Band (inspired by Chande's tiled studio field) */
-.cb-matrix-backdrop {
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 290px;
+/* Reactive WebGL Mosaic Tile Field (.field) + Stage Matrix Backdrop */
+.field {
+  position: relative;
+  overflow: hidden;
   background-color: #0b1120;
   background-image:
-    radial-gradient(circle at 22% 45%, rgba(59, 91, 219, 0.62) 0%, rgba(45, 78, 199, 0.16) 46%, transparent 72%),
-    radial-gradient(circle at 78% 18%, rgba(228, 234, 254, 0.28) 0%, transparent 55%),
+    radial-gradient(circle at 28% 45%, rgba(59, 91, 219, 0.56) 0%, rgba(45, 78, 199, 0.16) 52%, transparent 78%),
     linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
     linear-gradient(180deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 24px 24px, 24px 24px;
+  background-size: 100% 100%, 20px 20px, 20px 20px;
+}
+
+.field__gl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
   pointer-events: none;
+}
+
+.field-root.is-live .field {
+  background: none;
+}
+
+.field.is-live {
+  background: #090b10;
+}
+
+.cb-matrix-backdrop {
+  position: absolute;
+  inset: 36px 0 0 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cb-hero__field {
+  width: 100%;
+  height: 100%;
 }
 
 .cb-stage-wrap {
@@ -745,11 +773,25 @@ img {
 /* Right Half of Hero: Expansive Ivory Editorial Canvas */
 .cb-hero__editorial-pane {
   background: var(--ivory);
-  padding: 36px 38px 34px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 28px;
+}
+
+.cb-hero__editorial-body {
+  padding: 30px 38px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  flex: 1;
+}
+
+.cb-hero__tile-strip {
+  width: 100%;
+  height: 70px;
+  border-top: 1px solid var(--ink);
+  cursor: crosshair;
 }
 
 .cb-hero__top-meta {
@@ -1339,12 +1381,8 @@ img {
 }
 
 .cb-strip__matrix {
-  background-color: #0b1120;
-  background-image:
-    radial-gradient(circle at 30% 50%, rgba(59, 91, 219, 0.72), transparent 60%),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
-  background-size: 100% 100%, 16px 16px, 16px 16px;
+  position: relative;
+  cursor: crosshair;
 }
 
 .cb-strip__marquee {
@@ -2186,12 +2224,26 @@ img {
 }
 
 .cb-foot__brand-pane {
-  padding: 48px 36px;
   border-right: 1px solid var(--hairline-dark);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 28px;
+}
+
+.cb-foot__brand-copy {
+  padding: 44px 36px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  flex: 1;
+}
+
+.cb-foot__tile-band {
+  width: 100%;
+  height: 64px;
+  border-top: 1px solid var(--hairline-dark);
+  cursor: crosshair;
 }
 
 .cb-foot__huge-word {
@@ -2361,10 +2413,12 @@ img {
 }
 
 @media (max-width: 520px) {
-  .cb-hero__editorial-pane, .cb-statement, .cb-layouts, .cb-lyrics, .cb-settings, .cb-controls__grid, .cb-foot__brand-pane, .cb-foot__source-pane, .cb-foot__bottom {
+  .cb-hero__editorial-body, .cb-statement, .cb-layouts, .cb-lyrics, .cb-settings, .cb-controls__grid, .cb-foot__brand-copy, .cb-foot__source-pane, .cb-foot__bottom {
     padding-left: 18px;
     padding-right: 18px;
   }
+  .cb-hero__tile-strip { height: 56px; }
+  .cb-foot__tile-band { height: 52px; }
 
   .cb-grid-box { padding: 20px; }
   .brand-meta { display: none; }

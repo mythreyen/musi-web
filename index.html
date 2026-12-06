@@ -96,7 +96,10 @@
       <div class="cb-hero__grid">
         <!-- Left Dark Matrix Stage -->
         <div class="cb-hero__stage-pane">
-          <div class="cb-matrix-backdrop" aria-hidden="true"></div>
+          <div class="cb-matrix-backdrop field-root" data-field-root aria-hidden="true">
+            <div class="cb-hero__field cb-hero__field--a field" data-field data-field-cols="5" data-field-tile-px="19" data-field-hover-target=".cb-hero__stage-pane" data-field-gap="#0b1120"></div>
+            <div class="cb-hero__field cb-hero__field--b field" data-field data-field-flip="y" data-field-cols="5" data-field-tile-px="19" data-field-shift="0.25" data-field-hover-target=".cb-hero__stage-pane" data-field-gap="#0b1120"></div>
+          </div>
           <div class="cb-stage-wrap">
             <div class="macos-stage" id="hero-stage">
               <div class="macos-menubar">
@@ -354,49 +357,53 @@
 
         <!-- Right Monumental Ivory Editorial Pane -->
         <div class="cb-hero__editorial-pane">
-          <div class="cb-hero__top-meta">
-            <img class="cb-hero__mark" src="assets/images/musi-appicon.png" alt="Musi emblem" width="56" height="56">
-            <div class="cb-hero__tags mono-tag">
-              <span class="live-tag"><i class="live-dot" aria-hidden="true"></i> [ RELEASE V1.4.0 · MACOS 15.5+ ]</span>
-              <span>[ APPLE MUSIC · SPOTIFY ]</span>
-              <span>[ GNU GPLV3 · ZERO TELEMETRY ]</span>
+          <div class="cb-hero__editorial-body">
+            <div class="cb-hero__top-meta">
+              <img class="cb-hero__mark" src="assets/images/musi-appicon.png" alt="Musi emblem" width="56" height="56">
+              <div class="cb-hero__tags mono-tag">
+                <span class="live-tag"><i class="live-dot" aria-hidden="true"></i> [ RELEASE V1.4.0 · MACOS 15.5+ ]</span>
+                <span>[ APPLE MUSIC · SPOTIFY ]</span>
+                <span>[ GNU GPLV3 · ZERO TELEMETRY ]</span>
+              </div>
+            </div>
+
+            <div class="cb-hero__center">
+              <div class="cb-hero__title-row">
+                <h1 class="cb-display-xl">
+                  MUSIC<br>
+                  CONTROL.<br>
+                  MENU BAR.
+                </h1>
+                <span class="cb-hero__ver">(V1.4)</span>
+              </div>
+              <p class="cb-hero__sub">
+                Weightless Liquid Glass controls and synced LRC lyrics — built directly for macOS with zero bloat.
+              </p>
+            </div>
+
+            <div class="cb-hero__bottom">
+              <div class="cb-cta-row">
+                <a class="cb-pill-btn cb-pill-btn--cobalt" href="https://github.com/mythreyen/musi/releases/download/v1.4.0/Musi.app.zip">
+                  <span class="cb-pill-btn__dotbox" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><circle cx="3" cy="3" r="2"/><circle cx="10" cy="3" r="2"/><circle cx="17" cy="3" r="2"/><circle cx="17" cy="10" r="2"/><circle cx="17" cy="17" r="2"/><circle cx="10" cy="10" r="2"/><circle cx="3" cy="17" r="2"/></svg>
+                  </span>
+                  <span>Download for macOS</span>
+                </a>
+                <a class="cb-pill-btn" href="https://github.com/mythreyen/musi" target="_blank" rel="noopener noreferrer">
+                  <span class="cb-pill-btn__dotbox" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><circle cx="3" cy="3" r="2"/><circle cx="10" cy="3" r="2"/><circle cx="17" cy="3" r="2"/><circle cx="17" cy="10" r="2"/><circle cx="17" cy="17" r="2"/><circle cx="10" cy="10" r="2"/><circle cx="3" cy="17" r="2"/></svg>
+                  </span>
+                  <span>View Source</span>
+                </a>
+              </div>
+              <div class="cb-hero__specs mono-tag">
+                <span>[ 1.14 MB · MUSI.APP.ZIP ]</span>
+                <span>SUMMON ANYWHERE · <kbd>⌘</kbd><kbd>⇧</kbd><kbd>M</kbd></span>
+              </div>
             </div>
           </div>
 
-          <div class="cb-hero__center">
-            <div class="cb-hero__title-row">
-              <h1 class="cb-display-xl">
-                MUSIC<br>
-                CONTROL.<br>
-                MENU BAR.
-              </h1>
-              <span class="cb-hero__ver">(V1.4)</span>
-            </div>
-            <p class="cb-hero__sub">
-              Weightless Liquid Glass controls and synced LRC lyrics — built directly for macOS with zero bloat.
-            </p>
-          </div>
-
-          <div class="cb-hero__bottom">
-            <div class="cb-cta-row">
-              <a class="cb-pill-btn cb-pill-btn--cobalt" href="https://github.com/mythreyen/musi/releases/download/v1.4.0/Musi.app.zip">
-                <span class="cb-pill-btn__dotbox" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><circle cx="3" cy="3" r="2"/><circle cx="10" cy="3" r="2"/><circle cx="17" cy="3" r="2"/><circle cx="17" cy="10" r="2"/><circle cx="17" cy="17" r="2"/><circle cx="10" cy="10" r="2"/><circle cx="3" cy="17" r="2"/></svg>
-                </span>
-                <span>Download for macOS</span>
-              </a>
-              <a class="cb-pill-btn" href="https://github.com/mythreyen/musi" target="_blank" rel="noopener noreferrer">
-                <span class="cb-pill-btn__dotbox" aria-hidden="true">
-                  <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><circle cx="3" cy="3" r="2"/><circle cx="10" cy="3" r="2"/><circle cx="17" cy="3" r="2"/><circle cx="17" cy="10" r="2"/><circle cx="17" cy="17" r="2"/><circle cx="10" cy="10" r="2"/><circle cx="3" cy="17" r="2"/></svg>
-                </span>
-                <span>View Source</span>
-              </a>
-            </div>
-            <div class="cb-hero__specs mono-tag">
-              <span>[ 1.14 MB · MUSI.APP.ZIP ]</span>
-              <span>SUMMON ANYWHERE · <kbd>⌘</kbd><kbd>⇧</kbd><kbd>M</kbd></span>
-            </div>
-          </div>
+          <div class="cb-hero__tile-strip field" data-field data-field-cols="7" data-field-tile-px="19" data-field-gap="#f5f4ec" aria-hidden="true"></div>
         </div>
       </div>
     </section>
@@ -432,8 +439,8 @@
     <div class="cb-scheme" aria-hidden="true">
       <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
     </div>
-    <div class="cb-strip" aria-hidden="true">
-      <div class="cb-strip__matrix"></div>
+    <div class="cb-strip">
+      <div class="cb-strip__matrix field" data-field data-field-cols="7" data-field-tile-px="19" data-field-gap="#090b10" aria-hidden="true"></div>
       <div class="cb-strip__marquee">
         <div class="pillrun__track">
           <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
@@ -1114,11 +1121,14 @@
   <footer class="cb-foot" id="download">
     <div class="cb-foot__top">
       <div class="cb-foot__brand-pane reveal">
-        <span class="mono-tag" style="color:#93aee8;">[ RELEASE V1.4.0 · READY FOR YOUR MENU BAR ]</span>
-        <h2 class="cb-foot__huge-word">MUSI</h2>
-        <p style="margin:0;color:rgba(245,244,236,0.68);font-size:14.5px;max-width:440px;">
-          Requires macOS 15.5 or later with Apple Music or Spotify. Grant macOS Automation permission on first launch.
-        </p>
+        <div class="cb-foot__brand-copy">
+          <span class="mono-tag" style="color:#93aee8;">[ RELEASE V1.4.0 · READY FOR YOUR MENU BAR ]</span>
+          <h2 class="cb-foot__huge-word">MUSI</h2>
+          <p style="margin:0;color:rgba(245,244,236,0.68);font-size:14.5px;max-width:440px;">
+            Requires macOS 15.5 or later with Apple Music or Spotify. Grant macOS Automation permission on first launch.
+          </p>
+        </div>
+        <div class="cb-foot__tile-band field" data-field data-field-cols="7" data-field-tile-px="19" data-field-shift="0.35" data-field-gap="#090b10" aria-hidden="true"></div>
       </div>
 
       <div class="cb-foot__source-pane reveal">
@@ -1164,6 +1174,7 @@ open Musi.xcodeproj</pre>
     </div>
   </footer>
 
+  <script src="assets/js/reactive-tiles.js"></script>
   <script src="assets/js/app.js"></script>
 </body>
 </html>
