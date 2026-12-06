@@ -166,6 +166,8 @@
     layout: "standard",
     showLyrics: true,
     lyricsMagnetic: true,
+    lyricsLocked: false,
+    lyricsPinned: false,
     isPanelVisible: true,
     playlistOpen: false,
     source: "Auto",
@@ -260,7 +262,7 @@
       var wasActive = btn.classList.contains("is-active");
       btn.classList.toggle("is-active", active);
       if (active && (!wasActive || forceScroll)) {
-        var targetTop = btn.offsetTop - container.clientHeight * 0.42 + btn.clientHeight * 0.5;
+        var targetTop = btn.offsetTop - container.clientHeight * 0.48 + btn.clientHeight * 0.5;
         container.scrollTop = Math.max(0, targetTop);
       }
     });
@@ -320,31 +322,47 @@
     if (navTrackStatus) navTrackStatus.textContent = (state.isPlaying ? track.title : "Paused").toUpperCase();
 
     var mbBtn = document.getElementById("menubar-toggle-btn");
-    if (mbBtn) mbBtn.classList.toggle("is-panel-hidden", !state.isPanelVisible);
+    if (mbBtn) {
+      mbBtn.classList.toggle("is-panel-hidden", !state.isPanelVisible);
+      mbBtn.setAttribute("aria-label", "Toggle Musi Player — " + track.title);
+    }
     if (stage) stage.classList.toggle("is-panel-hidden", !state.isPanelVisible);
 
+    var plOpen = state.playlistOpen && state.layout === "standard";
     if (card) {
       card.classList.remove("layout-standard", "layout-mini", "layout-compact");
       card.classList.add("layout-" + state.layout);
-      card.classList.toggle("is-playlist-open", state.playlistOpen && state.layout === "standard" && state.source !== "Spotify");
+      card.classList.toggle("is-playlist-open", plOpen);
       card.classList.toggle("hide-transport", !state.showTransport);
       card.style.opacity = state.pinned ? String(state.pinnedOpacity / 100) : "1";
     }
 
     if (lyricsCard) {
       lyricsCard.classList.toggle("is-hidden", !state.showLyrics);
+      lyricsCard.classList.toggle("is-playlist-open", plOpen);
       lyricsCard.classList.toggle("for-mini", state.layout === "mini");
       lyricsCard.classList.toggle("for-compact", state.layout === "compact");
+      lyricsCard.style.opacity = state.lyricsPinned ? String(state.pinnedOpacity / 100) : "";
     }
 
     // Playlist button state (Apple Music vs Spotify)
     var plBtn = document.getElementById("btn-playlist-toggle");
     var plLabel = document.getElementById("playlist-btn-label");
+    var plIcon = document.getElementById("playlist-btn-icon");
+    var plListEl = document.getElementById("playlist-drawer-list");
+    var plLockedEl = document.getElementById("playlist-drawer-locked");
+    var isSpotify = state.source === "Spotify";
     if (plBtn && plLabel) {
-      var locked = state.source === "Spotify";
-      plBtn.classList.toggle("is-locked", locked);
-      plLabel.textContent = locked ? "Playlists Locked" : "Play Playlist";
+      plBtn.classList.toggle("is-locked", isSpotify);
+      plLabel.textContent = isSpotify ? "Playlists Locked" : "Play Playlist";
     }
+    if (plIcon) {
+      plIcon.innerHTML = isSpotify
+        ? '<path d="M18 10h-1V7a5 5 0 0 0-10 0v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2zM9 7a3 3 0 0 1 6 0v3H9V7z" fill="currentColor" stroke="none"/>'
+        : '<line x1="3" y1="6" x2="13" y2="6"/><line x1="3" y1="11" x2="13" y2="11"/><line x1="3" y1="16" x2="9" y2="16"/><path d="M16 17V6l5-1.5V8"/><circle cx="13.8" cy="17.2" r="2.2" fill="currentColor"/>';
+    }
+    if (plListEl) plListEl.hidden = isSpotify;
+    if (plLockedEl) plLockedEl.hidden = !isSpotify;
 
     // Active states on transport/tool buttons
     document.querySelectorAll('[data-action="shuffle"]').forEach(function (b) {
@@ -367,6 +385,10 @@
 
     var btnMag = document.getElementById("btn-lyrics-magnetic");
     if (btnMag) btnMag.classList.toggle("is-active", state.lyricsMagnetic);
+    var btnLyricsLock = document.getElementById("btn-lyrics-lock");
+    if (btnLyricsLock) btnLyricsLock.classList.toggle("is-active", state.lyricsLocked);
+    var btnLyricsPin = document.getElementById("btn-lyrics-pin");
+    if (btnLyricsPin) btnLyricsPin.classList.toggle("is-active", state.lyricsPinned);
 
     // Track chip highlights
     document.querySelectorAll("[data-track-index]").forEach(function (chip) {
@@ -425,6 +447,9 @@
       state.playlistOpen = false;
     }
     updatePlayerUI(true);
+    setTimeout(function () {
+      syncActiveLyric(true);
+    }, 400);
   }
 
   function setSource(nextSource) {
@@ -831,10 +856,6 @@
     var plToggle = document.getElementById("btn-playlist-toggle");
     if (plToggle) {
       plToggle.addEventListener("click", function () {
-        if (state.source === "Spotify") {
-          showToast("Playlists available on Apple Music");
-          return;
-        }
         state.playlistOpen = !state.playlistOpen;
         updatePlayerUI(false);
       });
@@ -879,6 +900,33 @@
         }
         updatePlayerUI(false);
         showToast(state.lyricsMagnetic ? "Lyrics Magnetically Linked" : "Lyrics Unlinked");
+      });
+    }
+
+    var lyricsReloadBtn = document.getElementById("btn-lyrics-reload");
+    if (lyricsReloadBtn) {
+      lyricsReloadBtn.addEventListener("click", function () {
+        renderLyricsLines();
+        updatePlayerUI(true);
+        showToast("Synced LRC Refreshed");
+      });
+    }
+
+    var lyricsLockBtn = document.getElementById("btn-lyrics-lock");
+    if (lyricsLockBtn) {
+      lyricsLockBtn.addEventListener("click", function () {
+        state.lyricsLocked = !state.lyricsLocked;
+        updatePlayerUI(false);
+        showToast(state.lyricsLocked ? "Lyrics Position Locked" : "Lyrics Position Unlocked");
+      });
+    }
+
+    var lyricsPinBtn = document.getElementById("btn-lyrics-pin");
+    if (lyricsPinBtn) {
+      lyricsPinBtn.addEventListener("click", function () {
+        state.lyricsPinned = !state.lyricsPinned;
+        updatePlayerUI(false);
+        showToast(state.lyricsPinned ? "Lyrics Pinned" : "Lyrics Unpinned");
       });
     }
 
