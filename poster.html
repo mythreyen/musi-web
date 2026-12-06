@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Musi v1.4.0 — Advertising Poster</title>
-  <meta name="description" content="Official Swiss Architectural advertising poster for Musi v1.4.0 — Liquid Glass menu-bar music controller for macOS 15.5+.">
+  <meta name="description" content="Minimal Swiss architectural advertising poster for Musi v1.4.0 on macOS.">
   <link rel="icon" type="image/png" href="assets/images/favicon-64.png">
   <link rel="stylesheet" href="assets/fonts/inter.css">
   <link rel="stylesheet" href="assets/css/poster.css">
@@ -13,128 +13,86 @@
   <div class="poster-toolbar">
     <div class="poster-toolbar__left">
       <a class="pt-btn" href="index.html">← Back to Website</a>
-      <span class="pt-meta">[ PRESS POSTER · 1200×1680 ISO 5:7 · PRINT READY ]</span>
+      <span class="pt-meta">[ POSTER · 1200×1680 ISO 5:7 · PRINT READY ]</span>
     </div>
     <div class="poster-toolbar__right">
       <button class="pt-btn pt-btn--cobalt" type="button" data-poster-track="nitrous">Don Toliver</button>
       <button class="pt-btn" type="button" data-poster-track="gnx">Kendrick</button>
       <button class="pt-btn" type="button" data-poster-track="music">Playboi Carti</button>
-      <a class="pt-btn" href="assets/images/musi-poster-v1.4.png" download="musi-poster-v1.4.png">Download PNG (3600×5040)</a>
+      <a class="pt-btn" href="assets/images/musi-poster-v1.4.png" download="musi-poster-v1.4.png">Download PNG (2400×3360)</a>
       <button class="pt-btn" type="button" id="poster-print-btn">Print / PDF</button>
     </div>
   </div>
 
   <main class="poster-viewport">
     <div class="poster-scale-stage" id="poster-scale-stage">
-    <div class="poster-scale-box" id="poster-scale-box">
-      <article class="poster-sheet" aria-label="Musi for macOS Promotional Poster">
-        <!-- Row 1: Architectural 4-Cell Masthead -->
-        <header class="p-bar">
-          <div class="p-bar__cell p-bar__brand">
-            <span class="p-brand-lockup">
-              <img src="assets/images/musi-appicon.png" alt="Musi icon" width="30" height="30">
-              <span>MUSI</span>
-            </span>
-            <span class="p-mono" style="text-align:right;color:var(--p-ink-sec);">
-              MACOS 15.5+<br>EDITION V1.4.0
-            </span>
-          </div>
-          <div class="p-bar__cell p-bar__cobalt p-mono">
-            <span>MENU-BAR CONTROLLER</span>
-            <span>APPLE MUSIC · SPOTIFY</span>
-          </div>
-          <div class="p-bar__cell p-bar__navy">
-            <span class="p-mono" style="font-size:10px;opacity:0.7;">01 · ARCHITECTURE</span>
-            <span class="p-mono" style="font-size:13px;">SWIFTUI + APPKIT</span>
-          </div>
-          <div class="p-bar__cell p-bar__corner" aria-hidden="true">
-            <span class="p-dots-2x2"><i></i><i></i><i></i><i></i></span>
-          </div>
-        </header>
-
-        <!-- Row 2: Studded Cobalt Mosaic Header Ribbon -->
-        <div class="p-tile-ribbon" aria-hidden="true">
-          <canvas class="p-tile-canvas" id="poster-tiles-top"></canvas>
-        </div>
-
-        <!-- Row 3: Monumental Typographic Hero Grid -->
-        <section class="p-hero">
-          <div class="p-hero__left">
-            <div class="p-tag-row p-mono">
-              <span class="p-live-pill">
-                <i class="p-live-dot" aria-hidden="true"></i>
-                [ RELEASE V1.4.0 · UNIVERSAL BINARY ]
+      <div class="poster-scale-box" id="poster-scale-box">
+        <article class="poster-sheet" aria-label="Musi for macOS Advertising Poster">
+          <!-- Band 1: Clean Ivory Editorial Header -->
+          <header class="p-head">
+            <div class="p-eyebrow p-mono">
+              <span class="p-eyebrow__brand">
+                <img src="assets/images/musi-appicon.png" alt="Musi icon" width="26" height="26">
+                <span><i class="p-live-dot" aria-hidden="true"></i> &nbsp;RELEASE V1.4.0 · MACOS 15.5+</span>
               </span>
-              <span style="color:var(--p-ink-sec);">[ GNU GPLV3 · OPEN SOURCE ]</span>
+              <span style="color:var(--p-ink-sec);">NATIVE SWIFTUI + APPKIT</span>
+              <span style="color:var(--p-cobalt);">APPLE MUSIC · SPOTIFY</span>
             </div>
 
-            <div class="p-title-lockup">
+            <div class="p-hero-block">
               <h1 class="p-display">
                 MUSIC<br>
                 CONTROL.<br>
                 MENU BAR.
               </h1>
-              <span class="p-ver">(V1.4)</span>
+
+              <div class="p-head__aside">
+                <span class="p-ver">(V1.4)</span>
+                <p class="p-lead">
+                  Weightless <strong>Liquid Glass</strong> controls and synced <strong>LRC lyrics</strong> — built directly for macOS with zero bloat.
+                </p>
+              </div>
             </div>
 
-            <div class="p-inline-statement">
-              <span class="p-chip" aria-hidden="true">
-                <span class="p-eq">
-                  <i style="height:8px"></i>
-                  <i style="height:15px"></i>
-                  <i style="height:11px"></i>
-                  <i style="height:16px"></i>
-                  <i style="height:7px"></i>
+            <div class="p-substrip">
+              <div class="p-chips-pair">
+                <span class="p-chip" aria-hidden="true">
+                  <span class="p-eq">
+                    <i style="height:8px"></i>
+                    <i style="height:15px"></i>
+                    <i style="height:11px"></i>
+                    <i style="height:16px"></i>
+                    <i style="height:7px"></i>
+                  </span>
                 </span>
-              </span>
-              <span class="p-statement-words">FLOAT OVER EVERY SPACE. ZERO BLOAT.</span>
-              <span class="p-chip p-chip--amber" aria-hidden="true">
-                <svg width="28" height="16" viewBox="0 0 36 20" fill="none">
-                  <path d="M2 10 C8 2, 28 2, 34 10 C28 18, 8 18, 2 10 Z" fill="#f5f4ec" stroke="#0f1419" stroke-width="2.2"/>
-                  <circle cx="18" cy="10" r="4.8" fill="#0f1419"/>
-                  <circle cx="19.8" cy="8.2" r="1.4" fill="#ffffff"/>
-                </svg>
-              </span>
+                <span class="p-mono" style="font-size:15px;letter-spacing:-0.015em;">FLOAT OVER EVERY SPACE</span>
+                <span class="p-chip p-chip--amber" aria-hidden="true">
+                  <svg width="26" height="15" viewBox="0 0 36 20" fill="none">
+                    <path d="M2 10 C8 2, 28 2, 34 10 C28 18, 8 18, 2 10 Z" fill="#f5f4ec" stroke="#0f1419" stroke-width="2.2"/>
+                    <circle cx="18" cy="10" r="4.8" fill="#0f1419"/>
+                    <circle cx="19.8" cy="8.2" r="1.4" fill="#ffffff"/>
+                  </svg>
+                </span>
+              </div>
+              <span class="p-mono" style="color:var(--p-ink-sec);">[ STANDARD · MINI · COMPACT ]</span>
             </div>
+          </header>
+
+          <!-- Band 2: Chromatic 9-Bar Stepped Bridge -->
+          <div class="p-scheme" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
           </div>
 
-          <div class="p-hero__right">
-            <p class="p-manifesto">
-              Weightless <strong>Liquid Glass</strong> playback controls and synchronized <strong>LRC lyrics</strong> — docked straight from your macOS menu bar with zero telemetry.
-            </p>
+          <!-- Band 3: Obsidian Centerpiece Stage (Clean Docked Hero UI on Cobalt Mosaic Grid) -->
+          <section class="p-stage">
+            <canvas class="p-stage__tiles" id="poster-tiles-backdrop" aria-hidden="true"></canvas>
+            <div class="p-stage__radial" aria-hidden="true"></div>
 
-            <div class="p-spec-trio">
-              <div class="p-spec-box">
-                <div class="p-spec-box__k">App Size</div>
-                <div class="p-spec-box__v">1.14<span> MB</span></div>
-              </div>
-              <div class="p-spec-box">
-                <div class="p-spec-box__k">Summon</div>
-                <div class="p-spec-box__v">⌘⇧<span>M</span></div>
-              </div>
-              <div class="p-spec-box">
-                <div class="p-spec-box__k">Trackers</div>
-                <div class="p-spec-box__v">0<span> LOGS</span></div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <!-- Row 4: Chromatic 9-Bar Stepped Bridge -->
-        <div class="p-scheme" aria-hidden="true">
-          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-        </div>
-
-        <!-- Row 5: Obsidian Native App & Three Form-Factor Stage -->
-        <section class="p-stage">
-          <div class="p-stage__hero-pane">
-            <canvas class="p-stage__backdrop-tiles" id="poster-tiles-backdrop" aria-hidden="true"></canvas>
-
-            <div class="p-stage__menubar-row">
+            <div class="p-stage__menubar">
               <span class="p-mb-left">
                 <span class="p-mb-eq" aria-hidden="true">
                   <i style="height:6px"></i>
-                  <i style="height:10px"></i>
+                  <i style="height:11px"></i>
                   <i style="height:8px"></i>
                 </span>
                 <span id="poster-mb-track">Musi · Party With The Boys</span>
@@ -142,21 +100,21 @@
               <span class="p-mb-right">
                 <span>VOL 72%</span>
                 <span>·</span>
-                <span>280PT LRC DOCK</span>
+                <span>280 PT LRC DOCK</span>
                 <span>·</span>
-                <span>⌘ L</span>
+                <span>⌘ ⇧ M</span>
               </span>
             </div>
 
-            <div class="p-docked-wrap">
+            <div class="p-docked-pair">
               <!-- Standard 360x570pt Preview -->
               <div class="p-card-std">
                 <img id="poster-std-art" src="assets/images/art-nitrous.jpg" alt="Album artwork">
                 <div class="p-card-std__scrim"></div>
                 <span class="p-card-std__top-dots" aria-hidden="true">
-                  <i style="height:8px"></i>
-                  <i style="height:12px"></i>
-                  <i style="height:6px"></i>
+                  <i style="height:9px"></i>
+                  <i style="height:13px"></i>
+                  <i style="height:7px"></i>
                 </span>
                 <span class="p-card-std__source" id="poster-std-source">Apple Music</span>
                 <div class="p-card-std__body">
@@ -193,139 +151,49 @@
               </div>
             </div>
 
-            <div class="p-mono" style="position:relative;z-index:2;display:flex;justify-content:space-between;color:rgba(245,244,236,0.78);">
-              <span>[ 01 · STANDARD · 360 × 570 PT + 280 PT LYRICS ]</span>
-              <span>[ HOVER CONTROLS HIDE WHEN IDLE ]</span>
+            <div class="p-stage__caption p-mono">
+              <span>[ PROXIMITY CONTROLS HIDE WHEN IDLE ]</span>
+              <span>[ CARBON HOTKEYS · TRACKPAD GESTURES · DUAL-POLARITY SETTINGS ]</span>
             </div>
+          </section>
+
+          <!-- Band 4: Sculpted Studded Cobalt Mosaic Strip -->
+          <div class="p-tile-band" aria-hidden="true">
+            <canvas class="p-tile-canvas" id="poster-tiles-bot"></canvas>
           </div>
 
-          <aside class="p-stage__side">
-            <div>
-              <span class="p-mono" style="color:#93aee8;">[ THREE NATIVE FORM FACTORS ]</span>
-              <h2 class="p-side-title">ONE PLAYER.<br>ANY SCALE.</h2>
-            </div>
-
-            <div class="p-mini-stack">
-              <div class="p-mini-unit">
-                <div class="p-mini-unit__head">
-                  <span class="p-mini-unit__name">02 · Mini</span>
-                  <span class="p-spec-pill">500 × 140 PT</span>
-                </div>
-                <div class="p-mini-preview is-mini">
-                  <img src="assets/images/art-gnx.jpg" alt="GNX artwork" style="object-position:50% 42%;">
-                  <div class="p-mini-scrim"></div>
-                  <div class="p-mini-copy">
-                    <div style="font-size:13px;font-weight:700;line-height:1.1;">luther</div>
-                    <div style="font-size:10px;opacity:0.78;margin-bottom:6px;">Kendrick Lamar</div>
-                    <div class="p-scrubber" style="margin-bottom:3px;"><span style="width:34%;"></span></div>
-                    <div style="display:flex;justify-content:space-between;font-size:8.5px;opacity:0.7;font-variant-numeric:tabular-nums;">
-                      <span>1:01</span><span>2:58</span>
-                    </div>
-                  </div>
-                </div>
+          <!-- Band 5: Minimal Typographic Colophon Footer (Zero web buttons) -->
+          <footer class="p-colophon">
+            <h2 class="p-colophon__wordmark">MUSI</h2>
+            <div class="p-colophon__specs">
+              <div>
+                <div class="p-spec-item__k">Size</div>
+                <div class="p-spec-item__v">1.14 MB</div>
               </div>
-
-              <div class="p-mini-unit">
-                <div class="p-mini-unit__head">
-                  <span class="p-mini-unit__name">03 · Compact</span>
-                  <span class="p-spec-pill">260 × 260 PT</span>
-                </div>
-                <div class="p-mini-preview is-compact">
-                  <img src="assets/images/art-music.jpg" alt="MUSIC artwork" style="object-position:50% 50%;">
-                  <div class="p-mini-scrim is-compact"></div>
-                  <div class="p-mini-copy">
-                    <div class="p-scrubber" style="margin-bottom:3px;"><span style="width:28%;"></span></div>
-                    <div style="display:flex;justify-content:space-between;font-size:8.5px;opacity:0.75;font-variant-numeric:tabular-nums;">
-                      <span>0:58</span><span>3:30</span>
-                    </div>
-                  </div>
-                </div>
+              <div>
+                <div class="p-spec-item__k">Shortcut</div>
+                <div class="p-spec-item__v">⌘ ⇧ M</div>
+              </div>
+              <div>
+                <div class="p-spec-item__k">Telemetry</div>
+                <div class="p-spec-item__v">0 Trackers</div>
+              </div>
+              <div>
+                <div class="p-spec-item__k">Layouts</div>
+                <div class="p-spec-item__v">Std / Mini / Cmp</div>
+              </div>
+              <div>
+                <div class="p-spec-item__k">License</div>
+                <div class="p-spec-item__v">GNU GPLv3</div>
+              </div>
+              <div>
+                <div class="p-spec-item__k">Repository</div>
+                <div class="p-spec-item__v">mythreyen/musi</div>
               </div>
             </div>
-
-            <div class="p-mono" style="color:rgba(245,244,236,0.72);white-space:nowrap;">
-              [ LIGHT &amp; DARK SETTINGS · PINNABLE 20–100% ]
-            </div>
-          </aside>
-        </section>
-
-        <!-- Row 6: Target Rings & Capabilities Matrix -->
-        <section class="p-spec-band">
-          <div class="p-rings-wrap">
-            <div class="p-ring">
-              <div class="p-ring__inner">
-                <span class="p-ring__num">[ 01 ]</span>
-                <span class="p-ring__ttl">8pt Magnetic<br>Edge Dock</span>
-              </div>
-            </div>
-            <div class="p-ring">
-              <div class="p-ring__inner">
-                <span class="p-ring__num">[ 02 ]</span>
-                <span class="p-ring__ttl">Force Touch<br>Trackpad</span>
-              </div>
-            </div>
-            <div class="p-ring">
-              <div class="p-ring__inner">
-                <span class="p-ring__num">[ 03 ]</span>
-                <span class="p-ring__ttl">Pin Over<br>Full Spaces</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="p-cap-matrix">
-            <span class="p-mono" style="color:var(--p-cobalt);">[ NATIVE MACOS CAPABILITIES ]</span>
-            <ul class="p-cap-list">
-              <li>Standard 360×570</li>
-              <li>Apple Music</li>
-              <li>Mini 500×140</li>
-              <li>Spotify Control</li>
-              <li>Compact 260×260</li>
-              <li>Carbon Hotkeys</li>
-              <li>LRCLIB LRC Sync</li>
-              <li>Trackpad Swipe</li>
-              <li>Sleep Timer</li>
-              <li>Zero Telemetry</li>
-            </ul>
-            <span class="p-mono" style="color:var(--p-ink-sec);">[ ZERO ELECTRON · ZERO ACCOUNTS ]</span>
-          </div>
-        </section>
-
-        <!-- Row 7: Obsidian Advertising Footer Callout -->
-        <footer class="p-footer">
-          <div class="p-footer__brand">
-            <h2 class="p-huge-word">MUSI</h2>
-            <div class="p-footer__meta">
-              <strong>V1.4.0 · MACOS 15.5+</strong>
-              <span>GITHUB.COM/MYTHREYEN/MUSI</span>
-              <span>BUILT BY MYTHREYEN SAKTHIVEL</span>
-              <span>GNU GPLV3 OPEN SOURCE</span>
-            </div>
-          </div>
-
-          <div class="p-footer__cta">
-            <div class="p-footer__tiles" aria-hidden="true">
-              <canvas class="p-tile-canvas" id="poster-tiles-bot"></canvas>
-            </div>
-            <a class="p-footer__action" href="https://github.com/mythreyen/musi/releases/download/v1.4.0/Musi.app.zip">
-              <div class="p-footer__action-left">
-                <span class="p-dot-badge" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 20 20" fill="currentColor">
-                    <circle cx="3" cy="3" r="2"/><circle cx="10" cy="3" r="2"/><circle cx="17" cy="3" r="2"/>
-                    <circle cx="17" cy="10" r="2"/><circle cx="17" cy="17" r="2"/>
-                    <circle cx="10" cy="10" r="2"/><circle cx="3" cy="17" r="2"/>
-                  </svg>
-                </span>
-                <div>
-                  <div class="p-cta-main">Download Musi v1.4.0</div>
-                  <div class="p-cta-sub">Free · 1.14 MB Zip · Apple Music &amp; Spotify</div>
-                </div>
-              </div>
-              <span class="p-mono" style="color:#ffffff;font-size:20px;">↗</span>
-            </a>
-          </div>
-        </footer>
-      </article>
-    </div>
+          </footer>
+        </article>
+      </div>
     </div>
   </main>
 

@@ -97,7 +97,7 @@
 
     var w = opts.width;
     var h = opts.height;
-    var dpr = isExport ? 3 : Math.min(window.devicePixelRatio || 1, 2);
+    var dpr = isExport ? 2 : Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = w * dpr;
     canvas.height = h * dpr;
     canvas.style.width = w + "px";
@@ -249,22 +249,16 @@
   }
 
   function init() {
-    mountPosterTiles(document.getElementById("poster-tiles-top"), {
-      width: 1200,
-      height: 72,
-      cellPx: 18,
-      phase: 0.4
-    });
     mountPosterTiles(document.getElementById("poster-tiles-backdrop"), {
-      width: 756,
-      height: 618,
+      width: 1200,
+      height: 835,
       cellPx: 24,
-      phase: 1.6
+      phase: 1.2
     });
     mountPosterTiles(document.getElementById("poster-tiles-bot"), {
-      width: 580,
-      height: 54,
-      cellPx: 18,
+      width: 1200,
+      height: 48,
+      cellPx: 16,
       phase: 2.3
     });
 
