@@ -99,12 +99,12 @@
               '</div>' +
             '</div>' +
             '<div class="lyrics-pair-card h-std">' +
-              '<div class="lyrics-pair-line">She keep on twistin\' fingers</div>' +
-              '<div class="lyrics-pair-line">I keep on kickin\' bangers</div>' +
-              '<div class="lyrics-pair-line">I never talk to strangers</div>' +
-              '<div class="lyrics-pair-line is-active">She just wanna party, wanna party with the boys</div>' +
-              '<div class="lyrics-pair-line">I just wanna hit the hangar</div>' +
-              '<div class="lyrics-pair-line">She just wanna shop Topanga</div>' +
+              '<button type="button" class="lyrics-pair-line">She keep on twistin\' fingers</button>' +
+              '<button type="button" class="lyrics-pair-line">I keep on kickin\' bangers</button>' +
+              '<button type="button" class="lyrics-pair-line">I never talk to strangers</button>' +
+              '<button type="button" class="lyrics-pair-line is-active">She just wanna party, wanna party with the boys</button>' +
+              '<button type="button" class="lyrics-pair-line">I just wanna hit the hangar</button>' +
+              '<button type="button" class="lyrics-pair-line">She just wanna shop Topanga</button>' +
             '</div>' +
           '</div>'
         );
@@ -126,10 +126,10 @@
               '</div>' +
             '</div>' +
             '<div class="lyrics-pair-card h-mini">' +
-              '<div class="lyrics-pair-line">It\'s a vibe, do your dance, let \'em watch</div>' +
-              '<div class="lyrics-pair-line is-active">In this world, concrete flowers grow</div>' +
-              '<div class="lyrics-pair-line">Heartache, she only doin\' what she know</div>' +
-              '<div class="lyrics-pair-line">Better days comin\' for sure</div>' +
+              '<button type="button" class="lyrics-pair-line">It\'s a vibe, do your dance, let \'em watch</button>' +
+              '<button type="button" class="lyrics-pair-line is-active">In this world, concrete flowers grow</button>' +
+              '<button type="button" class="lyrics-pair-line">Heartache, she only doin\' what she know</button>' +
+              '<button type="button" class="lyrics-pair-line">Better days comin\' for sure</button>' +
             '</div>' +
           '</div>'
         );
@@ -149,9 +149,9 @@
               '</div>' +
             '</div>' +
             '<div class="lyrics-pair-card h-compact">' +
-              '<div class="lyrics-pair-line">I\'d rather lie than confuse you, girl</div>' +
-              '<div class="lyrics-pair-line is-active">I\'d rather lie than to lose you, girl</div>' +
-              '<div class="lyrics-pair-line">Truth is, they can\'t handle me at the top</div>' +
+              '<button type="button" class="lyrics-pair-line">I\'d rather lie than confuse you, girl</button>' +
+              '<button type="button" class="lyrics-pair-line is-active">I\'d rather lie than to lose you, girl</button>' +
+              '<button type="button" class="lyrics-pair-line">Truth is, they can\'t handle me at the top</button>' +
             '</div>' +
           '</div>'
         );
@@ -168,7 +168,7 @@
     lyricsMagnetic: true,
     isPanelVisible: true,
     playlistOpen: false,
-    source: "Music",
+    source: "Auto",
     shuffle: false,
     repeat: "off",
     sleepMinutes: 0,
@@ -211,8 +211,10 @@
     var hud = document.getElementById("hero-vol-hud");
     var fill = document.getElementById("hero-vol-fill");
     var toolbarVal = document.getElementById("toolbar-vol-val");
+    var trackpadPill = document.getElementById("trackpad-gesture-pill");
     if (fill) fill.style.width = state.volume + "%";
     if (toolbarVal) toolbarVal.textContent = state.volume + "%";
+    if (trackpadPill) trackpadPill.textContent = "Vol " + state.volume + "%";
     if (!hud) return;
     hud.classList.add("is-visible");
     clearTimeout(volHudTimer);
@@ -314,6 +316,8 @@
 
     var mbLabel = document.getElementById("menubar-track-label");
     if (mbLabel) mbLabel.textContent = state.isPlaying ? track.title : "Paused";
+    var navTrackStatus = document.getElementById("nav-track-status");
+    if (navTrackStatus) navTrackStatus.textContent = (state.isPlaying ? track.title : "Paused").toUpperCase();
 
     var mbBtn = document.getElementById("menubar-toggle-btn");
     if (mbBtn) mbBtn.classList.toggle("is-panel-hidden", !state.isPanelVisible);
@@ -380,17 +384,27 @@
     });
 
     // Source pills sync (toolbar + Settings)
+    var effectiveToolbarSource = state.source === "Auto" ? "Music" : state.source;
     document.querySelectorAll("[data-set-source]").forEach(function (btn) {
-      btn.classList.toggle("is-active", btn.dataset.setSource === state.source);
+      btn.classList.toggle("is-active", btn.dataset.setSource === effectiveToolbarSource);
     });
     document.querySelectorAll("[data-pref-source]").forEach(function (btn) {
-      btn.classList.toggle("is-selected", btn.dataset.prefSource === state.source);
+      var selected = btn.dataset.prefSource === state.source;
+      btn.classList.toggle("is-selected", selected);
+      var statusEl = btn.querySelector("[data-provider-status]");
+      if (statusEl) {
+        statusEl.textContent = selected ? "Active Provider" : "Available";
+      }
     });
 
     var prefsStatus = document.getElementById("prefs-status-text");
+    var prefsStatusDot = document.getElementById("prefs-status-dot");
     if (prefsStatus) {
       var providerName = state.source === "Spotify" ? "Spotify" : "Apple Music";
       prefsStatus.textContent = (state.isPlaying ? "Playing on " : "Ready • ") + providerName;
+    }
+    if (prefsStatusDot) {
+      prefsStatusDot.style.background = state.isPlaying ? "#16a34a" : "rgba(128, 128, 128, 0.45)";
     }
 
     syncActiveLyric(Boolean(forceLyricScroll));
@@ -457,10 +471,12 @@
 
   function setupClock() {
     var clockEl = document.getElementById("menubar-clock");
-    if (!clockEl) return;
+    var navClockEl = document.getElementById("nav-clock");
     function tickClock() {
       var now = new Date();
-      clockEl.textContent = now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+      var txt = now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
+      if (clockEl) clockEl.textContent = txt;
+      if (navClockEl) navClockEl.textContent = txt.toUpperCase();
     }
     tickClock();
     setInterval(tickClock, 30000);
@@ -471,6 +487,29 @@
     var prefsStage = document.getElementById("prefs-stage");
     var themeBtn = document.getElementById("prefs-theme-btn");
     var themeIcon = document.getElementById("prefs-theme-icon");
+    var closeBtn = document.getElementById("prefs-close-btn");
+    var reopenBtn = document.getElementById("prefs-reopen-btn");
+
+    if (closeBtn && prefsStage) {
+      closeBtn.addEventListener("click", function () {
+        prefsStage.classList.add("is-closed");
+      });
+    }
+    if (reopenBtn && prefsStage) {
+      reopenBtn.addEventListener("click", function () {
+        prefsStage.classList.remove("is-closed");
+      });
+    }
+
+    function selectPrefsTab(target) {
+      if (prefsStage) prefsStage.classList.remove("is-closed");
+      document.querySelectorAll("[data-prefs-tab]").forEach(function (t) {
+        t.classList.toggle("is-active", t.dataset.prefsTab === target);
+      });
+      document.querySelectorAll("[data-prefs-pane]").forEach(function (pane) {
+        pane.classList.toggle("is-active", pane.dataset.prefsPane === target);
+      });
+    }
 
     function applyPrefsTheme(mode) {
       state.prefsLight = mode === "light";
@@ -480,6 +519,9 @@
       }
       if (prefsStage) {
         prefsStage.classList.toggle("is-light-stage", state.prefsLight);
+      }
+      if (themeBtn) {
+        themeBtn.title = state.prefsLight ? "Switch to Dark Mode" : "Switch to Light Mode";
       }
       if (themeIcon) {
         themeIcon.innerHTML = state.prefsLight
@@ -514,13 +556,13 @@
 
     document.querySelectorAll("[data-prefs-tab]").forEach(function (tabBtn) {
       tabBtn.addEventListener("click", function () {
-        var target = tabBtn.dataset.prefsTab;
-        document.querySelectorAll("[data-prefs-tab]").forEach(function (t) {
-          t.classList.toggle("is-active", t.dataset.prefsTab === target);
-        });
-        document.querySelectorAll("[data-prefs-pane]").forEach(function (pane) {
-          pane.classList.toggle("is-active", pane.dataset.prefsPane === target);
-        });
+        selectPrefsTab(tabBtn.dataset.prefsTab);
+      });
+    });
+
+    document.querySelectorAll("[data-agenda-tab]").forEach(function (rowBtn) {
+      rowBtn.addEventListener("click", function () {
+        selectPrefsTab(rowBtn.dataset.agendaTab);
       });
     });
 
@@ -572,6 +614,29 @@
         updatePlayerUI(false);
       });
     }
+
+    var hotkeyBtn = document.getElementById("pref-hotkey-btn");
+    if (hotkeyBtn) {
+      var recordingHotkey = false;
+      var savedHotkeyLabel = "⌘⇧M";
+      hotkeyBtn.addEventListener("click", function () {
+        recordingHotkey = !recordingHotkey;
+        hotkeyBtn.classList.toggle("is-recording", recordingHotkey);
+        hotkeyBtn.textContent = recordingHotkey ? "Press Shortcut..." : savedHotkeyLabel;
+      });
+      document.addEventListener("keydown", function (e) {
+        if (!recordingHotkey) return;
+        if (["Meta", "Shift", "Alt", "Control"].indexOf(e.key) !== -1) return;
+        if (!(e.metaKey || e.ctrlKey || e.altKey || e.shiftKey)) return;
+        e.preventDefault();
+        var mods = (e.ctrlKey ? "⌃" : "") + (e.altKey ? "⌥" : "") + (e.shiftKey ? "⇧" : "") + (e.metaKey ? "⌘" : "");
+        var keyName = e.key.length === 1 ? e.key.toUpperCase() : e.key;
+        savedHotkeyLabel = mods + keyName;
+        recordingHotkey = false;
+        hotkeyBtn.classList.remove("is-recording");
+        hotkeyBtn.textContent = savedHotkeyLabel;
+      });
+    }
   }
 
   function setupLyricsGallery() {
@@ -584,6 +649,14 @@
         b.classList.toggle("is-active", b.dataset.lyricsShot === key);
       });
       stage.innerHTML = shot.render();
+      var lines = stage.querySelectorAll(".lyrics-pair-line");
+      lines.forEach(function (lineBtn) {
+        lineBtn.addEventListener("click", function () {
+          lines.forEach(function (other) {
+            other.classList.toggle("is-active", other === lineBtn);
+          });
+        });
+      });
       if (caption) caption.textContent = shot.caption;
     }
     setShot("standard");
@@ -592,6 +665,126 @@
         setShot(btn.dataset.lyricsShot);
       });
     });
+  }
+
+  function setupScrollProgress() {
+    var fill = document.getElementById("scroll-progress-fill");
+    var pctEl = document.getElementById("nav-scroll-pct");
+    if (!fill && !pctEl) return;
+    function syncProgress() {
+      var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      var ratio = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      var pct = Math.round(ratio * 100);
+      if (fill) fill.style.width = Math.max(10, pct) + "%";
+      if (pctEl) pctEl.textContent = pct + "%";
+    }
+    syncProgress();
+    window.addEventListener("scroll", syncProgress, { passive: true });
+    window.addEventListener("resize", syncProgress, { passive: true });
+  }
+
+  function setupGridDrawer() {
+    var btn = document.getElementById("menu-toggle-btn");
+    var drawer = document.getElementById("cb-drawer");
+    if (!btn || !drawer) return;
+    function setOpen(open) {
+      btn.classList.toggle("is-open", open);
+      drawer.classList.toggle("is-open", open);
+      btn.setAttribute("aria-expanded", String(open));
+    }
+    btn.addEventListener("click", function () {
+      setOpen(!drawer.classList.contains("is-open"));
+    });
+    drawer.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        setOpen(false);
+      });
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && drawer.classList.contains("is-open")) {
+        setOpen(false);
+      }
+    });
+  }
+
+  function setupScrollReveals() {
+    var els = document.querySelectorAll(".reveal");
+    if (!els.length) return;
+    if (!("IntersectionObserver" in window)) {
+      els.forEach(function (el) { el.classList.add("is-visible"); });
+      return;
+    }
+    function revealVisibleOrPassed() {
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      els.forEach(function (el) {
+        if (el.classList.contains("is-visible")) return;
+        var rect = el.getBoundingClientRect();
+        if (rect.top < vh * 0.96) el.classList.add("is-visible");
+      });
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05, rootMargin: "0px 0px -24px 0px" });
+    els.forEach(function (el) { observer.observe(el); });
+    revealVisibleOrPassed();
+    window.addEventListener("scroll", revealVisibleOrPassed, { passive: true });
+    window.addEventListener("hashchange", function () { setTimeout(revealVisibleOrPassed, 60); });
+  }
+
+  function setupTrackpadDemo() {
+    var pad = document.getElementById("interactive-trackpad");
+    var msg = document.getElementById("trackpad-gesture-msg");
+    if (!pad) return;
+    var dragging = false;
+    var startX = 0;
+    var startY = 0;
+    var startVol = state.volume;
+    var swipeHandled = false;
+
+    pad.addEventListener("pointerdown", function (e) {
+      dragging = true;
+      swipeHandled = false;
+      startX = e.clientX;
+      startY = e.clientY;
+      startVol = state.volume;
+      pad.setPointerCapture(e.pointerId);
+    });
+
+    pad.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - startX;
+      var dy = e.clientY - startY;
+
+      if (!swipeHandled && Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+        swipeHandled = true;
+        var next = dx < 0;
+        selectTrack(state.trackIdx + (next ? 1 : -1), false);
+        var activeTrack = TRACKS[state.trackIdx];
+        if (msg) msg.textContent = (next ? "NEXT TRACK → " : "← PREV TRACK: ") + activeTrack.title.toUpperCase();
+        showToast(next ? "Next Track" : "Previous Track");
+      } else if (Math.abs(dy) > 12 && Math.abs(dy) >= Math.abs(dx)) {
+        var deltaVol = Math.round(-dy * 0.45);
+        var nextVol = Math.max(0, Math.min(100, startVol + deltaVol));
+        if (nextVol !== state.volume) {
+          state.volume = nextVol;
+          showVolumeHud();
+          if (msg) {
+            msg.textContent = nextVol === 0 || nextVol === 100
+              ? "VOLUME: " + nextVol + "% (HAPTIC)"
+              : "VOLUME: " + nextVol + "%";
+          }
+        }
+      }
+    });
+
+    function endDrag() { dragging = false; }
+    pad.addEventListener("pointerup", endDrag);
+    pad.addEventListener("pointercancel", endDrag);
   }
 
   function setupBindings() {
@@ -711,6 +904,8 @@
     var settingsToolBtn = document.getElementById("btn-tool-settings");
     if (settingsToolBtn) {
       settingsToolBtn.addEventListener("click", function () {
+        var stageEl = document.getElementById("prefs-stage");
+        if (stageEl) stageEl.classList.remove("is-closed");
         var el = document.getElementById("settings");
         if (el) el.scrollIntoView({ behavior: "smooth" });
       });
@@ -782,6 +977,11 @@
         else if (action === "lyrics") {
           state.showLyrics = !state.showLyrics;
           updatePlayerUI(true);
+        } else if (action === "settings") {
+          var prefsStage = document.getElementById("prefs-stage");
+          var settingsSec = document.getElementById("settings");
+          if (prefsStage) prefsStage.classList.remove("is-closed");
+          if (settingsSec) settingsSec.scrollIntoView({ behavior: "smooth", block: "start" });
         }
       });
     });
@@ -825,6 +1025,10 @@
     setupClock();
     setupPreferencesWindow();
     setupLyricsGallery();
+    setupScrollProgress();
+    setupGridDrawer();
+    setupScrollReveals();
+    setupTrackpadDemo();
     setupBindings();
     updatePlayerUI(true);
     startTicker();

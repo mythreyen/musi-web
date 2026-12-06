@@ -11,31 +11,44 @@
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-  <div class="page-backdrop" aria-hidden="true"></div>
+  <header class="cb-bar">
+    <a class="cb-bar__cell cb-bar__brand" href="index.html">
+      <span class="brand-lockup">
+        <img class="brand-icon" src="assets/images/musi-appicon.png" alt="Musi app icon" width="24" height="24">
+        <span>MUSI</span>
+      </span>
+      <span class="brand-meta">
+        <div>MACOS 15.5+</div>
+        <div>PRIVACY</div>
+      </span>
+    </a>
 
-  <header class="site-header">
-    <nav class="nav-pill" aria-label="Primary navigation">
-      <a class="brand-link" href="index.html">
-        <img class="brand-icon" src="assets/images/musi-appicon.png" alt="Musi app icon" width="28" height="28">
-        <span>Musi</span>
-      </a>
-      <div class="nav-links">
-        <a href="index.html#layouts">Layouts</a>
-        <a href="index.html#lyrics">Lyrics</a>
-        <a href="index.html#settings">Settings</a>
-        <a href="index.html#controls">Controls</a>
-        <a class="is-active" href="privacy.html">Privacy</a>
+    <div class="cb-bar__cell cb-bar__progress" aria-label="Privacy policy section">
+      <div class="cb-bar__track-fill" style="width:100%;"></div>
+      <div class="cb-bar__track-label">
+        <span>ZERO TELEMETRY POLICY</span>
+        <span>100%</span>
       </div>
-      <div class="nav-actions">
-        <a class="btn btn-sm btn-glass" href="index.html">← Back to Site</a>
-        <a class="btn btn-sm btn-primary" href="https://github.com/mythreyen/musi/releases/download/v1.4.0/Musi.app.zip">Download v1.4.0</a>
-      </div>
-    </nav>
+    </div>
+
+    <a class="cb-bar__cell cb-bar__link" href="index.html">
+      <span class="cb-bar__num">01</span>
+      <span class="cb-bar__lbl">← BACK TO SITE</span>
+    </a>
+
+    <a class="cb-bar__cell cb-bar__link cb-bar__link--accent" href="https://github.com/mythreyen/musi/releases/download/v1.4.0/Musi.app.zip">
+      <span class="cb-bar__num">02</span>
+      <span class="cb-bar__lbl">DOWNLOAD V1.4.0</span>
+    </a>
+
+    <a class="cb-bar__menu-btn" href="index.html#controls" aria-label="Return to site controls">
+      <span class="menu-dots-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    </a>
   </header>
 
   <main class="privacy-doc">
     <div class="privacy-doc-card">
-      <span class="section-kicker">Last Updated: 28 November 2026</span>
+      <span class="mono-tag" style="color:var(--cobalt);">[ LAST UPDATED · 28 NOVEMBER 2026 ]</span>
       <h1>Privacy Policy</h1>
       <p style="margin-bottom: 24px;"><strong>Musi — Menu-Bar Music Controller for macOS</strong></p>
 
@@ -118,15 +131,16 @@
     </div>
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-inner">
-        <span>Musi · Built for macOS 15.5+ by Mythreyen Sakthivel</span>
-        <div class="footer-links">
-          <a href="index.html">Home</a>
-          <a href="https://github.com/mythreyen/musi" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://github.com/mythreyen/musi/releases/tag/v1.4.0" target="_blank" rel="noopener noreferrer">v1.4.0</a>
-        </div>
+  <footer class="cb-foot">
+    <div class="cb-foot__bottom">
+      <div class="cb-foot__links">
+        <a href="index.html">Home</a>
+        <a href="https://github.com/mythreyen/musi" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/mythreyen/musi/releases/tag/v1.4.0" target="_blank" rel="noopener noreferrer">v1.4.0</a>
+        <a href="https://github.com/mythreyen/musi/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GNU GPLv3</a>
+      </div>
+      <div class="cb-foot__end mono-tag">
+        <span>[ BUILT FOR MACOS 15.5+ BY MYTHREYEN SAKTHIVEL ]</span>
       </div>
     </div>
   </footer>

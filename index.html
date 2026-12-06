@@ -16,91 +16,88 @@
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-  <div class="page-backdrop" aria-hidden="true"></div>
+  <!-- Architectural 4-Cell Top Navigation Header Bar -->
+  <header class="cb-bar">
+    <a class="cb-bar__cell cb-bar__brand" href="#top">
+      <span class="brand-lockup">
+        <img class="brand-icon" src="assets/images/musi-appicon.png" alt="Musi app icon" width="24" height="24">
+        <span>MUSI</span>
+      </span>
+      <span class="brand-meta">
+        <div>MACOS 15.5+</div>
+        <div id="nav-clock">12:00 PM</div>
+      </span>
+    </a>
 
-  <!-- Floating Liquid Glass Navigation -->
-  <header class="site-header">
-    <nav class="nav-pill" aria-label="Primary navigation">
-      <a class="brand-link" href="#top">
-        <img class="brand-icon" src="assets/images/musi-appicon.png" alt="Musi app icon" width="28" height="28">
-        <span>Musi</span>
-      </a>
-
-      <div class="nav-links">
-        <a href="#layouts">Layouts</a>
-        <a href="#lyrics">Lyrics</a>
-        <a href="#settings">Settings</a>
-        <a href="#controls">Controls</a>
-        <a href="#privacy">Privacy</a>
+    <div class="cb-bar__cell cb-bar__progress" aria-label="Scroll and playback status">
+      <div class="cb-bar__track-fill" id="scroll-progress-fill"></div>
+      <div class="cb-bar__track-label">
+        <span id="nav-track-status">PARTY WITH THE BOYS</span>
+        <span id="nav-scroll-pct">0%</span>
       </div>
+    </div>
 
-      <div class="nav-actions">
-        <a class="btn btn-sm btn-glass" href="https://github.com/mythreyen/musi" target="_blank" rel="noopener noreferrer">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.69-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11.05 11.05 0 0 1 5.78 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.58.23 2.75.11 3.04.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
-          <span>GitHub</span>
-        </a>
-        <a class="btn btn-sm btn-primary" href="https://github.com/mythreyen/musi/releases/download/v1.4.0/Musi.app.zip">
-          <span>Download v1.4.0</span>
-        </a>
-      </div>
-    </nav>
+    <a class="cb-bar__cell cb-bar__link" href="#layouts">
+      <span class="cb-bar__num">01</span>
+      <span class="cb-bar__lbl">LAYOUTS</span>
+    </a>
+
+    <a class="cb-bar__cell cb-bar__link cb-bar__link--accent" href="https://github.com/mythreyen/musi/releases/download/v1.4.0/Musi.app.zip">
+      <span class="cb-bar__num">02</span>
+      <span class="cb-bar__lbl">DOWNLOAD V1.4.0</span>
+    </a>
+
+    <button class="cb-bar__menu-btn" type="button" id="menu-toggle-btn" aria-expanded="false" aria-controls="cb-drawer" aria-label="Open full navigation">
+      <span class="menu-dots-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    </button>
   </header>
 
-  <main id="top">
-    <!-- Hero + Live Interactive macOS Menu Bar Stage -->
-    <section class="hero">
-      <div class="container">
-        <div class="hero-grid">
-          <div class="hero-copy">
-            <div class="eyebrow-badge">
-              <span class="eyebrow-dot" aria-hidden="true"></span>
-              <span>v1.4.0 · Native macOS 15.5+ · GNU GPLv3</span>
-            </div>
+  <!-- Full-Screen Architectural Grid Navigation Drawer -->
+  <nav class="cb-drawer" id="cb-drawer" aria-label="Full navigation">
+    <div class="cb-drawer__grid">
+      <a class="cb-drawer__cell" href="#layouts">
+        <span class="cb-drawer__num">[ 01 · FORM FACTORS ]</span>
+        <span class="cb-drawer__title">LAYOUTS</span>
+      </a>
+      <a class="cb-drawer__cell" href="#lyrics">
+        <span class="cb-drawer__num">[ 02 · LIVE LRC ]</span>
+        <span class="cb-drawer__title">LYRICS</span>
+      </a>
+      <a class="cb-drawer__cell" href="#settings">
+        <span class="cb-drawer__num">[ 03 · PREFERENCES ]</span>
+        <span class="cb-drawer__title">SETTINGS</span>
+      </a>
+      <a class="cb-drawer__cell" href="#controls">
+        <span class="cb-drawer__num">[ 04 · CARBON + HAPTICS ]</span>
+        <span class="cb-drawer__title">CONTROLS</span>
+      </a>
+      <a class="cb-drawer__cell" href="privacy.html">
+        <span class="cb-drawer__num">[ 05 · ZERO TELEMETRY ]</span>
+        <span class="cb-drawer__title">PRIVACY</span>
+      </a>
+      <a class="cb-drawer__cell" href="https://github.com/mythreyen/musi/releases/download/v1.4.0/Musi.app.zip">
+        <span class="cb-drawer__num">[ 06 · 1.14 MB ZIP ]</span>
+        <span class="cb-drawer__title">DOWNLOAD</span>
+      </a>
+    </div>
+    <div class="cb-drawer__foot mono-tag">
+      <span>[ MUSI · GNU GPLV3 OPEN SOURCE ]</span>
+      <div style="display:flex;gap:20px;flex-wrap:wrap;">
+        <a href="https://github.com/mythreyen/musi" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+        <a href="https://github.com/mythreyen/musi/releases/tag/v1.4.0" target="_blank" rel="noopener noreferrer">RELEASE V1.4.0 ↗</a>
+        <a href="privacy.html">PRIVACY POLICY</a>
+      </div>
+    </div>
+  </nav>
 
-            <h1 class="hero-title">
-              Music control,<br>
-              <span class="hero-title-gradient">weightless in your menu bar.</span>
-            </h1>
-
-            <p class="hero-subtitle">
-              Skip opening bloated music windows just to pause a track or check a lyric. Musi floats gracefully over any desktop or full-screen Space for Apple Music and Spotify — rendered in native Liquid Glass.
-            </p>
-
-            <div class="hero-cta-row">
-              <a class="btn btn-lg btn-primary" href="https://github.com/mythreyen/musi/releases/download/v1.4.0/Musi.app.zip">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                <span>Download for macOS</span>
-              </a>
-              <a class="btn btn-lg btn-glass" href="https://github.com/mythreyen/musi" target="_blank" rel="noopener noreferrer">
-                <span>View Source</span>
-              </a>
-            </div>
-
-            <div class="hero-meta">
-              <span class="hero-meta-item">1.14 MB · <code>Musi.app.zip</code></span>
-              <span class="hero-meta-item">Summon anywhere with <kbd>⌘</kbd><kbd>⇧</kbd><kbd>M</kbd></span>
-            </div>
-
-            <div class="track-selector">
-              <div class="track-chips" role="group" aria-label="Sample tracks">
-                <button class="track-chip is-active" type="button" data-track-index="0">
-                  <img src="assets/images/art-nitrous.jpg" alt="" width="24" height="24">
-                  <span>Party With The Boys · Don Toliver</span>
-                </button>
-                <button class="track-chip" type="button" data-track-index="1">
-                  <img src="assets/images/art-gnx.jpg" alt="" width="24" height="24">
-                  <span>luther · Kendrick Lamar</span>
-                </button>
-                <button class="track-chip" type="button" data-track-index="2">
-                  <img src="assets/images/art-music.jpg" alt="" width="24" height="24">
-                  <span>RATHER LIE · Playboi Carti</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Interactive macOS Stage -->
-          <div class="stage-wrapper">
+  <main>
+    <!-- 1. Split Architectural Hero + Interactive macOS Stage -->
+    <section class="cb-hero" id="top">
+      <div class="cb-hero__grid">
+        <!-- Left Dark Matrix Stage -->
+        <div class="cb-hero__stage-pane">
+          <div class="cb-matrix-backdrop" aria-hidden="true"></div>
+          <div class="cb-stage-wrap">
             <div class="macos-stage" id="hero-stage">
               <div class="macos-menubar">
                 <div class="menubar-left">
@@ -115,18 +112,18 @@
                       <i style="height: 12px;"></i>
                       <i style="height: 6px;"></i>
                     </span>
-                    <span id="menubar-track-label" style="font-size: 11.5px; max-width: 155px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Party With The Boys</span>
+                    <span id="menubar-track-label" style="font-size: 11px; max-width: 150px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">Party With The Boys</span>
                   </button>
-                  <span class="menubar-dim" id="menubar-clock">10:48 PM</span>
+                  <span class="menubar-dim" id="menubar-clock">12:00 PM</span>
                 </div>
               </div>
 
               <div class="stage-canvas">
                 <div class="stage-hidden-prompt">
-                  <img src="assets/images/musi-appicon.png" alt="" width="56" height="56" style="border-radius: 14px; opacity: 0.9;">
-                  <div style="font-size: 16px; font-weight: 600;">Musi is tucked safely in your menu bar</div>
-                  <div style="font-size: 13px; color: var(--ink-secondary); max-width: 300px;">Click the 3-bar status icon above or press <kbd>⌘</kbd><kbd>⇧</kbd><kbd>M</kbd> to summon the floating panel.</div>
-                  <button class="btn btn-sm btn-primary" type="button" id="summon-panel-btn">Summon Player</button>
+                  <img src="assets/images/musi-appicon.png" alt="" width="54" height="54" style="border-radius: 14px;">
+                  <div style="font-size: 15px; font-weight: 700;">Musi is tucked safely in your menu bar</div>
+                  <div style="font-size: 12.5px; opacity: 0.72; max-width: 280px;">Click the 3-bar status icon above or press <kbd>⌘</kbd><kbd>⇧</kbd><kbd>M</kbd> to summon.</div>
+                  <button class="seg-btn is-active" type="button" id="summon-panel-btn">Summon Player</button>
                 </div>
 
                 <div class="player-dock-group" id="player-dock-group">
@@ -138,7 +135,6 @@
                     <div class="player-scrim-top"></div>
                     <div class="player-scrim-bottom"></div>
 
-                    <!-- Floating Volume HUD & Toast Stack -->
                     <div class="player-status-stack">
                       <div class="player-vol-hud" id="hero-vol-hud" aria-hidden="true">
                         <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M11 5.3L6.2 9H3a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h3.2L11 18.7a.8.8 0 0 0 1.3-.6V5.9a.8.8 0 0 0-1.3-.6z"/></svg>
@@ -148,7 +144,6 @@
                       <div class="player-toast" id="hero-toast" role="status" aria-live="polite"></div>
                     </div>
 
-                    <!-- Proximity Header Toolbar -->
                     <div class="player-header">
                       <span class="now-playing-dots is-playing" id="hero-eq-dots" aria-hidden="true">
                         <i></i><i></i><i></i>
@@ -172,7 +167,6 @@
                       </div>
                     </div>
 
-                    <!-- Standard Layout -->
                     <div class="player-chrome">
                       <div class="std-upper">
                         <div></div>
@@ -199,13 +193,13 @@
                               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
                             </button>
                             <button class="lg-circle tc-step" type="button" data-action="prev" title="Previous Track (⌘⇧←)" aria-label="Previous Track">
-                              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M11.5 12L20 18V6l-8.5 6zM3.5 12L12 18V6L3.5 12z"/></svg>
+                              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M11.5 12L20 18V6l-8.5 6zM3.5 12L12 18V6L3.5 12z"/></svg>
                             </button>
                             <button class="lg-circle tc-main is-main" type="button" data-action="play" title="Play / Pause (⌘⇧Space)" aria-label="Play or Pause">
-                              <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor" data-play-icon><rect x="5.5" y="4.5" width="4.6" height="15" rx="1.6"/><rect x="13.9" y="4.5" width="4.6" height="15" rx="1.6"/></svg>
+                              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" data-play-icon><rect x="5.5" y="4.5" width="4.6" height="15" rx="1.6"/><rect x="13.9" y="4.5" width="4.6" height="15" rx="1.6"/></svg>
                             </button>
                             <button class="lg-circle tc-step" type="button" data-action="next" title="Next Track (⌘⇧→)" aria-label="Next Track">
-                              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12.5 12L4 6v12l8.5-6zM20.5 12L12 6v12l8.5-6z"/></svg>
+                              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12.5 12L4 6v12l8.5-6zM20.5 12L12 6v12l8.5-6z"/></svg>
                             </button>
                             <button class="lg-circle tc-sub" type="button" data-action="repeat" title="Repeat" aria-label="Cycle Repeat">
                               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 2 21 6 17 10"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 22 3 18 7 14"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>
@@ -238,7 +232,7 @@
                         </button>
                       </div>
 
-                      <!-- Mini Layout Body -->
+                      <!-- Mini Body -->
                       <div class="mini-body">
                         <div class="mini-left">
                           <div class="track-meta">
@@ -276,19 +270,19 @@
                         </div>
                       </div>
 
-                      <!-- Compact Layout Body -->
+                      <!-- Compact Body -->
                       <div class="compact-body">
                         <div></div>
                         <div class="compact-controls">
                           <div class="scrubber-wrap">
                             <div class="scrubber-hit" data-scrubber>
                               <div class="scrubber-track">
-                                <div class="scrubber-fill" data-bind="progress" style="width: 41%;"></div>
+                                <div class="scrubber-fill" data-bind="progress" style="width: 24%;"></div>
                               </div>
                             </div>
                             <div class="time-row">
-                              <span data-bind="elapsed">1:22</span>
-                              <span data-bind="duration">3:20</span>
+                              <span data-bind="elapsed">0:37</span>
+                              <span data-bind="duration">2:35</span>
                             </div>
                           </div>
                           <div class="transport-row">
@@ -328,582 +322,844 @@
                 </div>
               </div>
             </div>
+          </div>
 
-            <!-- Interactive Stage Control Bar -->
-            <div class="stage-toolbar">
-              <div class="toolbar-group" role="group" aria-label="Switch form factor">
-                <button class="seg-btn is-active" type="button" data-set-layout="standard">Standard</button>
-                <button class="seg-btn" type="button" data-set-layout="mini">Mini</button>
-                <button class="seg-btn" type="button" data-set-layout="compact">Compact</button>
-              </div>
-
-              <div class="toolbar-group">
-                <button class="seg-btn is-active" type="button" id="toolbar-lyrics-btn">Lyrics</button>
-                <button class="seg-btn is-active" type="button" id="toolbar-source-music" data-set-source="Music">Apple Music</button>
-                <button class="seg-btn" type="button" id="toolbar-source-spotify" data-set-source="Spotify">Spotify</button>
-                <button class="seg-btn" type="button" id="toolbar-vol-btn" title="Preview Volume HUD">Vol <span id="toolbar-vol-val">72%</span></button>
-              </div>
+          <!-- Interactive Stage Controls Strip (No redundant label) -->
+          <div class="cb-stage-deck">
+            <div class="cb-deck-row" role="group" aria-label="Sample tracks">
+              <button class="track-chip is-active" type="button" data-track-index="0">
+                <img src="assets/images/art-nitrous.jpg" alt="" width="20" height="20">
+                <span>Party With The Boys · Don Toliver</span>
+              </button>
+              <button class="track-chip" type="button" data-track-index="1">
+                <img src="assets/images/art-gnx.jpg" alt="" width="20" height="20">
+                <span>luther · Kendrick Lamar</span>
+              </button>
+              <button class="track-chip" type="button" data-track-index="2">
+                <img src="assets/images/art-music.jpg" alt="" width="20" height="20">
+                <span>RATHER LIE · Playboi Carti</span>
+              </button>
             </div>
-            <div class="stage-hint">Hover player for tools · Click lyric lines to seek · Drag scrubber · Try <kbd>⌘⇧M</kbd> or <kbd>L</kbd></div>
+            <div class="cb-deck-row">
+              <button class="seg-btn is-active" type="button" data-set-layout="standard">Standard</button>
+              <button class="seg-btn" type="button" data-set-layout="mini">Mini</button>
+              <button class="seg-btn" type="button" data-set-layout="compact">Compact</button>
+              <button class="seg-btn is-active" type="button" id="toolbar-lyrics-btn">Lyrics</button>
+              <button class="seg-btn is-active" type="button" id="toolbar-source-music" data-set-source="Music">Apple Music</button>
+              <button class="seg-btn" type="button" id="toolbar-source-spotify" data-set-source="Spotify">Spotify</button>
+              <button class="seg-btn" type="button" id="toolbar-vol-btn" title="Preview Volume HUD">Vol <span id="toolbar-vol-val">72%</span></button>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Section 2: Three Form Factors -->
-    <section class="section" id="layouts">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-kicker">Three Native Form Factors</span>
-          <h2 class="section-title">One player that fits wherever you work.</h2>
-          <p class="section-desc">
-            Switch layouts seamlessly from the menu bar, Settings, or context menu — each scaled faithfully to Musi's native SwiftUI dimensions.
-          </p>
-        </div>
+        <!-- Right Monumental Ivory Editorial Pane -->
+        <div class="cb-hero__editorial-pane">
+          <div class="cb-hero__top-meta">
+            <img class="cb-hero__mark" src="assets/images/musi-appicon.png" alt="Musi emblem" width="56" height="56">
+            <div class="cb-hero__tags mono-tag">
+              <span class="live-tag"><i class="live-dot" aria-hidden="true"></i> [ RELEASE V1.4.0 · MACOS 15.5+ ]</span>
+              <span>[ APPLE MUSIC · SPOTIFY ]</span>
+              <span>[ GNU GPLV3 · ZERO TELEMETRY ]</span>
+            </div>
+          </div>
 
-        <div class="layouts-grid">
-          <article class="layout-card">
-            <div class="layout-preview-well">
-              <div class="mini-card-frame is-std" aria-label="Standard player layout preview">
-                <img src="assets/images/art-nitrous.jpg" alt="NITROUS album cover" style="object-position: 50% 54%;">
-                <div class="mini-card-top-scrim"></div>
-                <div class="mini-card-btm-scrim"></div>
-                <span class="mini-card-dots" aria-hidden="true"><i style="height:8px"></i><i style="height:12px"></i><i style="height:6px"></i></span>
-                <div class="mini-card-content">
-                  <div class="mini-card-title">Party With The Boys</div>
-                  <div class="mini-card-artist">Don Toliver</div>
-                  <div class="mini-card-bar"><span style="width:26%"></span></div>
-                  <div class="mini-card-times"><span>0:39</span><span>2:35</span></div>
-                  <div class="mini-card-pill"><span>Play Playlist</span><span>⌄</span></div>
-                </div>
-              </div>
+          <div class="cb-hero__center">
+            <div class="cb-hero__title-row">
+              <h1 class="cb-display-xl">
+                MUSIC<br>
+                CONTROL.<br>
+                MENU BAR.
+              </h1>
+              <span class="cb-hero__ver">(V1.4)</span>
             </div>
-            <div class="layout-card-body">
-              <div class="layout-card-top">
-                <h3 class="layout-card-title">Standard</h3>
-                <span class="spec-pill">360 × 570 pt</span>
-              </div>
-              <p class="layout-card-text">
-                Full-bleed artwork with layered dark scrims, proximity header controls, interactive scrubber, Liquid Glass transport, and an Apple Music playlist drawer that expands cleanly to 735pt.
-              </p>
-              <button class="layout-card-action" type="button" data-jump-layout="standard">
-                <span>Try Standard in hero</span>
-                <span aria-hidden="true">→</span>
-              </button>
-            </div>
-          </article>
-
-          <article class="layout-card">
-            <div class="layout-preview-well">
-              <div class="mini-card-frame is-mini" aria-label="Mini player layout preview">
-                <img src="assets/images/art-gnx.jpg" alt="GNX album cover" style="object-position: 50% 42%;">
-                <div class="mini-card-btm-scrim is-full"></div>
-                <div class="mini-card-content is-mini-pad">
-                  <div class="mini-card-title" style="text-align:left;font-size:12.5px;">luther</div>
-                  <div class="mini-card-artist" style="text-align:left;font-size:10px;margin-bottom:8px;">Kendrick Lamar</div>
-                  <div class="mini-card-bar"><span style="width:34%"></span></div>
-                  <div class="mini-card-times"><span>1:01</span><span>2:58</span></div>
-                </div>
-              </div>
-            </div>
-            <div class="layout-card-body">
-              <div class="layout-card-top">
-                <h3 class="layout-card-title">Mini</h3>
-                <span class="spec-pill">500 × 140 pt</span>
-              </div>
-              <p class="layout-card-text">
-                Wide, whisper-thin horizontal strip designed to sit gracefully above or below an editor window — complete with track metadata, scrubber, scaled controls, and hover utility actions.
-              </p>
-              <button class="layout-card-action" type="button" data-jump-layout="mini">
-                <span>Try Mini in hero</span>
-                <span aria-hidden="true">→</span>
-              </button>
-            </div>
-          </article>
-
-          <article class="layout-card">
-            <div class="layout-preview-well">
-              <div class="mini-card-frame is-compact" aria-label="Compact player layout preview">
-                <img src="assets/images/art-music.jpg" alt="MUSIC album cover" style="object-position: 50% 50%;">
-                <div class="mini-card-btm-scrim is-compact-scrim"></div>
-                <div class="mini-card-content is-compact-pad">
-                  <div class="mini-card-bar"><span style="width:28%"></span></div>
-                  <div class="mini-card-times" style="margin-bottom:0;"><span>0:58</span><span>3:30</span></div>
-                </div>
-              </div>
-            </div>
-            <div class="layout-card-body">
-              <div class="layout-card-top">
-                <h3 class="layout-card-title">Compact</h3>
-                <span class="spec-pill">260 × 260 pt</span>
-              </div>
-              <p class="layout-card-text">
-                A distraction-free square album tile when idle. Move your pointer over the art and the scrubber, transport controls, and 5 Liquid Glass utility circles glide into view.
-              </p>
-              <button class="layout-card-action" type="button" data-jump-layout="compact">
-                <span>Try Compact in hero</span>
-                <span aria-hidden="true">→</span>
-              </button>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Section 3: Synchronized Lyrics -->
-    <section class="section" id="lyrics">
-      <div class="container">
-        <div class="split-feature">
-          <div>
-            <span class="section-kicker">Live LRC Sync via LRCLIB</span>
-            <h2 class="section-title">Lyrics that snap right alongside your player.</h2>
-            <p class="section-desc">
-              Toggle the borderless lyrics window with <span class="key-group"><kbd>⌘</kbd><kbd>L</kbd></span> or the quote icon. Musi pulls timestamped LRC lyrics from open-source LRCLIB and tracks playback in lockstep.
+            <p class="cb-hero__sub">
+              Weightless Liquid Glass controls and synced LRC lyrics — built directly for macOS with zero bloat.
             </p>
+          </div>
 
-            <div class="feature-bullets">
-              <div class="feature-bullet">
-                <div class="bullet-icon" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-                </div>
-                <div>
-                  <h3 class="bullet-title">8pt Magnetic Docking &amp; Screen Clamping</h3>
-                  <p class="bullet-copy">Snaps to whichever side of the player has open screen space and automatically adapts height to Standard, Mini, or Compact — or unlinks to float freely.</p>
-                </div>
+          <div class="cb-hero__bottom">
+            <div class="cb-cta-row">
+              <a class="cb-pill-btn cb-pill-btn--cobalt" href="https://github.com/mythreyen/musi/releases/download/v1.4.0/Musi.app.zip">
+                <span class="cb-pill-btn__dotbox" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><circle cx="3" cy="3" r="2"/><circle cx="10" cy="3" r="2"/><circle cx="17" cy="3" r="2"/><circle cx="17" cy="10" r="2"/><circle cx="17" cy="17" r="2"/><circle cx="10" cy="10" r="2"/><circle cx="3" cy="17" r="2"/></svg>
+                </span>
+                <span>Download for macOS</span>
+              </a>
+              <a class="cb-pill-btn" href="https://github.com/mythreyen/musi" target="_blank" rel="noopener noreferrer">
+                <span class="cb-pill-btn__dotbox" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 20 20" fill="currentColor"><circle cx="3" cy="3" r="2"/><circle cx="10" cy="3" r="2"/><circle cx="17" cy="3" r="2"/><circle cx="17" cy="10" r="2"/><circle cx="17" cy="17" r="2"/><circle cx="10" cy="10" r="2"/><circle cx="3" cy="17" r="2"/></svg>
+                </span>
+                <span>View Source</span>
+              </a>
+            </div>
+            <div class="cb-hero__specs mono-tag">
+              <span>[ 1.14 MB · MUSI.APP.ZIP ]</span>
+              <span>SUMMON ANYWHERE · <kbd>⌘</kbd><kbd>⇧</kbd><kbd>M</kbd></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Bold Monumental Editorial Statement with Inline Graphic Pills -->
+    <section class="cb-statement">
+      <div class="cb-statement__inner reveal">
+        <div class="cb-statement__type">
+          <div class="cb-statement__row"><span>FLOAT OVER</span></div>
+          <div class="cb-statement__row"><span>EVERY SPACE.</span></div>
+          <div class="cb-statement__row">
+            <span class="inline-chip" aria-hidden="true">
+              <span class="chip-eq-bars"><i></i><i></i><i></i><i></i><i></i></span>
+            </span>
+            <span>CONTROL MUSIC</span>
+          </div>
+          <div class="cb-statement__row">
+            <span>WITHOUT LEAVING WORK.</span>
+            <span class="inline-chip inline-chip--amber" aria-hidden="true">
+              <svg width="24" height="16" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M1 8s4-6 11-6 11 6 11 6-4 6-11 6S1 8 1 8z"/><circle cx="12" cy="8" r="3" fill="currentColor" stroke="none"/></svg>
+            </span>
+          </div>
+        </div>
+
+        <div class="cb-statement__aside">
+          <span class="mono-tag" style="color:var(--cobalt);">[ NATIVE SWIFTUI + APPKIT ]</span>
+          <h2 class="cb-statement__side-h">ZERO<br>(BLOAT)</h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chromatic 9-Bar Bridge (Ivory -> Cobalt -> Obsidian) -->
+    <div class="cb-scheme" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+    <div class="cb-strip" aria-hidden="true">
+      <div class="cb-strip__matrix"></div>
+      <div class="cb-strip__marquee">
+        <div class="pillrun__track">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Three Form Factors Dark Split Section -->
+    <section class="cb-layouts" id="layouts">
+      <div class="cb-layouts__head reveal">
+        <div>
+          <span class="mono-tag" style="color:#93aee8;">[ 01 · THREE NATIVE FORM FACTORS ]</span>
+          <h2 class="cb-h2-dark">ONE PLAYER.<br>ANY SCALE.</h2>
+        </div>
+        <p class="mono-tag" style="margin:0;color:rgba(245,244,236,0.55);max-width:340px;">
+          [ SCALED TO SWIFTUI DIMENSIONS · SWITCH INSTANTLY ]
+        </p>
+      </div>
+
+      <div class="cb-layouts__grid">
+        <article class="cb-layout-panel reveal">
+          <div class="cb-layout-panel__well">
+            <div class="mini-card-frame is-std" aria-label="Standard player layout preview">
+              <img src="assets/images/art-nitrous.jpg" alt="NITROUS album cover" style="object-position: 50% 54%;">
+              <div class="mini-card-top-scrim"></div>
+              <div class="mini-card-btm-scrim"></div>
+              <span class="mini-card-dots" aria-hidden="true"><i style="height:8px"></i><i style="height:12px"></i><i style="height:6px"></i></span>
+              <div class="mini-card-content">
+                <div class="mini-card-title">Party With The Boys</div>
+                <div class="mini-card-artist">Don Toliver</div>
+                <div class="mini-card-bar"><span style="width:26%"></span></div>
+                <div class="mini-card-times"><span>0:39</span><span>2:35</span></div>
+                <div class="mini-card-pill"><span>Play Playlist</span><span>⌄</span></div>
               </div>
+            </div>
+          </div>
+          <div class="cb-layout-panel__body">
+            <div class="cb-layout-panel__top">
+              <h3 class="cb-layout-panel__title">01 STANDARD</h3>
+              <span class="spec-pill">360 × 570 PT</span>
+            </div>
+            <p class="cb-layout-panel__text">
+              Full-bleed artwork with layered dark scrims, proximity controls, interactive scrubber, and expandable playlists.
+            </p>
+            <button class="cb-layout-panel__action" type="button" data-jump-layout="standard">
+              <span>[ TRY STANDARD IN STAGE ]</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </article>
 
-              <div class="feature-bullet">
-                <div class="bullet-icon" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none"/></svg>
-                </div>
-                <div>
-                  <h3 class="bullet-title">Click Any Line to Seek</h3>
-                  <p class="bullet-copy">Inactive verses gently recede with subtle depth blur. Click any timestamped line in the scroll view to jump straight to that moment in Apple Music or Spotify.</p>
-                </div>
+        <article class="cb-layout-panel reveal">
+          <div class="cb-layout-panel__well">
+            <div class="mini-card-frame is-mini" aria-label="Mini player layout preview">
+              <img src="assets/images/art-gnx.jpg" alt="GNX album cover" style="object-position: 50% 42%;">
+              <div class="mini-card-btm-scrim is-full"></div>
+              <div class="mini-card-content is-mini-pad">
+                <div class="mini-card-title" style="text-align:left;font-size:12.5px;">luther</div>
+                <div class="mini-card-artist" style="text-align:left;font-size:10px;margin-bottom:8px;">Kendrick Lamar</div>
+                <div class="mini-card-bar"><span style="width:34%"></span></div>
+                <div class="mini-card-times"><span>1:01</span><span>2:58</span></div>
               </div>
+            </div>
+          </div>
+          <div class="cb-layout-panel__body">
+            <div class="cb-layout-panel__top">
+              <h3 class="cb-layout-panel__title">02 MINI</h3>
+              <span class="spec-pill">500 × 140 PT</span>
+            </div>
+            <p class="cb-layout-panel__text">
+              Whisper-thin horizontal strip built to float seamlessly above or below any editor window.
+            </p>
+            <button class="cb-layout-panel__action" type="button" data-jump-layout="mini">
+              <span>[ TRY MINI IN STAGE ]</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </article>
 
-              <div class="feature-bullet">
-                <div class="bullet-icon" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
-                </div>
-                <div>
-                  <h3 class="bullet-title">Independent Pin &amp; Coordinate Lock</h3>
-                  <p class="bullet-copy">Pin lyrics over full-screen Spaces, lock their desktop coordinates, or reload lyrics right from the proximity-hover top bar.</p>
+        <article class="cb-layout-panel cb-layout-compact reveal">
+          <div class="cb-layout-panel__well">
+            <div class="mini-card-frame is-compact" aria-label="Compact player layout preview">
+              <img src="assets/images/art-music.jpg" alt="MUSIC album cover" style="object-position: 50% 50%;">
+              <div class="mini-card-btm-scrim is-compact-scrim"></div>
+              <div class="compact-hover-badge" aria-hidden="true">
+                <span class="mini-dot-btn">⚙</span>
+                <span class="mini-dot-btn">☽</span>
+                <span class="mini-dot-btn">❝</span>
+                <span class="mini-dot-btn">⌖</span>
+                <span class="mini-dot-btn">✕</span>
+              </div>
+              <div class="mini-card-content is-compact-pad">
+                <div class="mini-card-bar"><span style="width:28%"></span></div>
+                <div class="mini-card-times" style="margin-bottom:0;"><span>0:58</span><span>3:30</span></div>
+                <div class="compact-hover-transport" aria-hidden="true">
+                  <span class="mini-dot-btn">⏮</span>
+                  <span class="mini-dot-btn is-play">⏸</span>
+                  <span class="mini-dot-btn">⏭</span>
                 </div>
               </div>
             </div>
           </div>
+          <div class="cb-layout-panel__body">
+            <div class="cb-layout-panel__top">
+              <h3 class="cb-layout-panel__title">03 COMPACT</h3>
+              <span class="spec-pill">260 × 260 PT</span>
+            </div>
+            <p class="cb-layout-panel__text">
+              Square cover tile when idle. Hover to reveal transport buttons and utility circles.
+            </p>
+            <button class="cb-layout-panel__action" type="button" data-jump-layout="compact">
+              <span>[ TRY COMPACT IN STAGE ]</span>
+              <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
 
+    <!-- Reversed Chromatic Bridge (Obsidian -> Ivory) -->
+    <div class="cb-scheme cb-scheme--rev" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+
+    <!-- 4. Synchronized Lyrics + Concentric Target Rings + Capability List -->
+    <section class="cb-lyrics" id="lyrics">
+      <div class="cb-container">
+        <div class="cb-lyrics__split reveal">
           <div class="lyrics-gallery-panel">
             <div class="lyrics-gallery-tabs" role="tablist" aria-label="Lyrics layout pairings">
-              <button class="seg-btn is-active" type="button" data-lyrics-shot="standard">Standard + Lyrics</button>
-              <button class="seg-btn" type="button" data-lyrics-shot="mini">Mini + Lyrics</button>
-              <button class="seg-btn" type="button" data-lyrics-shot="compact">Compact + Lyrics</button>
+              <button class="seg-btn is-light-mode is-active" type="button" data-lyrics-shot="standard">Standard + Lyrics</button>
+              <button class="seg-btn is-light-mode" type="button" data-lyrics-shot="mini">Mini + Lyrics</button>
+              <button class="seg-btn is-light-mode" type="button" data-lyrics-shot="compact">Compact + Lyrics</button>
             </div>
             <div class="lyrics-gallery-stage" id="lyrics-gallery-stage"></div>
             <div class="lyrics-gallery-caption">
               <span id="lyrics-gallery-caption">280pt Lyrics Panel docked with 8pt magnetic gap next to Standard</span>
-              <span class="spec-pill" id="lyrics-gallery-spec">8pt Magnetic Dock</span>
+              <span class="spec-pill is-light" id="lyrics-gallery-spec">8pt Magnetic Dock</span>
+            </div>
+          </div>
+
+          <div>
+            <span class="mono-tag" style="color:var(--cobalt);">[ 02 · LIVE LRC SYNC VIA LRCLIB ]</span>
+            <h2 class="cb-h2-light">SYNCED IN<br>REAL TIME.</h2>
+            <p class="cb-lead">
+              Toggle the borderless 280pt lyrics window with <kbd>⌘</kbd> <kbd>L</kbd>. Timestamped lyrics track playback automatically and let you click any verse to seek.
+            </p>
+          </div>
+        </div>
+
+        <div class="dash-rule"></div>
+
+        <!-- 3 Concentric Swiss Target Rings -->
+        <div class="cb-rings reveal">
+          <div class="cb-ring">
+            <div class="cb-ring__inner">
+              <span class="cb-ring__num">[ 01 ]</span>
+              <span class="cb-ring__title">8pt Magnetic<br>Edge Dock</span>
+            </div>
+          </div>
+          <div class="cb-ring">
+            <div class="cb-ring__inner">
+              <span class="cb-ring__num">[ 02 ]</span>
+              <span class="cb-ring__title">Click Line<br>To Seek</span>
+            </div>
+          </div>
+          <div class="cb-ring">
+            <div class="cb-ring__inner">
+              <span class="cb-ring__num">[ 03 ]</span>
+              <span class="cb-ring__title">Pin Over<br>Spaces</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-rule"></div>
+
+        <!-- Capability Role Index Row -->
+        <div class="cb-roles-band reveal">
+          <p class="cb-roles-band__manifesto">
+            Built directly on macOS frameworks with zero Electron overhead — keeping every feature focused and instantaneous.<br><br>[ WHAT IS INCLUDED ]
+          </p>
+
+          <ul class="cb-roles-list">
+            <li>Standard 360×570</li>
+            <li>Mini 500×140</li>
+            <li>Compact 260×260</li>
+            <li>LRCLIB LRC Sync</li>
+            <li>Apple Music</li>
+            <li>Spotify Control</li>
+            <li>Carbon Hotkeys</li>
+            <li>Trackpad Swipe</li>
+            <li>Sleep Timer</li>
+            <li>Zero Telemetry</li>
+          </ul>
+
+          <div class="cb-roles-band__right">
+            <h3 class="cb-h2-light" style="font-size:clamp(28px, 3.2vw, 44px);">ALL YOU NEED<br>IS MACOS 15.5+</h3>
+            <div class="cb-cta-row">
+              <a class="cb-pill-btn" href="privacy.html">
+                <span class="cb-pill-btn__dotbox" aria-hidden="true">→</span>
+                <span>Privacy Policy</span>
+              </a>
+              <a class="cb-pill-btn cb-pill-btn--cobalt" href="#download">
+                <span class="cb-pill-btn__dotbox" aria-hidden="true">↓</span>
+                <span>Get v1.4.0</span>
+              </a>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 4: Interactive Settings Window (Obsidian Dark <-> Luminous Light) -->
-    <section class="section" id="settings">
-      <div class="container">
-        <div class="settings-showcase">
-          <div class="prefs-stage is-light-stage" id="prefs-stage">
-            <div class="prefs-window is-light" id="prefs-window">
-              <div class="prefs-header">
-                <div class="prefs-top">
-                  <div class="prefs-title-group">
-                    <div class="prefs-badge-icon" aria-hidden="true">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 17.5a2.6 2.6 0 1 1-1.6-2.4V5.8l10.2-2.2v11.2a2.6 2.6 0 1 1-1.6-2.4V7.2L9 8.7v8.8z"/></svg>
-                    </div>
-                    <div>
-                      <div class="prefs-h-title">Settings</div>
-                      <div class="prefs-h-sub">Customize your Musi experience</div>
-                    </div>
-                  </div>
-                  <button class="prefs-theme-toggle" type="button" id="prefs-theme-btn" title="Toggle Obsidian Dark / Luminous Light" aria-label="Switch Settings theme">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" id="prefs-theme-icon"><path d="M20.4 13.8A8.3 8.3 0 0 1 10.2 3.6a8.5 8.5 0 1 0 10.2 10.2z" fill="currentColor" stroke="none"/></svg>
-                  </button>
-                </div>
+    <!-- 5. Interactive Dual-Polarity Preferences Showcase (Exact Current App Commit Parity) -->
+    <section class="cb-settings" id="settings">
+      <div class="settings-showcase">
+        <div class="prefs-stage is-light-stage reveal" id="prefs-stage">
+          <div class="prefs-reopen-card" id="prefs-reopen-card">
+            <img src="assets/images/musi-appicon.png" alt="Musi icon" width="48" height="48" style="border-radius:12px;">
+            <div style="font-size:14px;font-weight:700;">Musi Settings closed</div>
+            <button class="seg-btn is-light-mode is-active" type="button" id="prefs-reopen-btn">Open Settings (⌘,)</button>
+          </div>
 
-                <div class="prefs-tabs" role="tablist" aria-label="Settings tabs">
-                  <button class="prefs-tab is-active" type="button" data-prefs-tab="general">General</button>
-                  <button class="prefs-tab" type="button" data-prefs-tab="appearance">Appearance</button>
-                  <button class="prefs-tab" type="button" data-prefs-tab="shortcuts">Shortcuts</button>
-                  <button class="prefs-tab" type="button" data-prefs-tab="about">About</button>
+          <div class="prefs-window is-light" id="prefs-window">
+            <div class="prefs-header">
+              <div class="prefs-top">
+                <div class="prefs-title-group">
+                  <div class="prefs-badge-icon" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M9 17.5a2.6 2.6 0 1 1-1.6-2.4V5.8l10.2-2.2v11.2a2.6 2.6 0 1 1-1.6-2.4V7.2L9 8.7v8.8z"/></svg>
+                  </div>
+                  <div>
+                    <div class="prefs-h-title">Settings</div>
+                    <div class="prefs-h-sub">Customize your Musi experience</div>
+                  </div>
+                </div>
+                <div class="prefs-header-actions">
+                  <button class="prefs-theme-toggle" type="button" id="prefs-theme-btn" title="Switch to Dark Mode" aria-label="Switch Settings theme">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" id="prefs-theme-icon"><path d="M20.4 13.8A8.3 8.3 0 0 1 10.2 3.6a8.5 8.5 0 1 0 10.2 10.2z" fill="currentColor" stroke="none"/></svg>
+                  </button>
+                  <button class="prefs-theme-toggle" type="button" id="prefs-close-btn" title="Close Settings" aria-label="Close Settings">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="6" y1="6" x2="18" y2="18"/><line x1="18" y1="6" x2="6" y2="18"/></svg>
+                  </button>
                 </div>
               </div>
 
-              <div class="prefs-body">
-                <!-- General Tab -->
-                <div class="prefs-pane is-active" data-prefs-pane="general">
-                  <div>
+              <div class="prefs-tabs" role="tablist" aria-label="Settings tabs">
+                <button class="prefs-tab is-active" type="button" data-prefs-tab="general">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2" fill="currentColor"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2" fill="currentColor"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="10" cy="18" r="2" fill="currentColor"/></svg>
+                  <span>General</span>
+                </button>
+                <button class="prefs-tab" type="button" data-prefs-tab="appearance">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.8a9.2 9.2 0 1 0 0 18.4c1.2 0 2-.9 2-2 0-.5-.2-.9-.5-1.3-.3-.3-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3c2.5 0 4.2-1.8 4.2-4.2C21.5 6.8 17.2 2.8 12 2.8zM7.5 11.2a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6zm3-3.2a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6zm4.2 0a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6zm2.8 3.2a1.3 1.3 0 1 1 0-2.6 1.3 1.3 0 0 1 0 2.6z"/></svg>
+                  <span>Appearance</span>
+                </button>
+                <button class="prefs-tab" type="button" data-prefs-tab="shortcuts">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 6a2.5 2.5 0 0 0-2.5 2.5v7A2.5 2.5 0 0 0 4 18h16a2.5 2.5 0 0 0 2.5-2.5v-7A2.5 2.5 0 0 0 20 6H4zm2 3.5h2v2H6v-2zm3.5 0h2v2h-2v-2zm3.5 0h2v2h-2v-2zm3.5 0h1.5v2h-1.5v-2zM7 13h10v2H7v-2z"/></svg>
+                  <span>Shortcuts</span>
+                </button>
+                <button class="prefs-tab" type="button" data-prefs-tab="about">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm0 5.2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4zm-1.1 4h2.2V17h-2.2v-5.8z"/></svg>
+                  <span>About</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="prefs-body">
+              <!-- General Tab -->
+              <div class="prefs-pane is-active" data-prefs-pane="general">
+                <div>
+                  <div class="prefs-sec-head">
                     <div class="prefs-sec-label">Music Service</div>
-                    <div class="prefs-box">
-                      <div class="prefs-3grid">
-                        <button class="prefs-opt" type="button" data-pref-source="Auto">Auto Detect</button>
-                        <button class="prefs-opt is-selected" type="button" data-pref-source="Music">Apple Music</button>
-                        <button class="prefs-opt" type="button" data-pref-source="Spotify">Spotify</button>
-                      </div>
+                    <div class="prefs-sec-sub">Select your active music streaming provider</div>
+                  </div>
+                  <div class="prefs-box">
+                    <div class="prefs-3grid">
+                      <button class="prefs-opt is-selected" type="button" data-pref-source="Auto">
+                        <svg class="prefs-opt-check" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.1 14.2L6.8 12l1.4-1.4 2.7 2.7 5.2-5.2 1.4 1.4-6.6 6.7z"/></svg>
+                        <span class="prefs-opt-circle" aria-hidden="true">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 5.2L19 9l-5.2 1.8L12 16l-1.8-5.2L5 9l5.2-1.8z"/></svg>
+                        </span>
+                        <span>Auto Detect</span>
+                        <small data-provider-status="Auto">Active Provider</small>
+                      </button>
+                      <button class="prefs-opt" type="button" data-pref-source="Music">
+                        <svg class="prefs-opt-check" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.1 14.2L6.8 12l1.4-1.4 2.7 2.7 5.2-5.2 1.4 1.4-6.6 6.7z"/></svg>
+                        <span class="prefs-opt-circle" aria-hidden="true">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M9 17.5a2.6 2.6 0 1 1-1.6-2.4V5.8l10.2-2.2v11.2a2.6 2.6 0 1 1-1.6-2.4V7.2L9 8.7v8.8z"/></svg>
+                        </span>
+                        <span>Apple Music</span>
+                        <small data-provider-status="Music">Available</small>
+                      </button>
+                      <button class="prefs-opt" type="button" data-pref-source="Spotify">
+                        <svg class="prefs-opt-check" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.1 14.2L6.8 12l1.4-1.4 2.7 2.7 5.2-5.2 1.4 1.4-6.6 6.7z"/></svg>
+                        <span class="prefs-opt-circle" aria-hidden="true">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M6 10.5c3.5-1 8.5-.8 12 .8"/><path d="M7.2 14c2.8-.8 6.8-.6 9.5.6"/><circle cx="12" cy="12" r="9"/></svg>
+                        </span>
+                        <span>Spotify</span>
+                        <small data-provider-status="Spotify">Available</small>
+                      </button>
                     </div>
                   </div>
-                  <div>
-                    <div class="prefs-sec-label">Window Behavior</div>
-                    <div class="prefs-box">
-                      <div class="prefs-row">
+                </div>
+                <div>
+                  <div class="prefs-sec-head"><div class="prefs-sec-label">Window Behavior</div></div>
+                  <div class="prefs-box">
+                    <div class="prefs-row">
+                      <div class="prefs-row-left">
+                        <span class="prefs-row-icon" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M17.94 17.94A10.1 10.1 0 0 1 12 19C7 19 2.7 15.9 1 12c.7-1.6 1.8-3 3.2-4.2M9.9 4.2A9.9 9.9 0 0 1 12 4c5 0 9.3 3.1 11 8-1 2.2-2.5 4.1-4.5 5.4M1 1l22 22"/></svg></span>
                         <div>
                           <div class="prefs-row-title">Close Button Hides Musi</div>
                           <div class="prefs-row-sub">Keeps Musi running smoothly in the menu bar</div>
                         </div>
-                        <button class="ios-switch is-on" type="button" data-toggle-switch aria-pressed="true" aria-label="Close Button Hides Musi"></button>
                       </div>
-                      <div class="prefs-row">
+                      <button class="ios-switch is-on" type="button" data-toggle-switch aria-pressed="true" aria-label="Close Button Hides Musi"></button>
+                    </div>
+                    <div class="prefs-row">
+                      <div class="prefs-row-left">
+                        <span class="prefs-row-icon is-cobalt" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></span>
                         <div>
                           <div class="prefs-row-title">Magnetic Lyrics Docking</div>
                           <div class="prefs-row-sub">Auto-snap lyrics window alongside the main player</div>
                         </div>
-                        <button class="ios-switch is-on" type="button" id="pref-toggle-magnetic" aria-pressed="true" aria-label="Magnetic Lyrics Docking"></button>
                       </div>
-                      <div class="prefs-row">
+                      <button class="ios-switch is-on" type="button" id="pref-toggle-magnetic" aria-pressed="true" aria-label="Magnetic Lyrics Docking"></button>
+                    </div>
+                    <div class="prefs-row">
+                      <div class="prefs-row-left">
+                        <span class="prefs-row-icon is-amber" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M7 11V7a5 5 0 0 1 10 0v4h1.5A1.5 1.5 0 0 1 20 12.5v7A2.5 2.5 0 0 1 17.5 22h-11A2.5 2.5 0 0 1 4 19.5v-7A1.5 1.5 0 0 1 5.5 11H7zm2.2 0h5.6V7a2.8 2.8 0 1 0-5.6 0v4z"/></svg></span>
                         <div>
                           <div class="prefs-row-title">Lock Player Window Position</div>
                           <div class="prefs-row-sub">Prevent dragging or accidental relocation</div>
                         </div>
-                        <button class="ios-switch" type="button" data-toggle-switch aria-pressed="false" aria-label="Lock Player Window Position"></button>
                       </div>
+                      <button class="ios-switch" type="button" data-toggle-switch aria-pressed="false" aria-label="Lock Player Window Position"></button>
                     </div>
-                  </div>
-                  <div>
-                    <div class="prefs-sec-label">Playback Interaction</div>
-                    <div class="prefs-box">
-                      <div class="prefs-row">
+                    <div class="prefs-row">
+                      <div class="prefs-row-left">
+                        <span class="prefs-row-icon is-amber" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l8 3.5v6c0 5.3-3.4 9.9-8 11.5-4.6-1.6-8-6.2-8-11.5v-6L12 2zm0 6.5a2 2 0 0 0-2 2v1h4v-1a2 2 0 0 0-2-2zm-3 4.5v3.5h6V13H9z"/></svg></span>
                         <div>
-                          <div class="prefs-row-title">Show Playback Controls</div>
-                          <div class="prefs-row-sub">Synced live with the hero player preview above</div>
+                          <div class="prefs-row-title">Lock Lyrics Window Position</div>
+                          <div class="prefs-row-sub">Keep lyrics anchored to its desktop coordinates</div>
                         </div>
-                        <button class="ios-switch is-on" type="button" id="pref-toggle-transport" aria-pressed="true" aria-label="Show Playback Controls"></button>
                       </div>
+                      <button class="ios-switch" type="button" data-toggle-switch aria-pressed="false" aria-label="Lock Lyrics Window Position"></button>
                     </div>
                   </div>
                 </div>
+                <div>
+                  <div class="prefs-sec-head"><div class="prefs-sec-label">Playback Interaction</div></div>
+                  <div class="prefs-box">
+                    <div class="prefs-row">
+                      <div class="prefs-row-left">
+                        <span class="prefs-row-icon is-teal" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6l8 6-8 6V6zm10 0h2.5v12H14V6zm4.5 0H21v12h-2.5V6z"/></svg></span>
+                        <div>
+                          <div class="prefs-row-title">Show Playback Controls</div>
+                          <div class="prefs-row-sub">Display rewind, play/pause, and skip transport buttons</div>
+                        </div>
+                      </div>
+                      <button class="ios-switch is-on" type="button" id="pref-toggle-transport" aria-pressed="true" aria-label="Show Playback Controls"></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
 
-                <!-- Appearance Tab -->
-                <div class="prefs-pane" data-prefs-pane="appearance">
-                  <div>
+              <!-- Appearance Tab -->
+              <div class="prefs-pane" data-prefs-pane="appearance">
+                <div>
+                  <div class="prefs-sec-head">
                     <div class="prefs-sec-label">Settings Appearance</div>
-                    <div class="prefs-box">
-                      <div class="prefs-3grid">
-                        <button class="prefs-opt" type="button" data-pref-theme="dark">Dark<small>Obsidian Dark</small></button>
-                        <button class="prefs-opt is-selected" type="button" data-pref-theme="light">Light<small>Luminous Light</small></button>
-                        <button class="prefs-opt" type="button" data-pref-theme="system">System<small>Match macOS</small></button>
-                      </div>
+                    <div class="prefs-sec-sub">Choose your preferred appearance mode for settings</div>
+                  </div>
+                  <div class="prefs-box">
+                    <div class="prefs-3grid">
+                      <button class="prefs-opt" type="button" data-pref-theme="dark">
+                        <svg class="prefs-opt-check" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.1 14.2L6.8 12l1.4-1.4 2.7 2.7 5.2-5.2 1.4 1.4-6.6 6.7z"/></svg>
+                        <span class="prefs-opt-circle" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 13.8A8.3 8.3 0 0 1 10.2 3.6a8.5 8.5 0 1 0 10.2 10.2z"/></svg></span>
+                        <span>Dark</span>
+                        <small>Obsidian Dark</small>
+                      </button>
+                      <button class="prefs-opt is-selected" type="button" data-pref-theme="light">
+                        <svg class="prefs-opt-check" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.1 14.2L6.8 12l1.4-1.4 2.7 2.7 5.2-5.2 1.4 1.4-6.6 6.7z"/></svg>
+                        <span class="prefs-opt-circle" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><line x1="12" y1="2.2" x2="12" y2="4.4"/><line x1="12" y1="19.6" x2="12" y2="21.8"/><line x1="5.1" y1="5.1" x2="6.6" y2="6.6"/><line x1="17.4" y1="17.4" x2="18.9" y2="18.9"/><line x1="2.2" y1="12" x2="4.4" y2="12"/><line x1="19.6" y1="12" x2="21.8" y2="12"/><line x1="5.1" y1="18.9" x2="6.6" y2="17.4"/><line x1="17.4" y1="6.6" x2="18.9" y2="5.1"/></svg></span>
+                        <span>Light</span>
+                        <small>Luminous Light</small>
+                      </button>
+                      <button class="prefs-opt" type="button" data-pref-theme="system">
+                        <svg class="prefs-opt-check" width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm-1.1 14.2L6.8 12l1.4-1.4 2.7 2.7 5.2-5.2 1.4 1.4-6.6 6.7z"/></svg>
+                        <span class="prefs-opt-circle" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></span>
+                        <span>System</span>
+                        <small>Match macOS</small>
+                      </button>
                     </div>
                   </div>
-                  <div>
+                </div>
+                <div>
+                  <div class="prefs-sec-head">
                     <div class="prefs-sec-label">Default Player Form Factor</div>
-                    <div class="prefs-box">
-                      <div class="prefs-3grid">
-                        <button class="prefs-opt is-selected" type="button" data-pref-layout="standard">Standard<small>360 × 570</small></button>
-                        <button class="prefs-opt" type="button" data-pref-layout="mini">Mini<small>500 × 140</small></button>
-                        <button class="prefs-opt" type="button" data-pref-layout="compact">Compact<small>260 × 260</small></button>
-                      </div>
+                    <div class="prefs-sec-sub">Choose your primary player layout</div>
+                  </div>
+                  <div class="prefs-box">
+                    <div class="prefs-3grid">
+                      <button class="prefs-opt is-selected" type="button" data-pref-layout="standard">
+                        <span class="prefs-opt-square" aria-hidden="true"><svg width="16" height="18" viewBox="0 0 16 20" fill="currentColor"><rect x="2" y="1" width="12" height="18" rx="3"/></svg></span>
+                        <span>Standard</span>
+                      </button>
+                      <button class="prefs-opt" type="button" data-pref-layout="mini">
+                        <span class="prefs-opt-square" aria-hidden="true"><svg width="18" height="12" viewBox="0 0 20 12" fill="currentColor"><rect x="1" y="2" width="18" height="8" rx="2.5"/></svg></span>
+                        <span>Mini</span>
+                      </button>
+                      <button class="prefs-opt" type="button" data-pref-layout="compact">
+                        <span class="prefs-opt-square" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 18 18" fill="currentColor"><rect x="2" y="2" width="14" height="14" rx="3"/></svg></span>
+                        <span>Compact</span>
+                      </button>
                     </div>
                   </div>
-                  <div>
-                    <div class="prefs-sec-label">Liquid Glass Aesthetics</div>
-                    <div class="prefs-box">
-                      <div class="prefs-row">
+                </div>
+                <div>
+                  <div class="prefs-sec-head"><div class="prefs-sec-label">Liquid Glass Aesthetics</div></div>
+                  <div class="prefs-box">
+                    <div class="prefs-row">
+                      <div class="prefs-row-left">
+                        <span class="prefs-row-icon is-cobalt" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.8a9.2 9.2 0 1 0 0 18.4c1.2 0 2-.9 2-2 0-.5-.2-.9-.5-1.3-.3-.3-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.3c2.5 0 4.2-1.8 4.2-4.2C21.5 6.8 17.2 2.8 12 2.8z"/></svg></span>
                         <div>
                           <div class="prefs-row-title">Dynamic Album Colors</div>
                           <div class="prefs-row-sub">Extract vibrant ambient tinting from active album art</div>
                         </div>
-                        <button class="ios-switch is-on" type="button" data-toggle-switch aria-pressed="true" aria-label="Dynamic Album Colors"></button>
                       </div>
-                      <div class="prefs-row" style="flex-direction: column; align-items: stretch;">
-                        <div style="display:flex;justify-content:space-between;align-items:center;">
-                          <div class="prefs-row-title">Desktop Pinned Opacity</div>
-                          <span class="spec-pill" id="pref-opacity-val">100%</span>
-                        </div>
-                        <input class="prefs-range" type="range" min="20" max="100" value="100" id="pref-opacity-range" aria-label="Desktop Pinned Opacity">
-                      </div>
+                      <button class="ios-switch is-on" type="button" data-toggle-switch aria-pressed="true" aria-label="Dynamic Album Colors"></button>
                     </div>
-                  </div>
-                </div>
-
-                <!-- Shortcuts Tab -->
-                <div class="prefs-pane" data-prefs-pane="shortcuts">
-                  <div>
-                    <div class="prefs-sec-label">Global Shortcut</div>
-                    <div class="prefs-box">
-                      <div class="prefs-row">
+                    <div class="prefs-row">
+                      <div class="prefs-row-left">
+                        <span class="prefs-row-icon is-teal" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 2.5"><rect x="4" y="4" width="16" height="16" rx="3.5"/></svg></span>
                         <div>
-                          <div class="prefs-row-title">Summon Player Window</div>
-                          <div class="prefs-row-sub">Default: ⌘ + Shift + M (Customizable via Carbon API)</div>
+                          <div class="prefs-row-title">Desktop Pinned Opacity</div>
+                          <div class="prefs-row-sub">Transparency level when player is pinned to wallpaper</div>
                         </div>
-                        <kbd>⌘⇧M</kbd>
+                      </div>
+                      <div class="prefs-slider-inline">
+                        <input class="prefs-range" type="range" min="20" max="100" value="100" id="pref-opacity-range" aria-label="Desktop Pinned Opacity">
+                        <span class="spec-pill" id="pref-opacity-val">100%</span>
                       </div>
                     </div>
                   </div>
-                  <div>
-                    <div class="prefs-sec-label">Media Hotkeys Reference</div>
-                    <div class="prefs-box">
-                      <div class="prefs-row"><span class="prefs-row-title">Play / Pause Toggle</span><span><kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>Space</kbd></span></div>
-                      <div class="prefs-row"><span class="prefs-row-title">Next Track</span><span><kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>→</kbd></span></div>
-                      <div class="prefs-row"><span class="prefs-row-title">Previous Track</span><span><kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>←</kbd></span></div>
-                      <div class="prefs-row"><span class="prefs-row-title">Toggle Lyrics Panel</span><span><kbd>⌘</kbd> <kbd>L</kbd></span></div>
-                      <div class="prefs-row"><span class="prefs-row-title">Open Settings</span><span><kbd>⌘</kbd> <kbd>,</kbd></span></div>
-                    </div>
-                  </div>
                 </div>
+              </div>
 
-                <!-- About Tab -->
-                <div class="prefs-pane" data-prefs-pane="about">
-                  <div class="prefs-box" style="text-align:center; padding: 24px 18px;">
-                    <img src="assets/images/musi-appicon.png" alt="Musi icon" width="56" height="56" style="margin: 0 auto 10px; border-radius: 14px;">
-                    <div style="font-size: 20px; font-weight: 700;">Musi</div>
-                    <div style="font-size: 12px; font-weight: 500; opacity: 0.65; margin: 4px 0 10px; font-variant-numeric: tabular-nums;">Version 1.4.0 · macOS 15.5+</div>
-                    <div style="font-size: 12.5px; opacity: 0.78; max-width: 340px; margin: 0 auto;">Native macOS Liquid Glass Menu Bar Companion for Apple Music &amp; Spotify.</div>
+              <!-- Shortcuts Tab -->
+              <div class="prefs-pane" data-prefs-pane="shortcuts">
+                <div>
+                  <div class="prefs-sec-head">
+                    <div class="prefs-sec-label">Global Shortcut</div>
+                    <div class="prefs-sec-sub">Summon Musi instantly from any desktop or app</div>
                   </div>
                   <div class="prefs-box">
                     <div class="prefs-row">
-                      <div><div class="prefs-row-title">Created by</div><div class="prefs-row-sub">Mythreyen Sakthivel</div></div>
-                      <a class="spec-pill" href="https://github.com/mythreyen" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                      <div class="prefs-row-left">
+                        <span class="prefs-row-icon is-cobalt" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6a2.5 2.5 0 0 0-2.5 2.5v7A2.5 2.5 0 0 0 4 18h16a2.5 2.5 0 0 0 2.5-2.5v-7A2.5 2.5 0 0 0 20 6H4z"/></svg></span>
+                        <div>
+                          <div class="prefs-row-title">Summon Player Window</div>
+                          <div class="prefs-row-sub">Default: ⌘ + Shift + M</div>
+                        </div>
+                      </div>
+                      <button class="prefs-hotkey-btn" type="button" id="pref-hotkey-btn" title="Click to customize shortcut">⌘⇧M</button>
+                    </div>
+                  </div>
+                </div>
+                <div>
+                  <div class="prefs-sec-head"><div class="prefs-sec-label">Player Trackpad Gestures</div></div>
+                  <div class="prefs-box">
+                    <div class="prefs-row">
+                      <div class="prefs-row-left">
+                        <span class="prefs-row-icon is-amber" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><polyline points="8 9 5 12 8 15"/><polyline points="16 9 19 12 16 15"/></svg></span>
+                        <div>
+                          <div class="prefs-row-title">Swipe on Player Artwork</div>
+                          <div class="prefs-row-sub">Swipe left or right across the album art to skip or replay tracks.</div>
+                        </div>
+                      </div>
                     </div>
                     <div class="prefs-row">
-                      <div><div class="prefs-row-title">Open Source License</div><div class="prefs-row-sub">GNU GPLv3 · mythreyen/musi</div></div>
-                      <a class="spec-pill" href="https://github.com/mythreyen/musi" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+                      <div class="prefs-row-left">
+                        <span class="prefs-row-icon is-amber" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M11 5.3L6.2 9H3a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h3.2L11 18.7V5.3z" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></span>
+                        <div>
+                          <div class="prefs-row-title">Vertical Scroll on Player</div>
+                          <div class="prefs-row-sub">Scroll two fingers up or down anywhere on the player to adjust volume.</div>
+                        </div>
+                      </div>
                     </div>
+                  </div>
+                </div>
+                <div>
+                  <div class="prefs-sec-head"><div class="prefs-sec-label">Media Hotkeys Reference</div></div>
+                  <div class="prefs-box">
+                    <div class="prefs-row"><span class="prefs-row-title">Play / Pause Toggle</span><span><kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>Space</kbd></span></div>
+                    <div class="prefs-row"><span class="prefs-row-title">Next Track</span><span><kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>→</kbd></span></div>
+                    <div class="prefs-row"><span class="prefs-row-title">Previous Track</span><span><kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>←</kbd></span></div>
+                    <div class="prefs-row"><span class="prefs-row-title">Open Settings</span><span><kbd>⌘</kbd> <kbd>,</kbd></span></div>
+                    <div class="prefs-row"><span class="prefs-row-title">Toggle Lyrics Panel</span><span><kbd>⌘</kbd> <kbd>L</kbd></span></div>
                   </div>
                 </div>
               </div>
 
-              <div class="prefs-footer">
-                <span style="display:inline-flex;align-items:center;gap:6px;"><i style="width:7px;height:7px;border-radius:50%;background:#22c55e;display:inline-block;"></i><span id="prefs-status-text">Playing on Apple Music</span></span>
-                <span>Musi v1.4.0</span>
+              <!-- About Tab -->
+              <div class="prefs-pane" data-prefs-pane="about">
+                <div style="text-align:center; padding: 14px 12px 6px;">
+                  <img src="assets/images/musi-appicon.png" alt="Musi icon" width="72" height="72" style="margin: 0 auto 10px; border-radius: 16px; box-shadow: 0 12px 28px rgba(45, 78, 199, 0.25);">
+                  <div style="font-size: 24px; font-weight: 700; letter-spacing: -0.02em;">Musi</div>
+                  <div style="font-size: 12px; font-weight: 500; opacity: 0.65; margin: 4px 0 8px; font-variant-numeric: tabular-nums;">Version 1.0 (Build 1)</div>
+                  <div style="font-size: 12.5px; opacity: 0.72; max-width: 360px; margin: 0 auto;">Native macOS Liquid Glass Menu Bar Companion for Apple Music &amp; Spotify.</div>
+                </div>
+                <div>
+                  <div class="prefs-sec-head"><div class="prefs-sec-label">Credits &amp; Repository</div></div>
+                  <div class="prefs-box">
+                    <div class="prefs-row">
+                      <div><div class="prefs-row-sub">Created by</div><div class="prefs-row-title">Mythreyen Sakthivel</div></div>
+                      <a class="spec-pill" href="https://github.com/mythreyen" target="_blank" rel="noopener noreferrer">GitHub Profile</a>
+                    </div>
+                    <div class="prefs-row">
+                      <div><div class="prefs-row-sub">Open Source</div><div class="prefs-row-title">mythreyen/musi</div></div>
+                      <a class="spec-pill" href="https://github.com/mythreyen/musi" target="_blank" rel="noopener noreferrer">View Repo ↗</a>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div>
-            <span class="section-kicker">Dual-Polarity Preferences</span>
-            <h2 class="section-title">Obsidian Dark, Luminous Light, or Match macOS.</h2>
-            <p class="section-desc">
-              Try clicking through the interactive Settings window right here. Every preference — from audio provider and form factor to pinned opacity and transport visibility — lives cleanly in local <code>UserDefaults</code>.
-            </p>
-            <div class="feature-bullets">
-              <div class="feature-bullet">
-                <div class="bullet-icon" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/></svg>
-                </div>
-                <div>
-                  <h3 class="bullet-title">Auto Detect Audio Source</h3>
-                  <p class="bullet-copy">Automatically switches between Apple Music and Spotify based on whichever player is running or playing, or lock to one provider.</p>
-                </div>
-              </div>
-              <div class="feature-bullet">
-                <div class="bullet-icon" aria-hidden="true">
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>
-                </div>
-                <div>
-                  <h3 class="bullet-title">Live Sync With Hero Preview</h3>
-                  <p class="bullet-copy">Toggle <strong>Show Playback Controls</strong>, switch <strong>Apple Music / Spotify</strong>, or change <strong>Default Form Factor</strong> inside Settings to watch the hero player update.</p>
-                </div>
-              </div>
+            <div class="prefs-footer">
+              <span style="display:inline-flex;align-items:center;gap:6px;"><i id="prefs-status-dot" style="width:7px;height:7px;border-radius:50%;background:#16a34a;display:inline-block;"></i><span id="prefs-status-text">Playing on Apple Music</span></span>
+              <span>Musi v1.0</span>
             </div>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Section 5: Tactile Controls, Shortcuts & Architecture -->
-    <section class="section" id="controls">
-      <div class="container">
-        <div class="section-header is-centered">
-          <span class="section-kicker">Crafted for macOS</span>
-          <h2 class="section-title">Fast by keyboard. Effortless by trackpad.</h2>
-          <p class="section-desc">
-            Zero Electron runtime, zero background keyloggers — built directly on SwiftUI, AppKit floating panels, Carbon global hotkeys, and Force Touch haptics.
+        <div class="reveal">
+          <span class="mono-tag" style="color:var(--cobalt);">[ 03 · DUAL-POLARITY PREFERENCES ]</span>
+          <h2 class="cb-h2-light">DARK, LIGHT,<br>OR SYSTEM.</h2>
+          <p class="cb-lead">
+            Stored cleanly in local <code>UserDefaults</code>. Click any section index below to inspect the live Settings window.
           </p>
-        </div>
 
-        <div class="bento-grid">
-          <article class="bento-card">
-            <div>
-              <h3 class="bento-card-title">Carbon Global Shortcuts</h3>
-              <p class="bento-card-desc">Isolated Carbon hotkey registration — zero global keylogging and zero Accessibility permission required for global shortcuts.</p>
-            </div>
-            <div class="shortcut-list">
-              <div class="shortcut-row" data-kbd-trigger="summon">
-                <span>Summon / Hide Player (Customizable)</span>
-                <span class="key-group"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>M</kbd></span>
-              </div>
-              <div class="shortcut-row" data-kbd-trigger="play">
-                <span>Play / Pause Playback</span>
-                <span class="key-group"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>Space</kbd></span>
-              </div>
-              <div class="shortcut-row" data-kbd-trigger="next">
-                <span>Next Track / Previous Track</span>
-                <span class="key-group"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>→</kbd><kbd>←</kbd></span>
-              </div>
-              <div class="shortcut-row" data-kbd-trigger="lyrics">
-                <span>Toggle Lyrics · Open Settings</span>
-                <span class="key-group"><kbd>⌘</kbd><kbd>L</kbd> <kbd>⌘</kbd><kbd>,</kbd></span>
-              </div>
-            </div>
-          </article>
-
-          <article class="bento-card">
-            <div>
-              <h3 class="bento-card-title">Trackpad Gestures &amp; Haptics</h3>
-              <p class="bento-card-desc">Natural two-finger gestures right over the player window, paired with macOS <code>NSHapticFeedbackManager</code> clicks.</p>
-            </div>
-            <div class="gesture-pad">
-              <div class="gesture-demo-row">
-                <div>
-                  <div style="font-size:13.5px;font-weight:600;">Horizontal Swipe on Album Art</div>
-                  <div style="font-size:12px;color:var(--ink-secondary);">Two-finger swipe left or right to skip or replay tracks</div>
-                </div>
-                <span class="spec-pill">Swipe ← →</span>
-              </div>
-              <div class="gesture-demo-row">
-                <div>
-                  <div style="font-size:13.5px;font-weight:600;">Vertical Scroll Anywhere</div>
-                  <div style="font-size:12px;color:var(--ink-secondary);">Adjusts player volume with HUD + haptic ticks at 0% &amp; 100%</div>
-                </div>
-                <span class="spec-pill">Scroll ↑ ↓</span>
-              </div>
-              <div class="gesture-demo-row">
-                <div>
-                  <div style="font-size:13.5px;font-weight:600;">Single Click Artwork · Sleep Timer</div>
-                  <div style="font-size:12px;color:var(--ink-secondary);">Click cover art to play/pause, or cycle 15m → 30m → 60m sleep timer</div>
-                </div>
-                <span class="spec-pill">15 / 30 / 60m</span>
-              </div>
-            </div>
-          </article>
-
-          <article class="bento-card">
-            <div>
-              <h3 class="bento-card-title">Desktop Pinning Across Spaces</h3>
-              <p class="bento-card-desc">Pin the player or lyrics window independently so it stays visible over full-screen apps and across macOS Spaces, with customizable opacity (20%–100%) and position locks.</p>
-            </div>
-            <div class="stat-grid">
-              <div class="stat-tile">
-                <div class="stat-num">20–100%</div>
-                <div class="stat-label">Adjustable pinned opacity</div>
-              </div>
-              <div class="stat-tile">
-                <div class="stat-num">All Spaces</div>
-                <div class="stat-label">Floats above full-screen windows</div>
-              </div>
-            </div>
-          </article>
-
-          <article class="bento-card">
-            <div>
-              <h3 class="bento-card-title">Native &amp; Battery-Conscious</h3>
-              <p class="bento-card-desc">Built natively with SwiftUI &amp; AppKit. Scrubber timers automatically pause when panels hide or playback stops — eliminating idle CPU wakeups.</p>
-            </div>
-            <div class="stat-grid">
-              <div class="stat-tile">
-                <div class="stat-num">1.14 MB</div>
-                <div class="stat-label">Compressed release app bundle</div>
-              </div>
-              <div class="stat-tile">
-                <div class="stat-num">macOS 15.5+</div>
-                <div class="stat-label">Apple Silicon &amp; Intel Universal</div>
-              </div>
-            </div>
-          </article>
+          <div class="cb-agenda-tabs">
+            <button class="cb-agenda-tab-row" type="button" data-agenda-tab="general">
+              <span class="cb-agenda-tab-row__name">01 · GENERAL</span>
+              <span class="cb-agenda-tab-row__sub">[ AUDIO &amp; WINDOW ]</span>
+            </button>
+            <button class="cb-agenda-tab-row" type="button" data-agenda-tab="appearance">
+              <span class="cb-agenda-tab-row__name">02 · APPEARANCE</span>
+              <span class="cb-agenda-tab-row__sub">[ THEME &amp; OPACITY ]</span>
+            </button>
+            <button class="cb-agenda-tab-row" type="button" data-agenda-tab="shortcuts">
+              <span class="cb-agenda-tab-row__name">03 · SHORTCUTS</span>
+              <span class="cb-agenda-tab-row__sub">[ HOTKEYS &amp; GESTURES ]</span>
+            </button>
+            <button class="cb-agenda-tab-row" type="button" data-agenda-tab="about">
+              <span class="cb-agenda-tab-row__name">04 · ABOUT</span>
+              <span class="cb-agenda-tab-row__sub">[ VERSION &amp; CREDITS ]</span>
+            </button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Section 6: Zero Telemetry Privacy -->
-    <section class="section" id="privacy">
-      <div class="container">
-        <div class="privacy-panel">
+    <!-- 6. Architectural Dotted-Grid Controls, Trackpad & Privacy -->
+    <section class="cb-controls" id="controls">
+      <div class="cb-dot-band">
+        <div class="cb-dotrun" aria-hidden="true">
+          <div class="cb-dotrun__track">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+        </div>
+        <div class="cb-dot-band__title">
+          <span class="mono-tag" style="color:#93aee8;">[ 04 · MACOS ARCHITECTURE ]</span>
+          <h2 class="cb-h2-dark" style="font-size:clamp(32px, 3.8vw, 56px);">KEYBOARD FAST.<br>TRACKPAD SMOOTH.</h2>
+        </div>
+      </div>
+
+      <div class="cb-controls__grid">
+        <article class="cb-grid-box span-7 reveal">
           <div>
-            <span class="section-kicker">Zero Telemetry · Open Source</span>
-            <h2 class="section-title">No accounts. No analytics. No phone-home.</h2>
-            <p class="section-desc">
-              Musi runs entirely on your Mac using local AppleScript automation and local <code>UserDefaults</code>. The single external request happens only when you enable lyrics — sending track name, artist, and duration to open-source LRCLIB.
-            </p>
-            <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;">
-              <a class="btn btn-sm btn-glass" href="privacy.html">Read Privacy Policy</a>
-              <a class="btn btn-sm btn-glass" href="https://github.com/mythreyen/musi/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GNU GPLv3 License ↗</a>
+            <span class="mono-tag" style="color:#93aee8;">[ CARBON API · NO KEYLOGGING ]</span>
+            <h3 class="cb-grid-box__title">Global Shortcuts</h3>
+            <p class="cb-grid-box__desc">Click any shortcut row to trigger the action live inside the hero player.</p>
+          </div>
+          <div class="shortcut-list">
+            <button class="shortcut-row" type="button" data-kbd-trigger="summon">
+              <span>Toggle Player Window</span>
+              <span class="key-group"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>M</kbd></span>
+            </button>
+            <button class="shortcut-row" type="button" data-kbd-trigger="play">
+              <span>Play / Pause Playback</span>
+              <span class="key-group"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>Space</kbd></span>
+            </button>
+            <button class="shortcut-row" type="button" data-kbd-trigger="next">
+              <span>Next / Previous Track</span>
+              <span class="key-group"><kbd>⌘</kbd><kbd>⇧</kbd><kbd>→</kbd><kbd>←</kbd></span>
+            </button>
+            <button class="shortcut-row" type="button" data-kbd-trigger="lyrics">
+              <span>Toggle Lyrics Panel</span>
+              <span class="key-group"><kbd>⌘</kbd><kbd>L</kbd></span>
+            </button>
+            <button class="shortcut-row" type="button" data-kbd-trigger="settings">
+              <span>Open Settings Window</span>
+              <span class="key-group"><kbd>⌘</kbd><kbd>,</kbd></span>
+            </button>
+          </div>
+        </article>
+
+        <article class="cb-grid-box span-5 reveal">
+          <div>
+            <span class="mono-tag" style="color:#93aee8;">[ FORCE TOUCH HAPTICS ]</span>
+            <h3 class="cb-grid-box__title">Trackpad Gestures</h3>
+            <p class="cb-grid-box__desc">Drag horizontally inside the pad below to skip tracks, or vertically for volume.</p>
+          </div>
+          <div class="trackpad-surface" id="interactive-trackpad" aria-label="Interactive trackpad gesture demo">
+            <div class="trackpad-readout" id="trackpad-readout">
+              <span id="trackpad-gesture-msg">DRAG ← → OR ↑ ↓</span>
+              <span class="spec-pill" id="trackpad-gesture-pill">Vol 72%</span>
+            </div>
+            <div class="gesture-demo-row">
+              <div>
+                <div style="font-size:12.5px;font-weight:700;text-transform:uppercase;">Horizontal Swipe</div>
+                <div style="font-size:11.5px;opacity:0.65;">Next or previous track across album art</div>
+              </div>
+              <span class="spec-pill">Swipe ← →</span>
+            </div>
+            <div class="gesture-demo-row">
+              <div>
+                <div style="font-size:12.5px;font-weight:700;text-transform:uppercase;">Vertical Scroll</div>
+                <div style="font-size:11.5px;opacity:0.65;">Adjusts volume with 0% / 100% edge clicks</div>
+              </div>
+              <span class="spec-pill">Scroll ↑ ↓</span>
+            </div>
+            <div class="gesture-demo-row">
+              <div>
+                <div style="font-size:12.5px;font-weight:700;text-transform:uppercase;">Click · Sleep Timer</div>
+                <div style="font-size:11.5px;opacity:0.65;">Play/pause or cycle 15m → 30m → 60m</div>
+              </div>
+              <span class="spec-pill">15 / 30 / 60m</span>
             </div>
           </div>
+        </article>
 
-          <ul class="privacy-checklist">
-            <li><span class="check-badge" aria-hidden="true">✓</span> Zero personal data collected</li>
-            <li><span class="check-badge" aria-hidden="true">✓</span> Zero analytics or crash SDKs</li>
-            <li><span class="check-badge" aria-hidden="true">✓</span> No user accounts required</li>
-            <li><span class="check-badge" aria-hidden="true">✓</span> No listening history stored</li>
-            <li><span class="check-badge" aria-hidden="true">✓</span> No automatic update pings</li>
-            <li><span class="check-badge" aria-hidden="true">✓</span> Fully auditable Swift source</li>
+        <article class="cb-grid-box span-4 reveal">
+          <span class="mono-tag" style="color:#93aee8;">[ APP BUNDLE ]</span>
+          <div class="cb-stat-val">1.14<span> MB</span></div>
+          <p class="cb-grid-box__desc">Universal SwiftUI &amp; AppKit binary for macOS 15.5+. Scrubber timers pause when idle.</p>
+        </article>
+
+        <article class="cb-grid-box span-4 reveal">
+          <span class="mono-tag" style="color:#93aee8;">[ DESKTOP PINNING ]</span>
+          <div class="cb-stat-val">20–100<span>%</span></div>
+          <p class="cb-grid-box__desc">Float independently over full-screen Spaces with customizable opacity and locked coordinates.</p>
+        </article>
+
+        <article class="cb-grid-box span-4 reveal" id="privacy">
+          <span class="mono-tag" style="color:#93aee8;">[ OPEN SOURCE · GPLV3 ]</span>
+          <div class="cb-stat-val">0<span> TRACKERS</span></div>
+          <ul class="privacy-checklist-compact">
+            <li><span class="check-badge" aria-hidden="true">✓</span> Zero accounts, cookies, or analytics</li>
+            <li><span class="check-badge" aria-hidden="true">✓</span> Local AppleScript &amp; UserDefaults</li>
+            <li><span class="check-badge" aria-hidden="true">✓</span> Lyrics-only lookup via open LRCLIB</li>
           </ul>
-        </div>
+          <div class="mono-tag" style="margin-top:auto;display:flex;gap:14px;color:#dce4ff;">
+            <a href="privacy.html" style="text-decoration:underline;text-underline-offset:4px;">Privacy Policy</a>
+            <a href="https://github.com/mythreyen/musi/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;text-underline-offset:4px;">GNU GPLv3 ↗</a>
+          </div>
+        </article>
       </div>
     </section>
 
-    <!-- Section 7: Download & Build from Source -->
-    <section class="section" id="download">
-      <div class="container">
-        <div class="download-card">
-          <div>
-            <span class="section-kicker">Release v1.4.0</span>
-            <h2 class="section-title">Ready for your menu bar.</h2>
-            <p class="section-desc">
-              v1.4.0 introduces Golden Gate Liquid Glass buttons, proximity hover unhiding, smooth panel resize guards, and standalone lyrics resizing. Requires macOS 15.5 or later with Apple Music or Spotify.
-            </p>
-            <div style="margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;">
-              <a class="btn btn-lg btn-primary" href="https://github.com/mythreyen/musi/releases/download/v1.4.0/Musi.app.zip">
-                <span>Download Musi v1.4.0 (.zip)</span>
-              </a>
-              <a class="btn btn-lg btn-glass" href="https://github.com/mythreyen/musi/releases/tag/v1.4.0" target="_blank" rel="noopener noreferrer">
-                <span>Release Notes</span>
-              </a>
-            </div>
-          </div>
+    <!-- Chromatic Reversed Exit Bridge (Obsidian -> Ivory -> Black Footer) -->
+    <div class="cb-scheme" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+  </main>
 
-          <div>
-            <div style="font-size:12px;font-weight:600;color:var(--ink-secondary);margin-bottom:10px;text-transform:uppercase;letter-spacing:0.08em;">Or build directly from source (Xcode + Swift)</div>
-            <div class="code-block">
-              <button class="copy-btn" type="button" id="copy-clone-btn">Copy</button>
+  <!-- 7. Architectural Download & Source Footer -->
+  <footer class="cb-foot" id="download">
+    <div class="cb-foot__top">
+      <div class="cb-foot__brand-pane reveal">
+        <span class="mono-tag" style="color:#93aee8;">[ RELEASE V1.4.0 · READY FOR YOUR MENU BAR ]</span>
+        <h2 class="cb-foot__huge-word">MUSI</h2>
+        <p style="margin:0;color:rgba(245,244,236,0.68);font-size:14.5px;max-width:440px;">
+          Requires macOS 15.5 or later with Apple Music or Spotify. Grant macOS Automation permission on first launch.
+        </p>
+      </div>
+
+      <div class="cb-foot__source-pane reveal">
+        <span class="mono-tag" style="color:#93aee8;">[ BUILD FROM SOURCE · XCODE + SWIFT ]</span>
+        <div class="code-block">
+          <button class="copy-btn" type="button" id="copy-clone-btn">Copy</button>
 <pre style="margin:0;overflow-x:auto;max-width:100%;">git clone https://github.com/mythreyen/musi.git
 cd Musi
 open Musi.xcodeproj</pre>
-            </div>
-            <p style="margin:12px 0 0;font-size:12.5px;color:var(--ink-muted);">
-              On first launch, grant macOS Automation permission when prompted so Musi can read track info and control Apple Music or Spotify.
-            </p>
-          </div>
         </div>
+        <span class="mono-tag" style="color:rgba(245,244,236,0.5);">[ OPEN SOURCE · LICENSED UNDER GNU GPLV3 ]</span>
       </div>
-    </section>
-  </main>
+    </div>
 
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-inner">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <img src="assets/images/musi-appicon.png" alt="" width="22" height="22" style="border-radius:6px;">
-          <span>Musi · Built for the Mac community by <a href="https://github.com/mythreyen" target="_blank" rel="noopener noreferrer" style="color:var(--ink-primary);font-weight:600;">Mythreyen Sakthivel</a></span>
-        </div>
-        <div class="footer-links">
-          <a href="https://github.com/mythreyen/musi" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://github.com/mythreyen/musi/releases" target="_blank" rel="noopener noreferrer">Releases</a>
-          <a href="https://github.com/mythreyen/musi/issues" target="_blank" rel="noopener noreferrer">Issues</a>
-          <a href="privacy.html">Privacy Policy</a>
-          <a href="https://github.com/mythreyen/musi/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GNU GPLv3</a>
-        </div>
+    <div class="cb-foot__actions">
+      <a class="cb-action-tile cb-action-tile--cobalt" href="https://github.com/mythreyen/musi/releases/download/v1.4.0/Musi.app.zip">
+        <span class="cb-action-tile__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><circle cx="3" cy="3" r="2"/><circle cx="10" cy="3" r="2"/><circle cx="17" cy="3" r="2"/><circle cx="17" cy="10" r="2"/><circle cx="17" cy="17" r="2"/><circle cx="10" cy="10" r="2"/><circle cx="3" cy="17" r="2"/></svg>
+        </span>
+        <span class="cb-action-tile__text">Download Musi v1.4.0 (.zip)</span>
+      </a>
+      <a class="cb-action-tile" href="https://github.com/mythreyen/musi/releases/tag/v1.4.0" target="_blank" rel="noopener noreferrer">
+        <span class="cb-action-tile__icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor"><circle cx="3" cy="3" r="2"/><circle cx="10" cy="3" r="2"/><circle cx="17" cy="3" r="2"/><circle cx="17" cy="10" r="2"/><circle cx="17" cy="17" r="2"/><circle cx="10" cy="10" r="2"/><circle cx="3" cy="17" r="2"/></svg>
+        </span>
+        <span class="cb-action-tile__text">View Release Notes &amp; Repo</span>
+      </a>
+    </div>
+
+    <div class="cb-foot__bottom">
+      <div class="cb-foot__links">
+        <a href="https://github.com/mythreyen/musi" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://github.com/mythreyen/musi/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://github.com/mythreyen/musi/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="https://github.com/mythreyen/musi/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GNU GPLv3</a>
+      </div>
+
+      <div class="cb-foot__end mono-tag">
+        <span>[ BUILT FOR MACOS 15.5+ BY MYTHREYEN SAKTHIVEL ]</span>
+        <a href="#top" style="color:var(--cobalt-ice);">[ BACK TO TOP ] [ ↑ ]</a>
       </div>
     </div>
   </footer>
