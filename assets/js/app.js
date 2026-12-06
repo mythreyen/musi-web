@@ -907,7 +907,12 @@
       link.setAttribute("href", next.href);
       link.setAttribute("aria-label", next.aria);
       if (numEl) numEl.textContent = next.num;
-      if (lblEl) lblEl.textContent = next.lbl;
+      if (lblEl) {
+        lblEl.textContent = next.lbl;
+        if (window.MUSI_MOTION && window.MUSI_MOTION.scramble) {
+          window.MUSI_MOTION.scramble(lblEl, 220, next.lbl);
+        }
+      }
     }
 
     link.addEventListener("click", function (e) {

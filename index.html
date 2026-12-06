@@ -423,10 +423,10 @@
 
             <div class="cb-hero__center">
               <div class="cb-hero__title-row">
-                <h1 class="cb-display-xl">
-                  MUSIC<br>
-                  CONTROL.<br>
-                  MENU BAR.
+                <h1 class="cb-display-xl" data-hero-reveal data-tilt>
+                  <span class="cb-reveal-line"><span class="tilt-line">MUSIC</span></span>
+                  <span class="cb-reveal-line"><span class="tilt-line">CONTROL.</span></span>
+                  <span class="cb-reveal-line"><span class="tilt-line">MENU BAR.</span></span>
                 </h1>
                 <span class="cb-hero__ver">(V1.4)</span>
               </div>
@@ -465,26 +465,42 @@
     <!-- 2. Bold Monumental Editorial Statement with Inline Graphic Pills -->
     <section class="cb-statement">
       <div class="cb-statement__inner reveal">
-        <div class="cb-statement__type">
-          <div class="cb-statement__row"><span>FLOAT OVER</span></div>
-          <div class="cb-statement__row"><span>EVERY SPACE.</span></div>
+        <div class="cb-statement__type" data-tilt data-titlefx>
+          <div class="cb-statement__row"><span class="fx-phrase">FLOAT OVER</span></div>
+          <div class="cb-statement__row"><span class="fx-phrase">EVERY SPACE.</span></div>
           <div class="cb-statement__row">
-            <span class="inline-chip" aria-hidden="true">
+            <span class="inline-chip" id="stmt-eq-chip" aria-hidden="true">
               <span class="chip-eq-bars"><i></i><i></i><i></i><i></i><i></i></span>
             </span>
-            <span>CONTROL MUSIC</span>
+            <span class="fx-phrase">CONTROL MUSIC</span>
           </div>
           <div class="cb-statement__row">
-            <span>WITHOUT LEAVING WORK.</span>
-            <span class="inline-chip inline-chip--amber" aria-hidden="true">
-              <svg width="24" height="16" viewBox="0 0 24 16" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M1 8s4-6 11-6 11 6 11 6-4 6-11 6S1 8 1 8z"/><circle cx="12" cy="8" r="3" fill="currentColor" stroke="none"/></svg>
+            <span class="fx-phrase">WITHOUT LEAVING WORK.</span>
+            <span class="inline-chip inline-chip--amber" id="stmt-eye-chip" aria-hidden="true">
+              <svg class="stmt-eye-svg" viewBox="0 0 42 22" width="42" height="22">
+                <defs>
+                  <clipPath id="stmt-eye-clip">
+                    <path d="M2 11 C8 2.5, 34 2.5, 40 11 C34 19.5, 8 19.5, 2 11 Z"/>
+                  </clipPath>
+                </defs>
+                <g clip-path="url(#stmt-eye-clip)">
+                  <rect x="0" y="0" width="42" height="22" fill="#f5f4ec"/>
+                  <g id="stmt-eye-pupil">
+                    <circle cx="21" cy="11" r="6.2" fill="#0f1419"/>
+                    <circle cx="23.2" cy="8.8" r="1.7" fill="#ffffff"/>
+                  </g>
+                  <rect id="stmt-eye-lid-top" x="0" y="0" width="42" height="11" fill="#0f1419"/>
+                  <rect id="stmt-eye-lid-bot" x="0" y="11" width="42" height="11" fill="#0f1419"/>
+                </g>
+                <path d="M2 11 C8 2.5, 34 2.5, 40 11 C34 19.5, 8 19.5, 2 11 Z" fill="none" stroke="#0f1419" stroke-width="2.2" stroke-linejoin="round"/>
+              </svg>
             </span>
           </div>
         </div>
 
         <div class="cb-statement__aside">
           <span class="mono-tag" style="color:var(--cobalt);">[ NATIVE SWIFTUI + APPKIT ]</span>
-          <h2 class="cb-statement__side-h">ZERO<br>(BLOAT)</h2>
+          <h2 class="cb-statement__side-h" data-tilt><span class="tilt-line">ZERO</span><span class="tilt-line">(BLOAT)</span></h2>
         </div>
       </div>
     </section>
@@ -508,7 +524,7 @@
       <div class="cb-layouts__head reveal">
         <div>
           <span class="mono-tag" style="color:#93aee8;">[ 01 · THREE NATIVE FORM FACTORS ]</span>
-          <h2 class="cb-h2-dark">ONE PLAYER.<br>ANY SCALE.</h2>
+          <h2 class="cb-h2-dark" data-tilt><span class="tilt-line">ONE PLAYER.</span><span class="tilt-line">ANY SCALE.</span></h2>
         </div>
         <p class="mono-tag" style="margin:0;color:rgba(245,244,236,0.55);max-width:340px;">
           [ SCALED TO SWIFTUI DIMENSIONS · SWITCH INSTANTLY ]
@@ -540,8 +556,8 @@
             <p class="cb-layout-panel__text">
               Full-bleed artwork with layered dark scrims, proximity controls, interactive scrubber, and expandable playlists.
             </p>
-            <button class="cb-layout-panel__action" type="button" data-jump-layout="standard">
-              <span>[ TRY STANDARD IN STAGE ]</span>
+            <button class="cb-layout-panel__action" type="button" data-jump-layout="standard" data-scramble>
+              <span data-scramble-target>[ TRY STANDARD IN STAGE ]</span>
               <span aria-hidden="true">↗</span>
             </button>
           </div>
@@ -568,8 +584,8 @@
             <p class="cb-layout-panel__text">
               Whisper-thin horizontal strip built to float seamlessly above or below any editor window.
             </p>
-            <button class="cb-layout-panel__action" type="button" data-jump-layout="mini">
-              <span>[ TRY MINI IN STAGE ]</span>
+            <button class="cb-layout-panel__action" type="button" data-jump-layout="mini" data-scramble>
+              <span data-scramble-target>[ TRY MINI IN STAGE ]</span>
               <span aria-hidden="true">↗</span>
             </button>
           </div>
@@ -606,8 +622,8 @@
             <p class="cb-layout-panel__text">
               Square cover tile when idle. Hover to reveal transport buttons and utility circles.
             </p>
-            <button class="cb-layout-panel__action" type="button" data-jump-layout="compact">
-              <span>[ TRY COMPACT IN STAGE ]</span>
+            <button class="cb-layout-panel__action" type="button" data-jump-layout="compact" data-scramble>
+              <span data-scramble-target>[ TRY COMPACT IN STAGE ]</span>
               <span aria-hidden="true">↗</span>
             </button>
           </div>
@@ -639,7 +655,7 @@
 
           <div>
             <span class="mono-tag" style="color:var(--cobalt);">[ 02 · LIVE LRC SYNC VIA LRCLIB ]</span>
-            <h2 class="cb-h2-light">SYNCED IN<br>REAL TIME.</h2>
+            <h2 class="cb-h2-light" data-tilt><span class="tilt-line">SYNCED IN</span><span class="tilt-line">REAL TIME.</span></h2>
             <p class="cb-lead">
               Toggle the borderless 280pt lyrics window with <kbd>⌘</kbd> <kbd>L</kbd>. Timestamped lyrics track playback automatically and let you click any verse to seek.
             </p>
@@ -678,21 +694,21 @@
             Built directly on macOS frameworks with zero Electron overhead — keeping every feature focused and instantaneous.<br><br>[ WHAT IS INCLUDED ]
           </p>
 
-          <ul class="cb-roles-list">
-            <li>Standard 360×570</li>
-            <li>Mini 500×140</li>
-            <li>Compact 260×260</li>
-            <li>LRCLIB LRC Sync</li>
-            <li>Apple Music</li>
-            <li>Spotify Control</li>
-            <li>Carbon Hotkeys</li>
-            <li>Trackpad Swipe</li>
-            <li>Sleep Timer</li>
-            <li>Zero Telemetry</li>
+          <ul class="cb-roles-list" data-tilt>
+            <li data-scramble>Standard 360×570</li>
+            <li data-scramble>Mini 500×140</li>
+            <li data-scramble>Compact 260×260</li>
+            <li data-scramble>LRCLIB LRC Sync</li>
+            <li data-scramble>Apple Music</li>
+            <li data-scramble>Spotify Control</li>
+            <li data-scramble>Carbon Hotkeys</li>
+            <li data-scramble>Trackpad Swipe</li>
+            <li data-scramble>Sleep Timer</li>
+            <li data-scramble>Zero Telemetry</li>
           </ul>
 
           <div class="cb-roles-band__right">
-            <h3 class="cb-h2-light" style="font-size:clamp(28px, 3.2vw, 44px);">ALL YOU NEED<br>IS MACOS 15.5+</h3>
+            <h3 class="cb-h2-light" data-tilt style="font-size:clamp(28px, 3.2vw, 44px);"><span class="tilt-line">ALL YOU NEED</span><span class="tilt-line">IS MACOS 15.5+</span></h3>
             <div class="cb-cta-row">
               <a class="cb-pill-btn" href="privacy.html">
                 <span class="cb-pill-btn__dotbox" aria-hidden="true">→</span>
@@ -1029,26 +1045,26 @@
 
         <div class="reveal">
           <span class="mono-tag" style="color:var(--cobalt);">[ 03 · DUAL-POLARITY PREFERENCES ]</span>
-          <h2 class="cb-h2-light">DARK, LIGHT,<br>OR SYSTEM.</h2>
+          <h2 class="cb-h2-light" data-tilt><span class="tilt-line">DARK, LIGHT,</span><span class="tilt-line">OR SYSTEM.</span></h2>
           <p class="cb-lead">
             Stored cleanly in local <code>UserDefaults</code>. Click any section index below to inspect the live Settings window.
           </p>
 
           <div class="cb-agenda-tabs">
             <button class="cb-agenda-tab-row" type="button" data-agenda-tab="general">
-              <span class="cb-agenda-tab-row__name">01 · GENERAL</span>
+              <span class="cb-agenda-tab-row__name" data-scramble>01 · GENERAL</span>
               <span class="cb-agenda-tab-row__sub">[ AUDIO &amp; WINDOW ]</span>
             </button>
             <button class="cb-agenda-tab-row" type="button" data-agenda-tab="appearance">
-              <span class="cb-agenda-tab-row__name">02 · APPEARANCE</span>
+              <span class="cb-agenda-tab-row__name" data-scramble>02 · APPEARANCE</span>
               <span class="cb-agenda-tab-row__sub">[ THEME &amp; OPACITY ]</span>
             </button>
             <button class="cb-agenda-tab-row" type="button" data-agenda-tab="shortcuts">
-              <span class="cb-agenda-tab-row__name">03 · SHORTCUTS</span>
+              <span class="cb-agenda-tab-row__name" data-scramble>03 · SHORTCUTS</span>
               <span class="cb-agenda-tab-row__sub">[ HOTKEYS &amp; GESTURES ]</span>
             </button>
             <button class="cb-agenda-tab-row" type="button" data-agenda-tab="about">
-              <span class="cb-agenda-tab-row__name">04 · ABOUT</span>
+              <span class="cb-agenda-tab-row__name" data-scramble>04 · ABOUT</span>
               <span class="cb-agenda-tab-row__sub">[ VERSION &amp; CREDITS ]</span>
             </button>
           </div>
@@ -1067,7 +1083,7 @@
         </div>
         <div class="cb-dot-band__title">
           <span class="mono-tag" style="color:#93aee8;">[ 04 · MACOS ARCHITECTURE ]</span>
-          <h2 class="cb-h2-dark" style="font-size:clamp(32px, 3.8vw, 56px);">KEYBOARD FAST.<br>TRACKPAD SMOOTH.</h2>
+          <h2 class="cb-h2-dark" data-tilt style="font-size:clamp(32px, 3.8vw, 56px);"><span class="tilt-line">KEYBOARD FAST.</span><span class="tilt-line">TRACKPAD SMOOTH.</span></h2>
         </div>
       </div>
 
@@ -1139,19 +1155,19 @@
 
         <article class="cb-grid-box span-4 reveal">
           <span class="mono-tag" style="color:#93aee8;">[ APP BUNDLE ]</span>
-          <div class="cb-stat-val">1.14<span> MB</span></div>
+          <div class="cb-stat-val"><em data-count="1.14" data-decimals="2">1.14</em><span> MB</span></div>
           <p class="cb-grid-box__desc">Universal SwiftUI &amp; AppKit binary for macOS 15.5+. Scrubber timers pause when idle.</p>
         </article>
 
         <article class="cb-grid-box span-4 reveal">
           <span class="mono-tag" style="color:#93aee8;">[ DESKTOP PINNING ]</span>
-          <div class="cb-stat-val">20–100<span>%</span></div>
+          <div class="cb-stat-val"><em data-count="20">20</em>–<em data-count="100">100</em><span>%</span></div>
           <p class="cb-grid-box__desc">Float independently over full-screen Spaces with customizable opacity and locked coordinates.</p>
         </article>
 
         <article class="cb-grid-box span-4 reveal" id="privacy">
           <span class="mono-tag" style="color:#93aee8;">[ OPEN SOURCE · GPLV3 ]</span>
-          <div class="cb-stat-val">0<span> TRACKERS</span></div>
+          <div class="cb-stat-val"><em data-count="0" data-from="9">0</em><span> TRACKERS</span></div>
           <ul class="privacy-checklist-compact">
             <li><span class="check-badge" aria-hidden="true">✓</span> Zero accounts, cookies, or analytics</li>
             <li><span class="check-badge" aria-hidden="true">✓</span> Local AppleScript &amp; UserDefaults</li>
@@ -1214,21 +1230,22 @@ open Musi.xcodeproj</pre>
 
     <div class="cb-foot__bottom">
       <div class="cb-foot__links">
-        <a href="https://github.com/mythreyen/musi" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://github.com/mythreyen/musi/releases" target="_blank" rel="noopener noreferrer">Releases</a>
-        <a href="https://github.com/mythreyen/musi/issues" target="_blank" rel="noopener noreferrer">Issues</a>
-        <a href="privacy.html">Privacy Policy</a>
-        <a href="https://github.com/mythreyen/musi/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">GNU GPLv3</a>
+        <a href="https://github.com/mythreyen/musi" target="_blank" rel="noopener noreferrer" data-scramble>GitHub</a>
+        <a href="https://github.com/mythreyen/musi/releases" target="_blank" rel="noopener noreferrer" data-scramble>Releases</a>
+        <a href="https://github.com/mythreyen/musi/issues" target="_blank" rel="noopener noreferrer" data-scramble>Issues</a>
+        <a href="privacy.html" data-scramble>Privacy Policy</a>
+        <a href="https://github.com/mythreyen/musi/blob/main/LICENSE" target="_blank" rel="noopener noreferrer" data-scramble>GNU GPLv3</a>
       </div>
 
       <div class="cb-foot__end mono-tag">
         <span>[ BUILT FOR MACOS 15.5+ BY MYTHREYEN SAKTHIVEL ]</span>
-        <a href="#top" style="color:var(--cobalt-ice);">[ BACK TO TOP ] [ ↑ ]</a>
+        <a href="#top" style="color:var(--cobalt-ice);" data-scramble>[ BACK TO TOP ] [ ↑ ]</a>
       </div>
     </div>
   </footer>
 
   <script src="assets/js/reactive-tiles.js"></script>
   <script src="assets/js/app.js"></script>
+  <script src="assets/js/motion.js"></script>
 </body>
 </html>

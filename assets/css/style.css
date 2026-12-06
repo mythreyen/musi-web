@@ -1846,12 +1846,14 @@ img {
   display: flex;
   align-items: center;
   justify-content: center;
+  perspective: 920px;
   background:
     linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
     linear-gradient(180deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
     #0d1017;
   background-size: 32px 32px;
   border-bottom: 1px solid var(--hairline-dark);
+  transition: background-position 0.12s linear;
 }
 
 .mini-card-frame {
@@ -1860,11 +1862,36 @@ img {
   color: #ffffff;
   overflow: hidden;
   box-shadow: 0 22px 46px rgba(0, 0, 0, 0.5), 0 6px 16px rgba(0, 0, 0, 0.3);
-  transition: transform 0.35s var(--ease-spring);
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) scale(var(--sc, 1));
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform 0.42s var(--ease-spring), box-shadow 0.35s ease;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   user-select: none;
+}
+
+.mini-card-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(180px circle at var(--gx, 50%) var(--gy, 40%), rgba(147, 174, 232, 0.28), rgba(59, 91, 219, 0.08) 45%, transparent 72%);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 5;
+  transition: opacity 0.28s ease;
+}
+
+.cb-layout-panel.is-tilting .mini-card-frame {
+  transition: transform 0.07s linear, box-shadow 0.3s ease;
+  box-shadow: 0 30px 58px rgba(0, 0, 0, 0.62), 0 10px 26px rgba(45, 78, 199, 0.24);
+}
+
+.cb-layout-panel:hover .mini-card-frame::before,
+.cb-layout-panel.is-tilting .mini-card-frame::before {
+  opacity: 1;
 }
 
 .mini-card-frame::after {
@@ -1881,7 +1908,9 @@ img {
   z-index: 6;
 }
 
-.cb-layout-panel:hover .mini-card-frame { transform: scale(1.03); }
+.cb-layout-panel:hover .mini-card-frame {
+  --sc: 1.035;
+}
 
 .mini-card-frame.is-std { width: 184px; height: 290px; border-radius: 17px; }
 .mini-card-frame.is-mini { width: 296px; height: 84px; border-radius: 15px; }
@@ -2807,8 +2836,219 @@ img {
   .prefs-3grid { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* ==========================================================================
+   8. Chande Kinetic Motion System (Hero Mask, Velocity Tilt, Eye, Scramble, Cursor)
+   ========================================================================== */
+
+.cb-reveal-line {
+  display: block;
+  overflow: hidden;
+  padding-block: 0.05em;
+  margin-block: -0.05em;
+}
+
+.cb-reveal-line > span {
+  display: block;
+  will-change: transform, opacity;
+  transform: translateY(108%);
+  opacity: 0;
+}
+
+html.is-hero-ready .cb-reveal-line > span,
+html.no-motion .cb-reveal-line > span {
+  animation: cbLineRise 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+html.is-hero-done .cb-reveal-line > span {
+  animation: none;
+  transform: none;
+  opacity: 1;
+}
+
+html.is-hero-ready .cb-reveal-line:nth-child(2) > span { animation-delay: 0.07s; }
+html.is-hero-ready .cb-reveal-line:nth-child(3) > span { animation-delay: 0.14s; }
+
+@keyframes cbLineRise {
+  from {
+    transform: translateY(108%);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0%);
+    opacity: 1;
+  }
+}
+
+.tilt-line {
+  display: block;
+  transform-origin: 8% 50%;
+  will-change: transform;
+}
+
+[data-tilt] > .cb-statement__row {
+  transform-origin: 6% 50%;
+  will-change: transform;
+}
+
+/* Scroll-linked progressive ink sweep on editorial statement phrases */
+[data-titlefx].is-fx-mounted .fx-phrase {
+  --fx: 0;
+  background-image: linear-gradient(
+    90deg,
+    var(--ink) calc(var(--fx) * 116% - 16%),
+    rgba(15, 20, 25, 0.24) calc(var(--fx) * 116%)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Statement animated chips (Eye & EQ) */
+#stmt-eye-chip {
+  padding: 0 14px;
+  cursor: pointer;
+}
+
+.stmt-eye-svg {
+  display: block;
+  overflow: visible;
+}
+
+.chip-eq-bars i {
+  transition: transform 0.09s linear;
+}
+
+.cb-scheme > i {
+  transform-origin: center left;
+  will-change: transform;
+}
+
+/* Concentric orbital ring scroll rotation */
+.cb-ring {
+  transform: rotate(var(--ring-rot, 0deg)) scale(var(--ring-scale, 1));
+  will-change: transform;
+}
+
+.cb-ring:hover {
+  --ring-scale: 1.05;
+  border-color: var(--cobalt-bright);
+}
+
+.cb-ring__inner {
+  transform: rotate(calc(var(--ring-rot, 0deg) * -1));
+  will-change: transform;
+}
+
+/* Decode Scramble Links & Kinetic Underlines */
+[data-scramble] {
+  position: relative;
+}
+
+.cb-layout-panel__action:hover span[aria-hidden="true"] {
+  transform: translate(3px, -3px);
+}
+
+.cb-layout-panel__action span[aria-hidden="true"] {
+  display: inline-block;
+  transition: transform 0.24s var(--ease-spring);
+}
+
+.cb-action-tile:hover .cb-action-tile__icon {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+.cb-action-tile__icon {
+  transition: transform 0.32s var(--ease-spring);
+}
+
+.cb-stat-val em {
+  font-style: normal;
+}
+
+/* Magnetic Kinetic Cobalt Cursor Follower (Desktop pointer: fine) */
+.cb-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  margin-top: -9px;
+  border-radius: 50%;
+  border: 1.5px solid var(--cobalt-bright);
+  background: rgba(59, 91, 219, 0.14);
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transform: translate3d(-100px, -100px, 0) scale(1);
+  transition:
+    width 0.24s var(--ease-spring),
+    height 0.24s var(--ease-spring),
+    margin 0.24s var(--ease-spring),
+    border-radius 0.24s ease,
+    border-color 0.22s ease,
+    background-color 0.22s ease,
+    opacity 0.22s ease;
+  will-change: transform;
+}
+
+.cb-cursor::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4px;
+  height: 4px;
+  margin: -2px 0 0 -2px;
+  border-radius: 50%;
+  background: var(--cobalt-bright);
+  transition: transform 0.2s var(--ease-spring), opacity 0.2s ease;
+}
+
+.cb-cursor.is-visible {
+  opacity: 1;
+}
+
+.cb-cursor.is-interactive {
+  width: 40px;
+  height: 40px;
+  margin-left: -20px;
+  margin-top: -20px;
+  background: rgba(59, 91, 219, 0.08);
+  border-color: var(--cobalt-bright);
+}
+
+.cb-cursor.is-interactive::after {
+  transform: scale(0.5);
+  opacity: 0.45;
+}
+
+.cb-cursor.is-tile {
+  width: 26px;
+  height: 26px;
+  margin-left: -13px;
+  margin-top: -13px;
+  border-radius: 5px;
+  border-color: #93aee8;
+  background: rgba(59, 91, 219, 0.22);
+}
+
+.cb-cursor.is-dim {
+  opacity: 0.2;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .cb-cursor {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; }
+  .cb-reveal-line > span { transform: none; opacity: 1; animation: none !important; }
+  .cb-cursor { display: none !important; }
+  .cb-ring, .cb-ring__inner { transform: none !important; }
+  [data-titlefx].is-fx-mounted .fx-phrase { color: var(--ink) !important; background: none !important; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
