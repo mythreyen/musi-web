@@ -4,30 +4,34 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Musi v1.4.0 — Advertising Poster</title>
-  <meta name="description" content="Minimal Swiss architectural advertising poster for Musi v1.4.0 on macOS.">
+  <meta name="description" content="Minimal Swiss architectural advertising poster for Musi v1.4.0 on macOS (Landscape & Portrait).">
   <link rel="icon" type="image/png" href="assets/images/favicon-64.png">
   <link rel="stylesheet" href="assets/fonts/inter.css">
   <link rel="stylesheet" href="assets/css/poster.css">
+  <style id="poster-print-page-style">@page { size: 1680px 1200px; margin: 0; }</style>
 </head>
 <body>
   <div class="poster-toolbar">
     <div class="poster-toolbar__left">
       <a class="pt-btn" href="index.html">← Back to Website</a>
-      <span class="pt-meta">[ POSTER · 1200×1680 ISO 5:7 · PRINT READY ]</span>
+      <span class="pt-meta" id="poster-meta-spec">[ POSTER · 1680×1200 ISO 7:5 · PRINT READY ]</span>
     </div>
     <div class="poster-toolbar__right">
+      <button class="pt-btn pt-btn--cobalt" type="button" data-poster-format="landscape">Landscape 7:5</button>
+      <button class="pt-btn" type="button" data-poster-format="portrait">Portrait 5:7</button>
+      <span class="pt-sep" aria-hidden="true">|</span>
       <button class="pt-btn pt-btn--cobalt" type="button" data-poster-track="nitrous">Don Toliver</button>
       <button class="pt-btn" type="button" data-poster-track="gnx">Kendrick</button>
       <button class="pt-btn" type="button" data-poster-track="music">Playboi Carti</button>
-      <a class="pt-btn" href="assets/images/musi-poster-v1.4.png" download="musi-poster-v1.4.png">Download PNG (2400×3360)</a>
+      <a class="pt-btn" id="poster-download-btn" href="assets/images/musi-poster-landscape-v1.4.png" download="musi-poster-landscape-v1.4.png">Download PNG (3360×2400)</a>
       <button class="pt-btn" type="button" id="poster-print-btn">Print / PDF</button>
     </div>
   </div>
 
   <main class="poster-viewport">
     <div class="poster-scale-stage" id="poster-scale-stage">
-      <div class="poster-scale-box" id="poster-scale-box">
-        <article class="poster-sheet" aria-label="Musi for macOS Advertising Poster">
+      <div class="poster-scale-box is-landscape" id="poster-scale-box">
+        <article class="poster-sheet is-landscape" id="poster-sheet" aria-label="Musi for macOS Advertising Poster">
           <!-- Band 1: Clean Ivory Editorial Header -->
           <header class="p-head">
             <div class="p-eyebrow p-mono">
@@ -35,7 +39,7 @@
                 <img src="assets/images/musi-appicon.png" alt="Musi icon" width="26" height="26">
                 <span><i class="p-live-dot" aria-hidden="true"></i> &nbsp;RELEASE V1.4.0 · MACOS 15.5+</span>
               </span>
-              <span style="color:var(--p-ink-sec);">NATIVE SWIFTUI + APPKIT</span>
+              <span class="p-eyebrow__stack" style="color:var(--p-ink-sec);">NATIVE SWIFTUI + APPKIT</span>
               <span style="color:var(--p-cobalt);">APPLE MUSIC · SPOTIFY</span>
             </div>
 
@@ -164,7 +168,10 @@
 
           <!-- Band 5: Minimal Typographic Colophon Footer (Zero web buttons) -->
           <footer class="p-colophon">
-            <h2 class="p-colophon__wordmark">MUSI</h2>
+            <div class="p-colophon__brand">
+              <h2 class="p-colophon__wordmark">MUSI</h2>
+              <span class="p-colophon__tag p-mono">NATIVE SWIFTUI + APPKIT</span>
+            </div>
             <div class="p-colophon__specs">
               <div>
                 <div class="p-spec-item__k">Size</div>

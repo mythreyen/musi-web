@@ -12,22 +12,34 @@
       glowA: "rgba(59, 91, 219, 0.09)",
       glowB: "rgba(15, 23, 42, 0.05)",
       lyrics: [
+        { t: 10.2, text: "Yeah, roll the doors up slow" },
         { t: 13.5, text: "I just wanna hit the hangar" },
         { t: 15.3, text: "She just wanna shop Topanga" },
         { t: 17.1, text: "She keep on twistin' fingers" },
         { t: 18.9, text: "I keep on kickin' bangers" },
         { t: 20.2, text: "I never talk to strangers" },
-        { t: 26.8, text: "She just wanna party, wanna party with the boys" },
-        { t: 30.3, text: "She just wanna party, wanna party with the boys" },
-        { t: 33.8, text: "She just wanna party, wanna party with the boys" },
+        { t: 23.4, text: "Windows up, city lights faded" },
+        { t: 26.8, text: "She wanna party with the boys (Yeah)" },
+        { t: 30.3, text: "She just wanna party, wanna party (Bae)" },
+        { t: 33.8, text: "Run it back again with the boys (Uh-huh)" },
         { t: 36.9, text: "She just wanna party, wanna party with the boys" },
         { t: 40.7, text: "I just wanna hit the hangar" },
         { t: 42.4, text: "She just wanna shop Topanga" },
-        { t: 43.9, text: "Ease up wit' it, freeze up wit' it" },
+        { t: 44.1, text: "Ease up wit' it, freeze up wit' it" },
         { t: 47.3, text: "She hopin' that I'ma save her" },
         { t: 49.1, text: "K. Dot, I'm not a savior" },
+        { t: 54.0, text: "Two blicks in the Rolls Royce truck" },
+        { t: 57.5, text: "Big round, we turnin' it up" },
+        { t: 60.8, text: "Oh my, you wanna play rough?" },
+        { t: 62.6, text: "I step clean, double-dutch" },
         { t: 64.3, text: "You wanna have fun with the guys?" },
-        { t: 66.2, text: "Oh, you wanna have fun with us?" }
+        { t: 66.2, text: "Oh, you wanna have fun with us?" },
+        { t: 74.0, text: "She just wanna party with the boys" },
+        { t: 82.0, text: "We be goin' all night and we don't stop" },
+        { t: 92.0, text: "Put your hands up high to the spotlight" },
+        { t: 104.0, text: "Windows all tinted while the bass drop low" },
+        { t: 118.0, text: "Midnight chrome underneath the glow" },
+        { t: 134.0, text: "She just wanna party, wanna party with the boys" }
       ]
     },
     {
@@ -40,19 +52,28 @@
       glowA: "rgba(15, 23, 42, 0.08)",
       glowB: "rgba(59, 91, 219, 0.06)",
       lyrics: [
+        { t: 9.0, text: "If this world were mine" },
         { t: 12.4, text: "Hey, Roman numeral seven, bae, drop it like it's hot" },
         { t: 16.0, text: "If this world was mine, I'd take your dreams and make 'em multiply" },
-        { t: 19.3, text: "If this world was mine, I'd take your enemies in front of God" },
-        { t: 22.7, text: "Introduce 'em to that light, hit them strictly with that fire" },
+        { t: 19.3, text: "I'd take all your worries in front of the light" },
+        { t: 22.7, text: "Introduce 'em to that flame, hit them strictly with that vibe" },
+        { t: 29.0, text: "Fah, fah, fah, fah, fah — catch the rhythm in the dark" },
+        { t: 36.0, text: "She a star, she don't need nobody tellin' her to shine" },
         { t: 47.2, text: "It's a vibe, do your dance, let 'em watch" },
-        { t: 49.8, text: "She a fan, he a flop, they just wanna kumbaya, nah" },
+        { t: 49.8, text: "Keep it movin' steady while the needle drops" },
         { t: 53.7, text: "In this world, concrete flowers grow" },
         { t: 57.2, text: "Heartache, she only doin' what she know" },
         { t: 60.6, text: "Weekends, get it poppin' on the low" },
         { t: 64.0, text: "Better days comin' for sure" },
         { t: 69.3, text: "If it was up to me" },
         { t: 74.8, text: "I'd take away the pain, I'd give you everything" },
-        { t: 79.5, text: "I just wanna see you win, wanna see" }
+        { t: 79.5, text: "I just wanna see you win, wanna see" },
+        { t: 88.0, text: "If this world were mine, I'd give you time" },
+        { t: 100.0, text: "In this world, concrete flowers grow" },
+        { t: 112.0, text: "Heartache, she only doin' what she know" },
+        { t: 126.0, text: "Better days comin' for sure" },
+        { t: 142.0, text: "Roman numeral seven, bae, drop it like it's hot" },
+        { t: 158.0, text: "If this world were mine, I'd give you everything" }
       ]
     },
     {
@@ -70,11 +91,22 @@
         { t: 12.6, text: "Truth is, we lapped them, they want us gone" },
         { t: 16.0, text: "Truth is, they can't handle me at the top" },
         { t: 19.7, text: "I'd rather spare you the details, my love" },
+        { t: 23.2, text: "Caught between the shadow and the spotlight" },
         { t: 26.7, text: "I'd rather lie than lose you, I'd rather lie" },
-        { t: 33.8, text: "I'd rather lie than lose you, I'd rather lie" },
+        { t: 33.8, text: "Every time I step inside the room" },
+        { t: 38.4, text: "She wanna pull up right now, let's make up" },
         { t: 45.7, text: "House in the hills, we'll lay up" },
         { t: 47.6, text: "Bae, you could stay, we could play fun" },
-        { t: 51.1, text: "Anything she want, I can get it done" }
+        { t: 51.1, text: "Anything she want, I can get it done" },
+        { t: 56.5, text: "At the top, overlooking the skyline pool" },
+        { t: 62.0, text: "In the penthouse, rockin' with you" },
+        { t: 68.4, text: "I'd rather tell you a dream than leave you stuck" },
+        { t: 75.0, text: "How you gon' take it this far?" },
+        { t: 82.0, text: "Baby, know that you rock with a star" },
+        { t: 98.0, text: "I'd rather lie than to lose you, girl" },
+        { t: 118.0, text: "Truth is, they can't handle me at the top" },
+        { t: 145.0, text: "I'd rather spare you the details, my love" },
+        { t: 175.0, text: "I'd rather lie than lose you, I'd rather lie" }
       ]
     }
   ];
@@ -99,12 +131,14 @@
               '</div>' +
             '</div>' +
             '<div class="lyrics-pair-card h-std">' +
+              '<button type="button" class="lyrics-pair-line">I just wanna hit the hangar</button>' +
               '<button type="button" class="lyrics-pair-line">She keep on twistin\' fingers</button>' +
               '<button type="button" class="lyrics-pair-line">I keep on kickin\' bangers</button>' +
               '<button type="button" class="lyrics-pair-line">I never talk to strangers</button>' +
               '<button type="button" class="lyrics-pair-line is-active">She just wanna party, wanna party with the boys</button>' +
               '<button type="button" class="lyrics-pair-line">I just wanna hit the hangar</button>' +
               '<button type="button" class="lyrics-pair-line">She just wanna shop Topanga</button>' +
+              '<button type="button" class="lyrics-pair-line">Ease up wit\' it, freeze up wit\' it</button>' +
             '</div>' +
           '</div>'
         );
@@ -129,6 +163,7 @@
               '<button type="button" class="lyrics-pair-line">It\'s a vibe, do your dance, let \'em watch</button>' +
               '<button type="button" class="lyrics-pair-line is-active">In this world, concrete flowers grow</button>' +
               '<button type="button" class="lyrics-pair-line">Heartache, she only doin\' what she know</button>' +
+              '<button type="button" class="lyrics-pair-line">Weekends, get it poppin\' on the low</button>' +
               '<button type="button" class="lyrics-pair-line">Better days comin\' for sure</button>' +
             '</div>' +
           '</div>'
@@ -150,8 +185,10 @@
             '</div>' +
             '<div class="lyrics-pair-card h-compact">' +
               '<button type="button" class="lyrics-pair-line">I\'d rather lie than confuse you, girl</button>' +
-              '<button type="button" class="lyrics-pair-line is-active">I\'d rather lie than to lose you, girl</button>' +
+              '<button type="button" class="lyrics-pair-line">Truth is, we lapped them, they want us gone</button>' +
+              '<button type="button" class="lyrics-pair-line is-active">I\'d rather lie than lose you, I\'d rather lie</button>' +
               '<button type="button" class="lyrics-pair-line">Truth is, they can\'t handle me at the top</button>' +
+              '<button type="button" class="lyrics-pair-line">House in the hills, we\'ll lay up</button>' +
             '</div>' +
           '</div>'
         );
@@ -387,12 +424,24 @@
     }
     var buttons = container.querySelectorAll(".lyric-line");
     buttons.forEach(function (btn, idx) {
-      var active = idx === activeIdx;
+      var dist = Math.abs(idx - activeIdx);
+      var active = dist === 0;
       var wasActive = btn.classList.contains("is-active");
       btn.classList.toggle("is-active", active);
+      btn.classList.toggle("is-near", dist === 1);
+      btn.classList.toggle("is-mid", dist === 2);
       if (active && (!wasActive || forceScroll)) {
-        var targetTop = btn.offsetTop - container.clientHeight * 0.48 + btn.clientHeight * 0.5;
-        container.scrollTop = Math.max(0, targetTop);
+        var maxScroll = Math.max(0, container.scrollHeight - container.clientHeight);
+        var desired = Math.min(maxScroll, Math.max(0, btn.offsetTop - container.clientHeight * 0.45 + btn.clientHeight * 0.5));
+        if (forceScroll) {
+          container.style.scrollBehavior = "auto";
+          container.scrollTop = desired;
+          requestAnimationFrame(function () {
+            container.style.scrollBehavior = "";
+          });
+        } else {
+          container.scrollTop = desired;
+        }
       }
     });
   }

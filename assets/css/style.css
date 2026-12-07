@@ -1601,23 +1601,26 @@ img {
 
 .lyrics-scroll {
   position: relative;
-  flex: 1; overflow-y: auto; padding: 136px 20px; display: flex; flex-direction: column; gap: 13px;
+  flex: 1; overflow-y: auto; padding: 34px 20px 44px; display: flex; flex-direction: column; gap: 12px;
   scrollbar-width: none; scroll-behavior: smooth;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 84%, transparent 100%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 84%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 7%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 7%, #000 92%, transparent 100%);
 }
-.musi-lyrics-card.for-mini .lyrics-scroll { padding: 92px 18px; gap: 11px; }
-.musi-lyrics-card.for-compact .lyrics-scroll { padding: 72px 18px; gap: 10px; }
+.musi-lyrics-card.for-mini .lyrics-scroll { padding: 22px 18px 28px; gap: 10px; }
+.musi-lyrics-card.for-compact .lyrics-scroll { padding: 18px 18px 22px; gap: 9px; }
 .lyrics-scroll::-webkit-scrollbar { display: none; }
 
 .lyric-line {
-  width: 100%; text-align: left; font-size: 19px; font-weight: 700; line-height: 1.2; letter-spacing: -0.025em;
-  color: #ffffff; opacity: 0.26; filter: blur(1.8px); transform: scale(0.84); transform-origin: left center;
-  transition: opacity 0.35s ease, filter 0.35s ease, transform 0.38s var(--ease-spring); padding: 2px 0;
+  width: 100%; text-align: left; font-size: 17.5px; font-weight: 700; line-height: 1.24; letter-spacing: -0.025em;
+  color: #ffffff; opacity: 0.36; filter: blur(0.9px); transform: scale(0.88); transform-origin: left center;
+  transition: opacity 0.35s ease, filter 0.35s ease, transform 0.38s var(--ease-spring), text-shadow 0.35s ease; padding: 2px 0;
 }
-.musi-lyrics-card.for-compact .lyric-line { font-size: 16.5px; }
-.lyric-line:hover { opacity: 0.68; filter: blur(0px); }
-.lyric-line.is-active { opacity: 1; filter: blur(0px); transform: scale(1); }
+.musi-lyrics-card.for-mini .lyric-line { font-size: 16px; }
+.musi-lyrics-card.for-compact .lyric-line { font-size: 14.5px; }
+.lyric-line.is-mid { opacity: 0.52; filter: blur(0.35px); transform: scale(0.92); }
+.lyric-line.is-near { opacity: 0.74; filter: blur(0px); transform: scale(0.95); }
+.lyric-line:hover { opacity: 0.88; filter: blur(0px); }
+.lyric-line.is-active { opacity: 1; filter: blur(0px); transform: scale(1); text-shadow: 0 2px 18px rgba(147, 174, 232, 0.32); }
 
 /* ==========================================================================
    2. Swiss Statement Section with Inline Graphic Chips
@@ -2081,8 +2084,8 @@ img {
 
 .lyrics-pair-card {
   width: 224px; border-radius: 20px; background: rgba(16, 15, 22, 0.92);
-  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.22); padding: 20px 18px;
-  display: flex; flex-direction: column; justify-content: center; gap: 10px;
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.22); padding: 18px 18px;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
   position: relative; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.14);
 }
 .lyrics-pair-card.h-std { height: 368px; }
@@ -2090,8 +2093,8 @@ img {
 .lyrics-pair-card.h-compact { height: 212px; }
 
 .lyrics-pair-line {
-  width: 100%; text-align: left; font-size: 14.5px; font-weight: 700; line-height: 1.25; color: #ffffff;
-  opacity: 0.28; filter: blur(1.2px); transform: scale(0.9); transform-origin: left center;
+  width: 100%; text-align: left; font-size: 14px; font-weight: 700; line-height: 1.22; color: #ffffff;
+  opacity: 0.48; filter: blur(0.4px); transform: scale(0.93); transform-origin: left center;
   transition: opacity 0.25s ease, filter 0.25s ease, transform 0.25s var(--ease-spring);
 }
 .lyrics-pair-line:hover { opacity: 0.72; filter: none; }

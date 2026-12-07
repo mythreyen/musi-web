@@ -7,10 +7,39 @@
 (function () {
   "use strict";
 
-  var isExport = new URLSearchParams(window.location.search).get("export") === "1";
+  var FORMATS = {
+    landscape: {
+      w: 1680,
+      h: 1200,
+      meta: "[ POSTER · 1680×1200 ISO 7:5 · PRINT READY ]",
+      stageTiles: { width: 867, height: 1200, cellPx: 22, phase: 1.2 },
+      accentTiles: { width: 48, height: 1200, cellPx: 16, phase: 2.3 },
+      dlHref: "assets/images/musi-poster-landscape-v1.4.png",
+      dlName: "musi-poster-landscape-v1.4.png",
+      dlText: "Download PNG (3360×2400)"
+    },
+    portrait: {
+      w: 1200,
+      h: 1680,
+      meta: "[ POSTER · 1200×1680 ISO 5:7 · PRINT READY ]",
+      stageTiles: { width: 1200, height: 835, cellPx: 24, phase: 1.2 },
+      accentTiles: { width: 1200, height: 48, cellPx: 16, phase: 2.3 },
+      dlHref: "assets/images/musi-poster-v1.4.png",
+      dlName: "musi-poster-v1.4.png",
+      dlText: "Download PNG (2400×3360)"
+    }
+  };
+
+  var currentFormat = "landscape";
+  var params = new URLSearchParams(window.location.search);
+  var isExport = params.get("export") === "1";
   if (isExport) {
     document.documentElement.classList.add("is-export-mode");
   }
+  if (params.get("format") === "portrait") {
+    currentFormat = "portrait";
+  }
+  document.documentElement.classList.toggle("is-landscape", currentFormat === "landscape");
 
   var TRACKS = {
     nitrous: {
@@ -239,34 +268,69 @@
     if (isExport) return;
     var stage = document.getElementById("poster-scale-stage");
     var box = document.getElementById("poster-scale-box");
+    var toolbar = document.querySelector(".poster-toolbar");
     if (!stage || !box) return;
+    var cfg = FORMATS[currentFormat];
     var padX = window.innerWidth <= 760 ? 24 : 48;
+    var toolbarH = toolbar ? toolbar.offsetHeight : 56;
     var availW = Math.max(280, window.innerWidth - padX);
-    var scale = Math.min(1, availW / 1200);
-    stage.style.width = Math.floor(1200 * scale) + "px";
-    stage.style.height = Math.floor(1680 * scale) + "px";
+    var availH = Math.max(280, window.innerHeight - toolbarH - 56);
+    var scale = currentFormat === "landscape"
+      ? Math.min(1, availW / cfg.w, availH / cfg.h)
+      : Math.min(1, availW / cfg.w);
+    stage.style.width = Math.floor(cfg.w * scale) + "px";
+    stage.style.height = Math.floor(cfg.h * scale) + "px";
     box.style.transform = "scale(" + scale.toFixed(5) + ")";
   }
 
-  function init() {
-    mountPosterTiles(document.getElementById("poster-tiles-backdrop"), {
-      width: 1200,
-      height: 835,
-      cellPx: 24,
-      phase: 1.2
-    });
-    mountPosterTiles(document.getElementById("poster-tiles-bot"), {
-      width: 1200,
-      height: 48,
-      cellPx: 16,
-      phase: 2.3
+  function applyFormat(fmt) {
+    currentFormat = fmt === "portrait" ? "portrait" : "landscape";
+    var isLand = currentFormat === "landscape";
+    var cfg = FORMATS[currentFormat];
+
+    document.documentElement.classList.toggle("is-landscape", isLand);
+    var box = document.getElementById("poster-scale-box");
+    var sheet = document.getElementById("poster-sheet");
+    if (box) box.classList.toggle("is-landscape", isLand);
+    if (sheet) sheet.classList.toggle("is-landscape", isLand);
+
+    var metaEl = document.getElementById("poster-meta-spec");
+    if (metaEl) metaEl.textContent = cfg.meta;
+
+    var dlBtn = document.getElementById("poster-download-btn");
+    if (dlBtn) {
+      dlBtn.setAttribute("href", cfg.dlHref);
+      dlBtn.setAttribute("download", cfg.dlName);
+      dlBtn.textContent = cfg.dlText;
+    }
+
+    var pageStyle = document.getElementById("poster-print-page-style");
+    if (pageStyle) {
+      pageStyle.textContent = "@page { size: " + cfg.w + "px " + cfg.h + "px; margin: 0; }";
+    }
+
+    document.querySelectorAll("[data-poster-format]").forEach(function (btn) {
+      btn.classList.toggle("pt-btn--cobalt", btn.dataset.posterFormat === currentFormat);
     });
 
-    var initialTrack = new URLSearchParams(window.location.search).get("track") || "nitrous";
-    applyTrack(initialTrack);
+    mountPosterTiles(document.getElementById("poster-tiles-backdrop"), cfg.stageTiles);
+    mountPosterTiles(document.getElementById("poster-tiles-bot"), cfg.accentTiles);
     fitScaleBox();
+  }
+
+  function init() {
+    applyFormat(currentFormat);
+
+    var initialTrack = params.get("track") || "nitrous";
+    applyTrack(initialTrack);
 
     window.addEventListener("resize", fitScaleBox, { passive: true });
+
+    document.querySelectorAll("[data-poster-format]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        applyFormat(btn.dataset.posterFormat);
+      });
+    });
 
     document.querySelectorAll("[data-poster-track]").forEach(function (btn) {
       btn.addEventListener("click", function () {
